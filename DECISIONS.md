@@ -10,3 +10,8 @@
 - Retain built-in initial planning and request personalization from Coach explicitly so onboarding never spends credits automatically.
 - Keep rating forecasts separate from consistency to avoid confusing activity with competition results.
 - Regenerate the final catalog with Graph Theory normalized and broad data-structure tags excluded from stacks to avoid misleading matches.
+## Calendar redesign
+- Use DM Sans and Manrope to improve readability on dense calendar screens.
+- Offer C++17, Java, Python and JavaScript code separately from spoken language to suit bilingual instruction.
+- Default to four weeks so a late-month start still shows upcoming topics.
+- Make onboarding repeatable so changing direction preserves history.
