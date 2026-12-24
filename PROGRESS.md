@@ -1,1 +1,1 @@
-First day saved and restored by Playwright. Scheduler and samples pass. Next: profiles and study tools.
+Daily plan, study pages, profile sync, version comparison and backups implemented. Live probes returned both profiles and contest calendars. Next: coach and accessibility.

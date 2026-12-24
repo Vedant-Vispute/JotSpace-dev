@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+test('screen matrix',async({browser})=>{
+test.setTimeout(240000)
+for(let width of [1440,375])for(let colorScheme of ['light','dark'] as const){
+let context=await browser.newContext({viewport:{width,height:900},colorScheme,reducedMotion:'reduce'})
+let page=await context.newPage();let root='http://127.0.0.1:4321'
+await page.request.post(root+'/api',{headers:{origin:root},data:{op:'reset'}})
+page.on('pageerror',e=>console.log(e.message))
+await page.route('**/api',async route=>{if(route.request().postDataJSON().op==='sync')await route.fulfill({response:await page.request.post(root+'/api',{headers:{origin:root},data:{op:'load'}})});else await route.continue()})
+await page.goto(root)
+async function shot(name){
+await page.waitForTimeout(110)
+let path='test-results/'+width+colorScheme+name+'.png'
+await page.screenshot({path})
+if(await page.evaluate(()=>document.body.scrollWidth>innerWidth))console.log('overflow',path)
+if(width===1440||name==='setup'){
+let a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()
+for(let v of a.violations)console.log(name,colorScheme,v.id,v.nodes[0].target)
+}}
+await page.locator('article').waitFor()
+for(let i=0;i<=10;i++){await shot(i?String(i):'setup');if(i===5)await page.getByText('Sun',{exact:true}).click();await page.locator('.primary').click()}
+await page.locator('.hero').waitFor()
+for(let name of ['Home','Today','Learn','Roadmap','Revision','Contests','Progress','Coach','Settings']){
+if(width===375)await page.locator('.mobile').click()
+await page.locator('nav').getByText(name,{exact:true}).click()
+await shot(name)
+if(name==='Today'){await page.locator('.task .bare').last().click();await shot('Problem')}
+if(name==='Roadmap'){await page.getByText('Rest tomorrow').click();await shot('changes');await page.getByText('Cancel').click()}
+}
+await page.close()
+}
+})
