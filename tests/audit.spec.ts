@@ -50,7 +50,7 @@ test("screen matrix", async ({ browser }) => {
         }
       }
       await page.locator("article").waitFor();
-      for (let i = 0; i <= 10; i++) {
+      for (let i = 0; i <= 12; i++) {
         await shot(i ? String(i) : "setup");
         if (i === 5) await page.getByText("Sun", { exact: true }).click();
         await page.locator(".primary").click();
@@ -75,6 +75,7 @@ test("screen matrix", async ({ browser }) => {
           await shot("Problem");
         }
         if (name === "Roadmap") {
+          await page.getByText("Adjust plan", { exact: true }).click();
           await page.getByText("Rest tomorrow").click();
           await shot("changes");
           await page.getByText("Cancel").click();

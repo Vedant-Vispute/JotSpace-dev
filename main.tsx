@@ -26,9 +26,20 @@ import {
   KeyRound,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
-import "@fontsource-variable/source-serif-4/index.css";
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource-variable/dm-sans/index.css";
 import "./style.css";
-import { Landscape } from "./Landscape";
+import { StudyCalendar } from "./Calendar";
+import { Journey, Preferences, StackArt } from "./Journey";
+import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
+import {
+  Layers,
+  SlidersHorizontal,
+  ChevronRight,
+  Target,
+  Flame,
+  Languages,
+} from "lucide-react";
 import { topics, video } from "./topics.ts";
 import {
   add,
@@ -86,11 +97,18 @@ function App() {
     };
   }, []);
 
+  const [editing, edit] = use(false);
+  const [playing, play] = use("");
   const [hint, H] = use<any>({}),
     [request, R] = use(""),
     [draft, F] = use<any>(null);
   const [s, set] = use<any>(null),
-    [c, C] = use<any>({ ...defaults, deadline: add(date("Asia/Kolkata"), 90) }),
+    [c, C] = use<any>({
+      ...defaults,
+      target: 100,
+      order: trackOrder[0],
+      deadline: add(date("Asia/Kolkata"), 90),
+    }),
     [step, S] = use(0),
     [page, P] = use("Home"),
     [theme, T] = use(localStorage.theme || "System"),
@@ -103,6 +121,8 @@ function App() {
     [dialog, D] = use(""),
     [topic, U] = use(0);
   function go(p) {
+    edit(false);
+    play("");
     if (p !== "Review changes" && s?.config) C(s.config);
     P(p);
     M(false);
@@ -194,17 +214,6 @@ function App() {
     ),
     required = c.kind === "Problems" ? need * 50 : Math.ceil(need / 100) * 1200,
     short = required > capacity * c.minutes;
-  function choices(values, k) {
-    return values.map((x, i) => (
-      <button
-        key={x}
-        aria-pressed={c[k] === (k === "level" ? i : x)}
-        onClick={() => change({ [k]: k === "level" ? i : x })}
-      >
-        {x}
-      </button>
-    ));
-  }
   const hours = (
     <label>
       Hours per study day
@@ -289,138 +298,19 @@ function App() {
     let v = await api("setup", { names, key: secret || undefined });
     if (v) {
       K("");
-      if (!active) S(1);
+      if (!active) {
+        S(11);
+        window.scrollTo(0, 0);
+      }
       if (Object.values(names).some(Boolean))
         api("sync", {}, "Checking public profiles…");
     }
   }
-  const preview = (
-    <>
-      {future.map((d, i) => (
-        <React.Fragment key={d.date}>
-          {i % 7 === 0 && (
-            <h3>
-              Week {i / 7 + 1} ·{" "}
-              {
-                future
-                  .slice(i, i + 7)
-                  .flatMap((x) => x.items)
-                  .filter((x) => problems.has(x.id)).length
-              }{" "}
-              problems
-            </h3>
-          )}
-          <div className="row">
-            <b>{fmt(d.date)}</b>
-            <span className="grow">
-              {d.items.map((x) => x.title).join(" · ") ||
-                (d.date > c.deadline ? "After goal date" : "Rest")}
-            </span>
-            <small>{sum(d.items)} min</small>
-          </div>
-        </React.Fragment>
-      ))}
-    </>
-  );
-  const titles = [
-    "Set up your desk",
-    "Where will you practice?",
-    "What’s your goal?",
-    "When is your deadline?",
-    "How much time do you have?",
-    "Which days are for rest?",
-    "Which language do you use?",
-    "Where are you starting?",
-    "Quick check",
-    "Does the goal fit?",
-    "Your study plan",
-  ];
-  const content = [
-    setup,
-    choices(platforms, "platform"),
-    <>
-      <div className="wrap">
-        {["Problems", "Rating"].map((k) => (
-          <button
-            key={k}
-            aria-pressed={c.kind === k}
-            onClick={() =>
-              change({ kind: k, target: k === "Rating" ? 1200 : 50 })
-            }
-          >
-            {k}
-          </button>
-        ))}
-      </div>
-      <label>
-        Target {c.kind.toLowerCase()}
-        <input
-          type="number"
-          value={c.target || ""}
-          onChange={(e) => change({ target: +e.target.value })}
-        />
-      </label>
-    </>,
-    deadline,
-    hours,
-    off,
-    choices(["Python", "JavaScript"], "lang"),
-    choices(
-      ["New to coding", "Know loops and functions", "Comfortable with arrays"],
-      "level",
-    ),
-    <>
-      <p>
-        {profile.count} known solves. Which takes less work on a sorted array of
-        a million values?
-      </p>
-      <button
-        onClick={() => {
-          change({ level: Math.min(1, c.level) });
-          S(9);
-        }}
-      >
-        Scan each value
-      </button>
-      <button
-        onClick={() => {
-          change({
-            level: c.level === 0 && !profile.count ? 0 : Math.max(1, c.level),
-          });
-          S(9);
-        }}
-      >
-        Halve the search range
-      </button>
-    </>,
-    <>
-      <h2>{short ? "A tight schedule" : "Fits the time budget"}</h2>
-      <p>
-        {capacity} study days give you {Math.round((capacity * c.minutes) / 60)}{" "}
-        hours. Allow roughly {Math.ceil(required / 60)} hours at{" "}
-        {c.kind === "Problems"
-          ? "50 minutes per problem including review"
-          : "20 hours per 100 rating points, a planning assumption only"}
-        . Ratings are never guaranteed.
-      </p>
-      {short && (
-        <>
-          {hours}
-          {deadline}
-          <button onClick={() => S(2)}>Lower target</button>
-        </>
-      )}
-    </>,
-    <>
-      <p>
-        {c.platform} · {c.target} {c.kind.toLowerCase()} by {c.deadline}
-      </p>
-      {preview}
-    </>,
-  ];
   const brand = (
     <strong className="brand">
-      <MountainSnow size={32} />
+      <span>
+        <Layers />
+      </span>
       Traverse
     </strong>
   );
@@ -519,7 +409,9 @@ function App() {
   const session = (
     <>
       <section className="hero">
+        <StackArt symbol={c.lang === "C++" ? "++" : "</>"} />
         <div>
+          <small>{next ? "Up next · " + c.lang : "Today"}</small>
           <h2>
             {next ? next.title : day.length ? "Day complete" : "Time to rest"}
           </h2>
@@ -548,42 +440,52 @@ function App() {
           <b>{pct}%</b>
         </div>
       </section>
-      {list}
+      <section className="taskcard">
+        <div className="wrap">
+          <h2 className="grow">Today’s session</h2>
+          <small>
+            {day.filter((x) => x.done).length} / {day.length} done
+          </small>
+        </div>
+        {list}
+        {!day.length && (
+          <button onClick={() => go("Roadmap")}>
+            See upcoming days <ArrowRight />
+          </button>
+        )}
+      </section>
     </>
   );
   const material = c.resources.find((x) => x.id === topic),
     lecture = material
       ? new URL(material.lectures[0].url).searchParams.get("v")
-      : video(topic, c.lang);
+      : lesson(topic, c).id;
   const t = topics[topic],
     problem = problems.get(item?.id.replace("review-", ""));
   const screens: any = {
     Home: session,
     Today: session,
-    Roadmap: preview,
+
     Learn: (
       <>
         <h2>{t[0]}</h2>
         <p>{t[1]}</p>
+        <div className="wrap">
+          <span className="tag k0">{c.lang}</span>
+          <span className="tag k1">
+            {material?.lectures[0].language || lesson(topic, c).label}
+          </span>
+          <button className="bare" onClick={() => go("Settings")}>
+            Change languages
+          </button>
+        </div>
         {topic === 0 && (
           <>
             <h3>Run your first program</h3>
-            <p>
-              {c.lang === "Python"
-                ? "Open a terminal, type python (or python3), then enter each line. The spaces before print put it inside the loop."
-                : "Open the JavaScript console in your browser’s developer tools. Type this example and press Enter."}
-            </p>
-            <pre>
-              {c.lang === "Python"
-                ? "total = 0\nfor number in [1, 2, 3]:\n    total = total + number\n    print(total)"
-                : "let total = 0;\nfor (const number of [1, 2, 3]) {\n  total = total + number;\n  console.log(total);\n}"}
-            </pre>
-            <p>
-              You should see 1, 3 and 6. Try adding 4 to the list and predict
-              the next line.
-            </p>
+            <p>{runHelp[c.lang]}</p>
           </>
         )}
+        <pre>{sample(topic, c.lang)}</pre>
         <p>
           Watch the first 15 minutes, then spend five minutes tracing the
           example.
@@ -591,13 +493,19 @@ function App() {
         <a target="_blank" href={"https://www.youtube.com/watch?v=" + lecture}>
           Open lecture on YouTube <ArrowUpRight />
         </a>
-        <iframe
-          title="Lecture"
-          src={"https://www.youtube-nocookie.com/embed/" + lecture}
-          allowFullScreen
-        />
+        {playing === lecture ? (
+          <iframe
+            title="Lecture"
+            src={"https://www.youtube-nocookie.com/embed/" + lecture}
+            allowFullScreen
+          />
+        ) : (
+          <button className="player" onClick={() => play(lecture)}>
+            <BookOpen />
+            Load embedded lecture · {t[0]}
+          </button>
+        )}
         <p>{t[2]}</p>
-        <pre>{t[c.lang === "Python" ? 5 : 6]}</pre>
       </>
     ),
     Problem: problem && (
@@ -869,6 +777,7 @@ function App() {
                 .map((t, j) =>
                   j >= c.level &&
                   !c.skip.includes(j) &&
+                  !c.strengths?.includes(j) &&
                   [j < 3, j >= 3 && j < 7, j >= 7][i]
                     ? t[0]
                     : null,
@@ -953,6 +862,37 @@ function App() {
     <>
       <section>
         <h2>From {fmt(start)}</h2>
+        {["platform", "kind", "target", "track", "lang", "spoken"].map(
+          (k, i) =>
+            current[k] !== c[k] && (
+              <p key={k}>
+                {
+                  [
+                    "Platform",
+                    "Target type",
+                    "Target",
+                    "Goal",
+                    "Code",
+                    "Lectures",
+                  ][i]
+                }{" "}
+                · {current[k] || "Unset"} → {c[k]}
+              </p>
+            ),
+        )}
+        {JSON.stringify(current.strengths) !== JSON.stringify(c.strengths) && (
+          <p>
+            Skills covered ·{" "}
+            {c.strengths?.map((i) => topics[i][0]).join(", ") ||
+              "Start with the basics"}
+          </p>
+        )}
+        {c.breaks.map(
+          (d) => !current.breaks.includes(d) && <p key={d}>Rest on {fmt(d)}</p>,
+        )}
+        {current.breaks.map(
+          (d) => !c.breaks.includes(d) && <p key={d}>Study on {fmt(d)}</p>,
+        )}
         {c.resources.map((r) => (
           <p key={r.id}>
             {topics[r.id][0]} · {r.lectures.map((l) => l.title).join(" / ")} ·{" "}
@@ -1085,8 +1025,44 @@ function App() {
       )}
     </section>
   );
+  function rebuild() {
+    const base = s.config;
+    C({
+      ...base,
+      lang: base.spoken ? base.lang : "C++",
+      track: base.track || tracks[0],
+      spoken: base.spoken || "English",
+      order: base.order.length
+        ? base.order
+        : trackOrder[base.platform === "Codeforces" ? 2 : 0],
+      strengths:
+        base.strengths || Array.from({ length: base.level }, (_, i) => i),
+      level: 0,
+      skip: [],
+      resources: [],
+      preferred: [],
+      focus: -1,
+      deadline: base.deadline <= today ? add(today, 90) : base.deadline,
+    });
+    S(0);
+    edit(true);
+    M(false);
+    window.scrollTo(0, 0);
+  }
   const settings = (
     <>
+      <section className="rebuild">
+        <h2>Rebuild your plan</h2>
+        <p>
+          Choose a new preparation goal, platform, pace and starting point. Past
+          results and today’s tasks stay locked. This replaces custom topic
+          skips and AI recommendations after you review.
+        </p>
+        <button onClick={rebuild}>
+          Rebuild plan <ArrowRight />
+        </button>
+      </section>
+      <Preferences c={current} propose={propose} key={s.versions.length} />
       <section>
         <h2>Connections</h2>
         {setup}
@@ -1218,10 +1194,11 @@ function App() {
           target="_blank"
           href={
             material?.lectures[1].url ||
-            "https://www.youtube.com/watch?v=8hly31xKli0"
+            "https://www.youtube.com/watch?v=" + lesson(topic, c).backup
           }
         >
-          Backup course
+          Alternate lecture ·{" "}
+          {material?.lectures[1].language || lesson(topic, c).backupLabel}
         </a>
         {material && (
           <p>
@@ -1268,7 +1245,7 @@ function App() {
               {x[0]} · {x[3]}
             </h3>
             <p>{x[1]}</p>
-            <pre>{x[c.lang === "Python" ? 5 : 6]}</pre>
+            <pre>{sample(topics.indexOf(x), c.lang)}</pre>
           </div>
         ))}
       </details>
@@ -1277,18 +1254,52 @@ function App() {
   Object.assign(screens, {
     Home: (
       <>
-        {session}
-        <h2>Your goal</h2>
-        <p>
-          {c.platform} ·{" "}
-          {c.kind === "Problems" ? profile.count : (profile.rating ?? "—")} /{" "}
-          {c.target} {c.kind.toLowerCase()} by {c.deadline}
-        </p>
-        {profiles}
-        <section>
-          <h2>Upcoming contests</h2>
-          {eventsList(events.slice(0, 3))}
-        </section>
+        <div className="dashboard">
+          <div>{session}</div>
+          <div>
+            <section className="goal">
+              <div className="wrap">
+                <Target />
+                <b>{c.track || "Current goal"}</b>
+              </div>
+              <h2>
+                {c.kind === "Problems"
+                  ? profile.count
+                  : (profile.rating ?? "—")}{" "}
+                <small>/ {c.target}</small>
+              </h2>
+              <progress
+                aria-label="Goal progress"
+                value={
+                  c.kind === "Problems" ? profile.count : profile.rating || 0
+                }
+                max={c.target}
+              />
+              <p>
+                {c.platform} {c.kind.toLowerCase()} by {fmt(c.deadline)}
+              </p>
+              <button onClick={() => go("Roadmap")}>
+                Open calendar <ArrowRight />
+              </button>
+            </section>
+            <section>
+              <h3>Up this week</h3>
+              {future.slice(0, 5).map((d) => (
+                <div className="miniDay" key={d.date}>
+                  <small>{fmt(d.date)}</small>
+                  <b>{d.items.length ? d.items[0].title : "Rest"}</b>
+                </div>
+              ))}
+            </section>
+          </div>
+        </div>
+        <div className="split">
+          {profiles}
+          <section>
+            <h2>Upcoming contests</h2>
+            {eventsList(events.slice(0, 3))}
+          </section>
+        </div>
       </>
     ),
     Learn: learnPage,
@@ -1309,16 +1320,19 @@ function App() {
     ),
     Roadmap: (
       <>
-        {changes}
-        {outline}
-        <section>
-          <h2>Next 14 days</h2>
-          <p>
-            Assumes you complete today’s tasks. Missed work moves forward within
-            your time budget.
-          </p>
-          {preview}
-        </section>
+        <StudyCalendar s={s} c={current} open={open} propose={propose} />
+        <p className="caption">
+          Future sessions assume you finish today’s work. Unfinished tasks move
+          forward within your daily limit.
+        </p>
+        <details className="panel" id="adjust">
+          <summary>Adjust schedule</summary>
+          {changes}
+        </details>
+        <details className="panel">
+          <summary>Phases and weekly targets</summary>
+          {outline}
+        </details>
         <section>
           <h2>Plan history</h2>
           {s.versions.map((v, i) => (
@@ -1509,9 +1523,15 @@ function App() {
 
   return (
     <>
-      <header>
+      <header className={active ? "signed" : ""}>
         {brand}
         <div className="grow" />
+        {active && !editing && (
+          <button className="languageBar" onClick={() => go("Settings")}>
+            <CodeXml />
+            {s.config.lang} <span>· {s.config.spoken || "English"}</span>
+          </button>
+        )}
         <button
           title={"Theme · " + theme}
           className="bare"
@@ -1545,7 +1565,7 @@ function App() {
           <Star />
           {mean(scores)} / 5
         </button>
-        {active && (
+        {active && !editing && (
           <button
             className="mobile"
             aria-label="Menu"
@@ -1573,89 +1593,35 @@ function App() {
           <button onClick={() => E("")}>Dismiss</button>
         </div>
       )}
-      {!active ? (
-        <main className="welcome">
-          <aside>
-            <h1>
-              One day
-              <br />
-              at a time.
-            </h1>
-            <p>A personal study plan for data structures and algorithms.</p>
-            <Landscape />
-          </aside>
-          <article>
-            {step > 0 && <progress max="10" value={step} />}
-            <h1>{titles[step]}</h1>
-            {!step && (
-              <p>
-                Connect your accounts for automatic progress tracking. All
-                fields are optional.
-              </p>
-            )}
-            {step === 10 && outline}
-            {content[step]}
-            <div className="actions">
-              {step > 0 && <button onClick={() => S(step - 1)}>Back</button>}
-              <button
-                className="primary"
-                disabled={
-                  !!busy ||
-                  !Number.isInteger(c.target) ||
-                  !c.target ||
-                  c.target > 10000 ||
-                  c.minutes < 30 ||
-                  c.minutes > 720 ||
-                  !Number.isInteger(c.minutes) ||
-                  !c.deadline ||
-                  c.deadline < today ||
-                  c.deadline > add(today, 1095)
-                }
-                onClick={() =>
-                  !step
-                    ? saveSetup()
-                    : step === 10
-                      ? api("plan", { config: c }, "Building your plan…")
-                      : S(step + 1)
-                }
-              >
-                {step === 10
-                  ? "Start my plan"
-                  : step === 8
-                    ? "Skip check"
-                    : "Continue"}
-                <ArrowRight />
-              </button>
-            </div>
-            {!step && (
-              <>
-                <small>Stored on this computer only</small>
-                <details>
-                  <summary>Restore backup</summary>
-                  <label>
-                    Choose a Traverse JSON file
-                    <input
-                      type="file"
-                      accept=".json"
-                      onChange={async (e) => {
-                        try {
-                          let data = JSON.parse(await e.target.files[0].text());
-                          if (confirm("Restore this backup to this computer?"))
-                            await api("import", { data });
-                        } catch {
-                          E("Could not read backup.");
-                        }
-                      }}
-                    />
-                  </label>
-                </details>
-              </>
-            )}
-          </article>
-        </main>
+      {!active || editing ? (
+        <Journey
+          {...{
+            s,
+            c,
+            change,
+            step,
+            S,
+            api,
+            busy,
+            setup,
+            saveSetup,
+            hours,
+            deadline,
+            off,
+            need,
+            capacity,
+            short,
+            required,
+            outline,
+            editing,
+          }}
+          cancel={() => go("Settings")}
+          review={() => go("Review changes")}
+        />
       ) : (
         <div className="shell">
           <nav className={menu ? "shown" : ""}>
+            <small>Workspace</small>
             {pages.map((p, i) => {
               let Icon = icons[i];
               return (
@@ -1673,8 +1639,60 @@ function App() {
               );
             })}
           </nav>
-          <main>
-            <h1>{page === "Home" ? fmt(today) : page}</h1>
+          <main className={page === "Roadmap" || page === "Home" ? "full" : ""}>
+            <div className="titleRow">
+              <div className="grow">
+                <h1>{page === "Home" ? "Study overview" : page}</h1>
+                <p>
+                  {
+                    {
+                      Home: fmt(today) + " · " + (c.track || c.platform),
+                      Today: fmt(today) + " · " + sum(day) + " min planned",
+                      Roadmap:
+                        c.platform +
+                        " · " +
+                        c.target +
+                        " " +
+                        c.kind.toLowerCase() +
+                        " by " +
+                        fmt(c.deadline),
+                      Learn: "Lessons and practice in " + c.lang,
+                      Progress: "Your practice history and next steps",
+                      Revision: "Recall and revisit past mistakes",
+                      Contests: "Live rounds, virtual practice and upsolving",
+                      Coach: "Personal advice and plan changes",
+                      Settings: "Languages, study preferences and connections",
+                    }[page]
+                  }
+                </p>
+              </div>
+              {page === "Roadmap" && (
+                <button
+                  onClick={() => {
+                    const el =
+                      document.querySelector<HTMLDetailsElement>("#adjust");
+                    el.open = true;
+                    el.scrollIntoView({ block: "start" });
+                  }}
+                >
+                  <SlidersHorizontal />
+                  Adjust plan
+                </button>
+              )}
+              {page === "Home" && (
+                <button onClick={() => go("Roadmap")}>
+                  <CalendarDays />
+                  Roadmap
+                </button>
+              )}
+            </div>
+            {active && !s.config.spoken && page === "Home" && (
+              <button className="upgrade" onClick={rebuild}>
+                <Languages />
+                Set up your new study path · C++ and lecture preferences{" "}
+                <ChevronRight />
+              </button>
+            )}
             {screens[page]}
           </main>
         </div>
