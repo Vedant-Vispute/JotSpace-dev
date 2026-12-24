@@ -1759,6 +1759,7 @@ function App() {
               </button>
               <span
                 className="masteryDots"
+                role="img"
                 aria-label={w.n + " unaided solves"}
               >
                 {[1, 2, 3, 4, 5].map((n) => (
