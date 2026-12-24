@@ -54,11 +54,14 @@ test("mixed goals survive refresh, calendar and undo, code themes persist", asyn
   await page.locator("nav").getByText("Contests").click();
   await expect(page.locator(".milestones")).toContainText("Div 2");
   await page.locator("nav").getByText("Learn").click();
+  await page.getByText("Examples", { exact: true }).click();
   const code = page.locator(".snippet").first();
   await expect(code.locator(".hljs-keyword").first()).toBeVisible();
   await code.screenshot({ path: "test-results/code.png" });
   await code.getByLabel("Code theme").selectOption("Graphite");
   await page.reload();
+  await expect(page.locator("iframe")).toBeVisible();
+  await page.getByText("Examples", { exact: true }).click();
   await expect(code).toHaveAttribute("data-palette", "Graphite");
   await post({ op: "undo" });
   expect((await post({ op: "load" })).config.goals).toBeUndefined();

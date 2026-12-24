@@ -1,3 +1,4 @@
+import { Theory } from "./Theory";
 import React, { useEffect, useState } from "react";
 import { topics, prerequisites } from "./topics.ts";
 import {
@@ -77,6 +78,10 @@ const checks = [
     "When [1, 3] slides right to [3, 2], how does its sum change?",
     "Subtract 1 and add 2. The sum increases from 4 to 5.",
   ],
+  [
+    "If n doubles, how much more work do two nested scans do?",
+    "The number of pairs grows from n² to (2n)², four times as much.",
+  ],
 ];
 const traces = [
   ["total = 0", "0 + 1 = 1", "1 + 2 = 3", "3 + 3 = 6"],
@@ -119,6 +124,7 @@ const traces = [
     "∅, {a}, {b}, {a,b}",
   ],
   ["[1, 3] → 4", "Remove 1 → 3", "Add 2 → 5", "[3, 2] → 5"],
+  ["n = 8", "One loop → 8", "Nested loops → 64", "Halve → 4, 2, 1"],
 ];
 function Trace({ topic }) {
   const [step, S] = useState(0),
@@ -155,7 +161,7 @@ export function LearnDesk({
   tick,
 }) {
   const [q, Q] = useState(""),
-    [tab, T] = useState("Example"),
+    [tab, T] = useState("Lecture"),
     [answer, A] = useState(false);
   const [pins, P] = useState<number[]>(() =>
     JSON.parse(localStorage.lessonPins || "[]"),
@@ -177,8 +183,11 @@ export function LearnDesk({
     ...s.days.flatMap((d) => d.items.filter((x) => x.done).map((x) => x.id)),
   ]);
   const pick = (i) => {
+    requestAnimationFrame(() =>
+      document.querySelector(".lessonCore")?.scrollIntoView({ block: "start" }),
+    );
     A(false);
-    T("Example");
+    T("Lecture");
     setPane("Lesson");
     learn(i);
     document.querySelector(".lessonCore")?.scrollTo(0, 0);
@@ -282,9 +291,9 @@ export function LearnDesk({
         </div>
         <div className="lessonTabs">
           {[
-            "Example",
             "Lecture",
-            "Walkthrough",
+            "Theory",
+            "Examples",
             ...([4, 10].includes(topic) ? ["Lab"] : []),
           ].map((x) => (
             <button key={x} aria-pressed={tab === x} onClick={() => T(x)}>
@@ -292,16 +301,12 @@ export function LearnDesk({
             </button>
           ))}
         </div>
-        {tab === "Example" && (
+        {tab === "Theory" && <Theory topic={topic} key={topic} />}
+        {tab === "Examples" && (
           <>
-            <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
             {topic === 0 && <p>{runHelp[c.lang]}</p>}
             <p>{t[2]}</p>
-          </>
-        )}
-        {tab === "Walkthrough" && (
-          <>
-            <h3>Trace it by hand</h3>
+            <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
             <Trace key={topic} topic={topic} />
             <h3>Try a variation</h3>
             <p>{checks[topic][0]}</p>
@@ -309,7 +314,6 @@ export function LearnDesk({
               {answer ? "Hide explanation" : "Reveal explanation"}
             </button>
             {answer && <p className="callout">{checks[topic][1]}</p>}
-            <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
           </>
         )}
         {tab === "Lecture" && video}
@@ -372,65 +376,6 @@ export function LearnDesk({
     </div>
   );
 }
-export function Focus() {
-  const [remaining, S] = useState(1500),
-    [until, U] = useState(0);
-  useEffect(() => {
-    if (!until) return;
-    const tick = () => {
-      let left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
-      S(left);
-      if (!left) U(0);
-    };
-    tick();
-    const id = setInterval(tick, 300);
-    return () => clearInterval(id);
-  }, [until]);
-  return (
-    <section>
-      <h2>Focus timer</h2>
-      <strong className="clockFace">
-        {String(Math.floor(remaining / 60)).padStart(2, "0")}:
-        {String(remaining % 60).padStart(2, "0")}
-      </strong>
-      <div className="wrap">
-        {[15, 25, 45].map((n) => (
-          <button
-            key={n}
-            onClick={() => {
-              U(0);
-              S(n * 60);
-            }}
-          >
-            {n} min
-          </button>
-        ))}
-      </div>
-      <button
-        className="primary"
-        disabled={!remaining}
-        onClick={() => U(until ? 0 : Date.now() + remaining * 1000)}
-      >
-        {until ? <Pause /> : <Play />}
-        {until ? "Pause" : "Start focus"}
-      </button>{" "}
-      <button
-        aria-label="Reset timer"
-        onClick={() => {
-          U(0);
-          S(1500);
-        }}
-      >
-        <RotateCcw />
-      </button>
-      <small>
-        {remaining
-          ? "Keep Today open during the session."
-          : "Session complete. Log your time beside the task."}
-      </small>
-    </section>
-  );
-}
 export function HistoryBars({ s }) {
   const [span, N] = useState(7);
   const rows = Array.from({ length: span }, (_, i) => {
@@ -456,15 +401,45 @@ export function HistoryBars({ s }) {
         ))}
       </div>
       <p>{rows.reduce((n, x) => n + x.min, 0)} min on scheduled tasks</p>
-      <div className="bars">
-        {rows.map((x) => (
-          <i
-            key={x.d}
-            title={x.d + " · " + x.min + " min"}
-            style={{ height: Math.max(4, (100 * x.min) / peak) + "%" }}
+      <svg
+        className="activityLine"
+        viewBox="0 0 300 85"
+        role="img"
+        aria-label={rows.map((x) => x.d + " " + x.min + " min").join(", ")}
+      >
+        {[12, 44, 76].map((y) => (
+          <path
+            key={y}
+            d={"M4 " + y + "H296"}
+            stroke="var(--line)"
+            strokeDasharray="3 5"
           />
         ))}
-      </div>
+        <polyline
+          fill="none"
+          stroke="var(--blue)"
+          strokeWidth="3"
+          strokeLinejoin="round"
+          points={rows
+            .map((x, i) =>
+              [6 + (i * 288) / (span - 1), 76 - (x.min / peak) * 64].join(","),
+            )
+            .join(" ")}
+        />
+        {rows.map((x, i) => (
+          <circle
+            key={i}
+            cx={6 + (i * 288) / (span - 1)}
+            cy={76 - (x.min / peak) * 64}
+            r={span === 30 ? 2 : 4}
+            fill={i === span - 1 ? "var(--neon)" : "var(--paper)"}
+            stroke="var(--blue)"
+            strokeWidth="2"
+          >
+            <title>{x.d + " · " + x.min + " min"}</title>
+          </circle>
+        ))}
+      </svg>
       <div className="miniDay">
         <small>{rows[0].d}</small>
         <small>Today</small>

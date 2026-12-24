@@ -1,0 +1,583 @@
+html {
+  scroll-padding-top: 100px;
+}
+body:has(.shell),
+#root:has(.shell),
+.shell,
+.shell main,
+.shell .viewBody,
+.viewBody:has(> .desk),
+.viewBody .desk,
+.viewBody .desk > *,
+.viewBody .desk .rail > section,
+.viewBody .desk > section,
+.viewBody .studyDesk.desk > .lessonSide,
+.viewBody .studyDesk.desk > section,
+.viewBody .desk .lessonCore,
+.viewBody .desk > .pathPanel,
+.viewBody .libraryResults,
+.mapDesk .planner > section,
+.viewBody .practice > section,
+.viewBody > div:has(> .practice),
+.viewBody .practice,
+.viewBody .mapDesk .planner {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+#root:has(.shell) {
+  display: block;
+}
+.shell main {
+  display: block;
+  padding: 18px 26px 46px 17px;
+}
+.shell .desk,
+.mapDesk .planner {
+  align-items: start;
+  grid-template-rows: auto;
+}
+.shell .desk {
+  gap: 18px;
+}
+.viewBody .desk section {
+  border-radius: 19px;
+  box-shadow: 0 4px 14px #17234a08;
+  border-color: var(--line);
+}
+.viewBody .desk .hero {
+  overflow: hidden;
+  border-color: var(--border);
+}
+.viewBody .libraryResults > .wrap {
+  position: static;
+}
+.viewBody .lessonBand {
+  border-radius: 18px 18px 0 0;
+}
+header.signed {
+  position: sticky;
+  top: 10px;
+  margin: 10px 18px 0;
+  padding: 0 16px;
+  height: 62px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--paper);
+  box-shadow: 0 6px 22px #141c370e;
+  z-index: 32;
+}
+header.signed .brand {
+  font-size: 23px;
+  letter-spacing: -1.3px;
+}
+header .brand > span {
+  border-radius: 12px;
+  transform: rotate(-6deg);
+}
+header .quickFind,
+header .headStat,
+header .topClock {
+  font-size: 14px;
+  box-shadow: none;
+  border: 1px solid transparent;
+  min-height: 38px;
+  border-radius: 12px;
+  white-space: nowrap;
+  padding: 7px 11px;
+  gap: 7px;
+}
+header .quickFind {
+  margin-right: auto;
+  width: clamp(190px, 20vw, 360px);
+  background: var(--soft);
+  color: var(--muted);
+  border-color: var(--line);
+  justify-content: flex-start;
+}
+.quickFind kbd {
+  font-size: 12px;
+  margin-left: auto;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+}
+header .headStat svg {
+  color: var(--blue);
+}
+header .topClock {
+  font:
+    700 16px Consolas,
+    monospace;
+  color: #11152a;
+  background: var(--neon);
+  border-color: #151c42;
+}
+.findShade {
+  position: fixed;
+  inset: 0;
+  background: #0d142783;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 15px;
+  z-index: 100;
+}
+.findShade section {
+  width: min(500px, 96vw);
+  padding: 16px;
+}
+.findShade button {
+  font-size: 15px;
+  display: flex;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  justify-content: space-between;
+  text-align: left;
+}
+@media (min-width: 901px) {
+  .shell {
+    grid-template-columns: 224px minmax(0, 1fr);
+    align-items: start;
+  }
+  .shell nav {
+    margin: 22px 0 0 18px;
+    padding: 19px 10px 12px;
+    position: sticky;
+    top: 90px;
+    max-height: calc(100dvh - 102px);
+    height: auto;
+    align-self: start;
+    z-index: 5;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 5px 20px #15264908;
+  }
+  .shell nav button {
+    min-height: 40px;
+    margin: 3px 0;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .shell nav button[aria-current] {
+    background: var(--cobalt);
+    color: #fff;
+    box-shadow: none;
+    border-color: var(--cobalt);
+  }
+  .shell nav button[aria-current] svg {
+    color: var(--neon);
+  }
+  .shell nav button:nth-last-child(2) {
+    margin-top: 14px;
+  }
+  .shell nav small {
+    margin: 0 12px 12px;
+  }
+}
+.shell .mapDesk {
+  display: block;
+}
+.shell .mapDesk .planner {
+  grid-template-columns: minmax(0, 2.45fr) minmax(280px, 1fr);
+  gap: 18px;
+}
+.mapDesk > .rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.mapDesk > .rail .panel {
+  padding: 20px;
+}
+.mapDesk > .rail .panel[open] {
+  grid-column: 1/-1;
+}
+.mapDesk .monthTop h2 {
+  font-size: 22px;
+}
+.mapDesk .dateTile {
+  height: clamp(83px, 11vh, 108px);
+  padding: 8px;
+}
+.mapDesk .planner > section {
+  padding: 19px;
+}
+.mapDesk .planner > .agenda {
+  min-width: 0;
+}
+.activityLine {
+  width: 100%;
+  height: 92px;
+  display: block;
+}
+.milestones > div:has(.goalOrbit) {
+  position: relative;
+  padding-right: 78px;
+  min-height: 93px;
+}
+.goalOrbit,
+.dial {
+  background: conic-gradient(var(--cobalt) var(--achieved), var(--tint) 0);
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+}
+.goalOrbit {
+  width: 66px;
+  height: 66px;
+  position: absolute;
+  top: 12px;
+  right: 0;
+}
+.goalOrbit b,
+.dial .clockFace {
+  background: var(--paper);
+  width: 83%;
+  height: 83%;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  font-size: 15px;
+  margin: 0;
+  color: var(--ink);
+}
+.dial {
+  --achieved: var(--sweep);
+  margin: 18px auto;
+  width: 166px;
+  height: 166px;
+}
+.dial .clockFace {
+  font:
+    700 36px Consolas,
+    monospace;
+}
+.focusCard .wrap {
+  justify-content: center;
+  margin: 12px 0;
+  gap: 6px;
+}
+.focusCard button {
+  padding: 7px 12px;
+}
+.focusCard small {
+  display: block;
+  text-align: center;
+}
+.courseBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.courseBar > .wrap {
+  display: inline-flex;
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 4px;
+  border: 1px solid var(--line);
+  gap: 4px;
+}
+.courseBar button,
+.lessonTabs button {
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.courseBar button[aria-pressed="true"],
+.viewBody
+  .desk
+  .lessonTabs
+  button[aria-pressed="true"]:not(.check, .dateTile, .pathBtn, .saveBtn) {
+  background: var(--cobalt);
+  color: white;
+  border-color: var(--cobalt);
+}
+.courseAI {
+  max-width: 510px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.courseAI summary {
+  font-size: 14px;
+  color: var(--blue);
+}
+.videoLesson {
+  margin-bottom: 16px;
+}
+.videoLesson iframe {
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  height: auto;
+  margin: 0 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--soft);
+}
+.videoLesson b {
+  font-size: 14px;
+}
+.videoLesson a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+}
+.videoLesson .wrap {
+  gap: 7px;
+}
+.studyDesk .lessonCore > .wrap {
+  margin-top: 18px;
+}
+.foundation .pathPanel h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.foundation .lessonCore > .lessonBand {
+  padding-block: 24px;
+}
+.foundation .lessonCore .wrap {
+  margin-top: 16px;
+}
+.diagram {
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.blocks,
+.growth {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.blocks {
+  justify-content: center;
+  min-height: 72px;
+}
+.blocks b {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 10px;
+  font:
+    700 20px Consolas,
+    monospace;
+  background: var(--cobalt);
+  color: white;
+  border-radius: 12px;
+}
+.blocks b:last-child {
+  background: var(--neon);
+  color: #121630;
+}
+.growth > div {
+  flex: 1;
+  background: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.growth b {
+  min-width: 70px;
+}
+.growth strong {
+  width: 42px;
+  text-align: right;
+}
+.growth i {
+  display: block;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 8px;
+  min-width: 1px;
+}
+.baseSkills .wrap {
+  flex-wrap: wrap;
+}
+.baseSkills .wrap button[aria-pressed="true"] {
+  background: var(--cobalt);
+  color: #fff;
+}
+.starsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 0 17px;
+  margin-bottom: 19px;
+}
+.starsGrid > div {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+.starsGrid b {
+  font-size: 14px;
+  flex: 1;
+}
+.starsGrid button {
+  border: 0;
+  box-shadow: none;
+  padding: 4px;
+  min-width: 30px;
+  min-height: 36px;
+  background: none;
+  color: var(--ink);
+}
+.starsGrid svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 1230px) {
+  header .headStat {
+    display: none;
+  }
+  .shell main {
+    padding: 15px;
+  }
+  .shell .desk {
+    gap: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  header .quickFind {
+    display: none;
+  }
+  .mapDesk > .rail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  header.signed {
+    top: 5px;
+    margin: 5px 9px;
+    height: 57px;
+  }
+  .shell nav.shown {
+    position: fixed;
+    top: 67px;
+    max-height: calc(100dvh - 74px);
+    right: 10px;
+    left: 10px;
+    border-radius: 15px;
+    overflow-y: auto;
+  }
+  .shell .mapDesk .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell .mapDesk .dateTile {
+    height: 69px;
+  }
+  .shell .mapDesk .planner > section {
+    padding: 12px;
+  }
+  .shell main {
+    padding: 10px;
+  }
+  .shell .viewBody .desk.foundation {
+    display: block;
+  }
+  .studyDesk.foundation > .lessonCore,
+  .studyDesk.foundation > .pathPanel,
+  .studyDesk.foundation > .lessonSide {
+    display: block !important;
+  }
+}
+@media (max-width: 1100px) {
+  .viewBody .desk.foundation {
+    display: block;
+  }
+  .studyDesk.foundation > .lessonCore,
+  .studyDesk.foundation > .pathPanel,
+  .studyDesk.foundation > .lessonSide {
+    display: block !important;
+  }
+}
+@media (max-width: 720px) {
+  header.signed .brand {
+    font-size: 18px;
+  }
+  header.signed {
+    gap: 2px;
+    padding: 0 8px;
+  }
+  header.signed .rating {
+    display: none;
+  }
+  header .topClock {
+    font-size: 14px;
+    padding: 5px;
+    gap: 3px;
+  }
+  header.signed .brand > span {
+    width: 29px;
+    height: 29px;
+  }
+  header.signed .languageBar {
+    display: none;
+  }
+  .courseBar {
+    gap: 8px;
+  }
+  .courseAI {
+    width: 100%;
+  }
+  .mapDesk .monthTop h2 {
+    font-size: 15px;
+  }
+  .shell .mapDesk .dateTile {
+    height: 52px;
+    padding: 4px;
+  }
+  .shell .mapDesk > .rail {
+    display: block;
+  }
+  .viewBody .lessonCore {
+    margin-top: 10px;
+  }
+  .foundation .pathPanel .pathBtn:not([aria-pressed="true"]) {
+    min-height: 34px;
+    padding: 5px;
+  }
+  .foundation .lessonCore {
+    scroll-margin-top: 86px;
+  }
+  .shell .desk.foundation .lessonBand {
+    padding: 14px;
+  }
+}
+@media (max-width: 360px) {
+  header.signed .brand > span {
+    display: none;
+  }
+}
+
+.masteryDots {
+  display: inline-flex;
+  gap: 4px;
+}
+.masteryDots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.masteryDots .earned {
+  background: var(--blue);
+}

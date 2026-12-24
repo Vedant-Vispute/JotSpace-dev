@@ -14,7 +14,7 @@ export function calendar(days) {
   let lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Traverse//Study//EN",
+    "PRODID:-//JotSpace//Study//EN",
   ];
   for (let d of days)
     if (d.items.length)
@@ -26,13 +26,13 @@ export function calendar(days) {
           "Z",
         "DTSTART;VALUE=DATE:" + d.date.replaceAll("-", ""),
         "DTEND;VALUE=DATE:" + add(d.date, 1).replaceAll("-", ""),
-        "SUMMARY:Traverse · " + d.items.length + " study tasks",
+        "SUMMARY:JotSpace · " + d.items.length + " study tasks",
         "DESCRIPTION:" +
           d.items.map((x) => x.title.replace(/[\\,;]/g, "\\$&")).join(" / "),
         "BEGIN:VALARM",
         "TRIGGER:PT9H",
         "ACTION:DISPLAY",
-        "DESCRIPTION:Open Traverse",
+        "DESCRIPTION:Open JotSpace",
         "END:VALARM",
         "END:VEVENT",
       );

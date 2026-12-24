@@ -1,4 +1,7 @@
-import { LearnDesk, HistoryBars, Recall, Focus } from "./Workspace";
+import { Focus, Tools } from "./Chrome";
+import { Lecture } from "./Lecture";
+import { Foundations } from "./Foundations";
+import { LearnDesk, HistoryBars, Recall } from "./Workspace";
 import { CodePanel } from "./CodePanel";
 import { GoalEditor, GoalList, validGoals } from "./Goals";
 import { allGoals, horizon } from "./engine.ts";
@@ -50,6 +53,7 @@ import "./style.css";
 import "./v3.css";
 import "./next.css";
 import "./desk.css";
+import "./jot.css";
 import { StudyCalendar } from "./Calendar";
 import { Journey, Preferences, StackArt, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
@@ -138,7 +142,9 @@ function App() {
 
   const [density, dense] = use(localStorage.density || "Regular");
   const [editing, edit] = use(false);
-  const [playing, play] = use("");
+  const [course, setCourse] = use(
+    location.hash === "#languages" ? "Languages" : "DSA",
+  );
   const [hint, H] = use<any>({}),
     [request, R] = use(""),
     [draft, F] = use<any>(null);
@@ -152,9 +158,11 @@ function App() {
     }),
     [step, S] = use(0),
     [page, P] = use(
-      [...pages, "Goals"].find(
-        (p) => p.toLowerCase() === location.hash.slice(1),
-      ) || "Home",
+      location.hash === "#languages"
+        ? "Learn"
+        : [...pages, "Goals"].find(
+            (p) => p.toLowerCase() === location.hash.slice(1),
+          ) || "Home",
     ),
     [theme, T] = use(localStorage.theme || "System"),
     [err, E] = use(""),
@@ -167,6 +175,10 @@ function App() {
     [topic, U] = use(0);
   useEffect(() => {
     const jump = () => {
+      if (location.hash === "#languages") {
+        go("Languages");
+        return;
+      }
       const target = [...pages, "Goals"].find(
         (p) => p.toLowerCase() === location.hash.slice(1),
       );
@@ -202,11 +214,20 @@ function App() {
     return () => window.removeEventListener("hashchange", preview);
   }, [s]);
   function go(p) {
+    const languagesPage = p === "Languages";
+    if (languagesPage || p === "Learn") {
+      setCourse(languagesPage ? "Languages" : "DSA");
+      p = "Learn";
+    }
     if (pages.includes(p) || p === "Goals") loadedDraft.current = "";
     if (pages.includes(p) || p === "Goals")
-      window.history.replaceState(null, "", "#" + p.toLowerCase());
+      window.history.replaceState(
+        null,
+        "",
+        languagesPage ? "#languages" : "#" + p.toLowerCase(),
+      );
     edit(false);
-    play("");
+
     if (p !== "Review changes" && s?.config) C(s.config);
     P(p);
     document.querySelector(".viewBody")?.scrollTo(0, 0);
@@ -390,11 +411,12 @@ function App() {
       <span>
         <Layers />
       </span>
-      Traverse
+      JotSpace
     </strong>
   );
   function open(x) {
     backTo(page);
+    setCourse("DSA");
     U(x.t);
     I(x);
     go(x.id.startsWith("lesson") ? "Learn" : "Problem");
@@ -552,10 +574,7 @@ function App() {
       </section>
     </>
   );
-  const material = c.resources.find((x) => x.id === topic),
-    lecture = material
-      ? new URL(material.lectures[0].url).searchParams.get("v")
-      : lesson(topic, c).id;
+  const material = c.resources.find((x) => x.id === topic);
   const t = topics[topic],
     problem = problems.get(item?.id.replace("review-", ""));
   const screens: any = {
@@ -577,39 +596,6 @@ function App() {
     Home: session,
     Today: session,
 
-    Learn: (
-      <>
-        <div className="wrap">
-          <span className="tag k0">{c.lang}</span>
-          <span className="tag k1">
-            {material?.lectures[0].language || lesson(topic, c).label}
-          </span>
-          <button className="bare" onClick={() => go("Settings")}>
-            Change languages
-          </button>
-        </div>
-        <p>
-          Watch the first 15 minutes, then spend five minutes tracing the
-          example.
-        </p>
-        <a target="_blank" href={"https://www.youtube.com/watch?v=" + lecture}>
-          Open lecture on YouTube <ArrowUpRight />
-        </a>
-        {playing === lecture ? (
-          <iframe
-            title="Lecture"
-            src={"https://www.youtube-nocookie.com/embed/" + lecture}
-            allowFullScreen
-          />
-        ) : (
-          <button className="player" onClick={() => play(lecture)}>
-            <BookOpen />
-            Load embedded lecture · {t[0]}
-          </button>
-        )}
-        <p>{t[2]}</p>
-      </>
-    ),
     Problem: problem && (
       <>
         <h2>{problem.title}</h2>
@@ -849,6 +835,7 @@ function App() {
     </section>
   );
   const learn = (i) => {
+    setCourse("DSA");
     U(i);
     I(null);
     go("Learn");
@@ -1040,6 +1027,22 @@ function App() {
         {current.breaks.map(
           (d) => !c.breaks.includes(d) && <p key={d}>Study on {fmt(d)}</p>,
         )}
+        {current.resources.length > 0 && !c.resources.length && (
+          <p>Restore the JotSpace curriculum and playlist.</p>
+        )}
+        {JSON.stringify(current.stars) !== JSON.stringify(c.stars) && (
+          <p>
+            Practice pace · {c.stars?.filter((n) => n === 1).length} beginner,{" "}
+            {c.stars?.filter((n) => n === 2).length} intermediate,{" "}
+            {c.stars?.filter((n) => n === 3).length} advanced
+          </p>
+        )}
+        {JSON.stringify(current.ratings) !== JSON.stringify(c.ratings) && (
+          <p>
+            Starting ratings · Codeforces {c.ratings?.Codeforces ?? "—"} ·
+            LeetCode {c.ratings?.LeetCode ?? "—"}
+          </p>
+        )}
         {c.resources.map((r) => (
           <p key={r.id}>
             {topics[r.id][0]} · {r.lectures.map((l) => l.title).join(" / ")} ·{" "}
@@ -1220,7 +1223,12 @@ function App() {
             Rebuild plan <ArrowRight />
           </button>
         </section>
-        <Preferences c={current} propose={propose} key={s.versions.length} />
+        <Preferences
+          s={s}
+          c={current}
+          propose={propose}
+          key={s.versions.length}
+        />
       </div>
       <div className="rail">
         <section>
@@ -1319,7 +1327,7 @@ function App() {
         </section>
         <section>
           <h2>Data & reminders</h2>
-          <button onClick={() => download("traverse.json", JSON.stringify(s))}>
+          <button onClick={() => download("jotspace.json", JSON.stringify(s))}>
             Export backup
           </button>
           <button onClick={() => calendar([s.days.at(-1), ...future])}>
@@ -1377,51 +1385,10 @@ function App() {
         go,
         tick,
       }}
-      video={
-        <>
-          {screens.Learn}
-          <a
-            target="_blank"
-            href={
-              material?.lectures[1].url ||
-              "https://www.youtube.com/watch?v=" + lesson(topic, c).backup
-            }
-          >
-            Alternate lecture ·{" "}
-            {material?.lectures[1].language || lesson(topic, c).backupLabel}
-          </a>
-          {material && (
-            <p>
-              <a href={material.references[0].url} target="_blank">
-                {material.references[0].title}
-              </a>
-            </p>
-          )}
-          <h3>Reference sheets</h3>
-          <div className="wrap">
-            <a
-              href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
-              target="_blank"
-            >
-              Striver’s A2Z
-            </a>
-            <a
-              href="https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/"
-              target="_blank"
-            >
-              SDE sheet
-            </a>
-            <a
-              href="https://takeuforward.org/interviews/strivers-cp-sheet/"
-              target="_blank"
-            >
-              CP sheet
-            </a>
-          </div>
-        </>
-      }
+      video={<Lecture i={topic} c={c} material={material} />}
     />
   );
+
   const upNext = (
     <section>
       <h2>Next study day</h2>
@@ -1507,7 +1474,68 @@ function App() {
       </div>
     ),
     Practice: <Practice s={s} api={api} show={showProblem} notify={notify} />,
-    Learn: learnPage,
+    Learn: (
+      <>
+        <div className="courseBar">
+          <div className="wrap">
+            {["DSA", "Languages"].map((n) => (
+              <button
+                key={n}
+                aria-pressed={n === course}
+                onClick={() => go(n === "Languages" ? "Languages" : "Learn")}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+          {course === "DSA" && (
+            <details className="courseAI">
+              <summary>
+                {c.resources.length ? "AI resources" : "JotSpace curriculum"}
+              </summary>
+              <p>
+                Default lessons use one playlist and built-in theory. AI can
+                suggest alternate resources and a revised sequence.
+              </p>
+              {c.resources.length > 0 && (
+                <button
+                  onClick={() =>
+                    propose({
+                      resources: [],
+                      preferred: [],
+                      order: trackOrder[Math.max(0, tracks.indexOf(c.track))],
+                    })
+                  }
+                >
+                  Reset to default
+                </button>
+              )}
+              {s.hasKey ? (
+                <>
+                  <p>
+                    Requests send plan context and history to OpenAI. API and
+                    web search charges apply.
+                  </p>
+                  <button disabled={!!busy} onClick={() => ask("personalize")}>
+                    Request AI proposal
+                  </button>
+                  {draft?.resources && (
+                    <button onClick={() => propose(draft)}>
+                      Review AI lessons
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button onClick={() => go("Settings")}>
+                  Connect an API key
+                </button>
+              )}
+            </details>
+          )}
+        </div>
+        {course === "DSA" ? learnPage : <Foundations c={c} s={s} api={api} />}
+      </>
+    ),
     Settings: settings,
     "Review changes": compare,
     Problem: problem && (
@@ -1544,17 +1572,13 @@ function App() {
       <div className="desk mapDesk">
         <StudyCalendar s={s} c={current} open={open} propose={propose} />
         <div className="rail">
-          <p className="caption">
-            Future sessions assume you finish today’s work. Unfinished tasks
-            move forward within your daily limit.
-          </p>
-          <details className="panel" id="adjust">
-            <summary>Adjust schedule</summary>
-            {changes}
-          </details>
           <details className="panel">
             <summary>Weekly milestones</summary>
             {outline}
+          </details>
+          <details className="panel" id="adjust">
+            <summary>Adjust schedule</summary>
+            {changes}
           </details>
           <section>
             <h2>Plan history</h2>
@@ -1733,12 +1757,14 @@ function App() {
               <button className="bare grow" onClick={() => learn(w.i)}>
                 {topics[w.i][0]}
               </button>
-              <meter
-                aria-label={topics[w.i][0]}
-                min="0"
-                max="5"
-                value={Math.min(5, w.n)}
-              />
+              <span
+                className="masteryDots"
+                aria-label={w.n + " unaided solves"}
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <i key={n} className={n <= w.n ? "earned" : ""} />
+                ))}
+              </span>
               <span>
                 {w.n} / {w.total} · {w.hard} to retry
               </span>
@@ -1818,6 +1844,7 @@ function App() {
       <header className={active ? "signed" : ""}>
         {brand}
         <div className="grow" />
+        {active && !editing && <Tools {...{ s, day, go, learn, pages }} />}
         {active && !editing && (
           <button className="languageBar" onClick={() => go("Settings")}>
             <CodeXml />
@@ -1954,7 +1981,7 @@ function App() {
                         fmt(c.deadline),
                       Practice:
                         "Find your next problem or build a personal queue.",
-                      Learn: "Lessons and practice in " + c.lang,
+                      Learn: "Study a language or follow your DSA path.",
                       Progress: "Your practice history and next steps",
                       Revision: "Recall and revisit past mistakes",
                       Contests: "Live rounds, virtual practice and upsolving",

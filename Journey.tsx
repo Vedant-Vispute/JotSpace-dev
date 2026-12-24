@@ -1,3 +1,4 @@
+import { Baseline } from "./Chrome";
 import { GoalEditor, validGoals, GoalList } from "./Goals";
 import { Target } from "lucide-react";
 import { Magnet, Workload } from "./Interactions";
@@ -120,23 +121,6 @@ const trackHelp = [
   "Work towards rated rounds and upsolving.",
   "Start with syntax, loops and your first solve.",
 ];
-const skills = [
-  "Write loops and functions",
-  "Traverse an array and find its maximum",
-  "Count frequencies with a map",
-  "Find a pair with two pointers",
-  "Implement binary search",
-  "Match brackets with a stack",
-  "Traverse a tree",
-  "Use BFS or DFS on a graph",
-  "Write a DP recurrence",
-  "Justify a greedy choice",
-  "Sort an array using a comparator",
-  "Reverse a linked list",
-  "Use a priority queue",
-  "Generate subsets recursively",
-  "Maintain a sliding window",
-];
 const icon = [GraduationCap, BriefcaseBusiness, Trophy, BookOpen];
 const descriptions = [
   "C++17 · STL",
@@ -203,42 +187,7 @@ export function Choices({ c, change, field, items, help = [] }) {
     </div>
   );
 }
-export function Skills({ c, change }) {
-  const list = c.strengths || [],
-    next = learningOrder(c)[0];
-  return (
-    <>
-      <div className="skillGrid">
-        {skills.map((x, i) => (
-          <button
-            key={x}
-            aria-pressed={list.includes(i)}
-            disabled={
-              !list.includes(i) &&
-              next === i &&
-              list.length + c.skip.length >= topics.length - 1
-            }
-            onClick={() =>
-              change({
-                level: 0,
-                strengths: list.includes(i)
-                  ? list.filter((n) => n !== i)
-                  : [...list, i],
-              })
-            }
-          >
-            <i>{list.includes(i) && <Check />}</i>
-            {x}
-          </button>
-        ))}
-      </div>
-      <p className="callout">
-        Recommended start · <b>{topics[next ?? 0][0]}</b>
-      </p>
-    </>
-  );
-}
-export function Preferences({ c, propose }) {
+export function Preferences({ c, propose, s }) {
   const [draft, set] = useState({
     ...c,
     lang: c.spoken ? c.lang : "C++",
@@ -276,9 +225,8 @@ export function Preferences({ c, propose }) {
       />
       <h3>Preparation goal</h3>
       <TrackPicker c={draft} change={change} editing />
-      <h3>What can you solve without help?</h3>
-      <p>Choose skills to skip during practice. All lessons stay available.</p>
-      <Skills c={draft} change={change} />
+      <h3>Current level</h3>
+      <Baseline s={s} c={draft} change={change} />
       <button
         className="primary"
         onClick={() =>
@@ -304,7 +252,7 @@ const titles = [
   "Set your study rhythm",
   "Choose your languages",
   "Bring in your history",
-  "Where should we start?",
+  "What’s your current level?",
   "Your training plan",
 ];
 const sub = [
@@ -313,7 +261,7 @@ const sub = [
   "Leave room for classes, exams and time off.",
   "Your coding language and the language you learn in can be different.",
   "Optional. Use public handles to skip solved problems. No passwords needed.",
-  "Choose only the skills you can use independently. Leave them blank to start from scratch.",
+  "Add your current ratings if you know them, then choose a starting level.",
   "Check the pace, explore the calendar and adjust anything before you commit.",
 ];
 export function Journey({
@@ -409,7 +357,7 @@ export function Journey({
           problems and let you decide what to revisit.
         </p>
       )}
-      <Skills c={c} change={change} />
+      <Baseline c={c} change={change} s={s} />
     </>,
     <>
       <Workload s={s} c={c} />
@@ -429,7 +377,7 @@ export function Journey({
       {step !== 6 && (
         <div className="blueprint spotlight">
           <div className="plateTitle">
-            <span>TRAVERSE / DSA</span>
+            <span>JOTSPACE / DSA</span>
             <h2>{step === 0 ? "Build your path." : c.track}</h2>
           </div>
           <StackArt symbol={["</>", "{}", "01", "++", "@", "[]"][step]} />

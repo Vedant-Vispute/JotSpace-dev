@@ -271,11 +271,21 @@ export function GoalList({ s, c, contests = false }) {
               {g.platform} · {g.deadline}
             </small>
             {g.target > 0 && value != null && (
-              <progress
+              <span
+                className="goalOrbit"
+                role="progressbar"
                 aria-label={goalLabel(g)}
-                value={value}
-                max={g.target}
-              />
+                aria-valuenow={Math.min(value, g.target)}
+                aria-valuemin={0}
+                aria-valuemax={g.target}
+                style={
+                  {
+                    "--achieved": Math.min(100, (value / g.target) * 100) + "%",
+                  } as any
+                }
+              >
+                <b>{Math.min(100, Math.round((value / g.target) * 100))}%</b>
+              </span>
             )}
             <small>
               {g.target > 0

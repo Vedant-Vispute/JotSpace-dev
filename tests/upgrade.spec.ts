@@ -45,6 +45,7 @@ test("upgrade preserves history, supports C++ and calendar interactions", async 
   expect(changed.config.lang).toBe("C++");
   expect(changed.config.spoken).toBe("Hinglish");
   await page.locator("nav").getByText("Learn").click();
+  await page.getByText("Examples", { exact: true }).click();
   await expect(page.locator("pre").first()).toContainText("int main()");
   await page.locator("nav").getByText("Roadmap").click();
   await page.locator(".dateTile.now").hover();
@@ -81,7 +82,7 @@ test("returning learner can review and cancel a rebuild without replacing their 
   await page.getByRole("button", { name: "Rebuild plan" }).click();
   for (let n = 0; n < 5; n++) {
     if (n === 3) await page.getByText("Hindi", { exact: true }).click();
-    if (n === 4) await page.getByText("Write loops and functions").click();
+    if (n === 4) await page.getByLabel("First programs 2 stars").click();
     await page.locator("article .primary").click();
   }
   await page.locator("article .primary").click();

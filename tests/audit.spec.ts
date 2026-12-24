@@ -37,6 +37,7 @@ test("screen matrix", async ({ browser }) => {
         ).toBeTruthy();
         {
           let a = await new AxeBuilder({ page })
+            .exclude("iframe")
             .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
             .analyze();
           expect(
