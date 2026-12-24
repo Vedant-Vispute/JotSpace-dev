@@ -1,3 +1,4 @@
+import {coach,materials} from './ai.ts'
 import {sync} from './sync.ts'
 import http from 'node:http'
 import fs from 'node:fs'
@@ -7,15 +8,22 @@ import {advance,date,defaults,add,problems} from './engine.ts'
 const port=Number(process.env.PORT||4317),host='127.0.0.1:'+port
 const fresh=()=>({version:1,zone:'Asia/Kolkata',days:[],profiles:{},names:{LeetCode:'',Codeforces:''},notes:{},mistakes:{},versions:[],contests:[],practice:{},chat:[]})
 const topic=z.int().min(0).max(9),text=z.string().max(10000),platform=z.enum(['LeetCode','Codeforces'])
-const config=z.object({platform,kind:z.enum(['Problems','Rating']),target:z.int().min(1).max(10000),minutes:z.int().min(30).max(720),off:z.array(z.int().min(0).max(6)).max(6),lang:z.enum(['Python','JavaScript']),level:z.int().min(0).max(2),deadline:z.iso.date(),skip:z.array(topic).max(9),focus:z.int().min(-1).max(9),repeat:z.int().optional(),breaks:z.array(z.iso.date()),resources:z.array(z.never()),order:z.array(topic),preferred:z.array(text)})
+const config=z.object({platform,kind:z.enum(['Problems','Rating']),target:z.int().min(1).max(10000),minutes:z.int().min(30).max(720),off:z.array(z.int().min(0).max(6)).max(6),lang:z.enum(['Python','JavaScript']),level:z.int().min(0).max(2),deadline:z.iso.date(),skip:z.array(topic).max(9),focus:z.int().min(-1).max(9),repeat:z.int().optional(),breaks:z.array(z.iso.date()),resources:z.array(materials),order:z.array(topic),preferred:z.array(text)})
 const dict=z.record(z.string().regex(/^[\w-]+$/),text)
 const safeURL=z.url({protocol:/^https$/,hostname:/^(www\.youtube\.com|youtu\.be|cp-algorithms\.com|usaco\.guide|cses\.fi|takeuforward\.org|codeforces\.com|leetcode\.com|docs\.python\.org|developer\.mozilla\.org)$/})
-const backup=z.object({version:z.literal(1),zone:z.string().max(80),days:z.array(z.object({date:z.iso.date(),items:z.array(z.object({id:text,title:text,t:topic,min:z.int().positive(),done:z.boolean().optional(),feedback:text.optional(),spent:z.int().optional()}))})),profiles:z.record(platform,z.any()).or(z.object({LeetCode:z.any().optional(),Codeforces:z.any().optional()})),names:z.record(platform,z.string().regex(/^[\w.-]{0,40}$/)),notes:dict,mistakes:dict,config,versions:z.array(z.object({date:z.iso.date(),before:config.optional(),after:config})),contests:z.array(z.object({p:platform,title:text,time:z.number(),url:safeURL})),practice:dict,chat:z.array(z.array(text))})
+const backup=z.object({version:z.literal(1),zone:z.string().max(80),days:z.array(z.object({date:z.iso.date(),items:z.array(z.object({id:text,title:text,t:topic,min:z.int().positive(),done:z.boolean().optional(),feedback:text.optional(),spent:z.int().optional()}))})),profiles:z.partialRecord(platform,z.object({rating:z.number().optional(),count:z.int().nonnegative(),history:z.array(z.tuple([z.iso.date(),z.number()])),solves:z.record(z.string(),z.iso.date()).optional(),asof:z.iso.date(),synced:z.number().optional(),manual:z.boolean().optional()})),names:z.record(platform,z.string().regex(/^[\w.-]{0,40}$/)),notes:dict,mistakes:dict,config,versions:z.array(z.object({date:z.iso.date(),before:config.optional(),after:config})),contests:z.array(z.object({p:platform,title:text,time:z.number(),url:safeURL})),practice:dict,chat:z.array(z.array(text))})
 let lock=Promise.resolve()
 async function action(b){
  let s=read('user')||fresh(),today=date(s.zone)
  advance(s,today)
  if(b.op==='setup'){if(b.key!==undefined)key(z.string().trim().max(500).parse(b.key));for(let p of Object.keys(s.names)){let name=z.string().regex(/^[\w.-]{0,40}$/).parse(b.names[p]);if(name!==s.names[p])delete s.profiles[p];s.names[p]=name}}
+ if(['chat','hint','personalize'].includes(b.op)){
+ if(!s.config||!key())throw Error()
+ let result=await coach(s,b,today)
+ if(b.op!=='hint')s.chat.push([b.message||'Personalize plan',result.answer])
+ write('user',s)
+ return {...s,today,hasKey:true,result}
+ }
  if(b.op==='sync')await sync(s,today)
  if(b.op==='note'||b.op==='mistake'||b.op==='practice'){
  const id=z.string().regex(/^[\w-]+$/).parse(b.id)
