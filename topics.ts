@@ -135,7 +135,23 @@ export const topics = [
     "let a=[1,3,2],s=a[0]+a[1];\nconsole.log(s);\nfor(let i=2;i<a.length;i++){\n  s+=a[i]-a[i-2];console.log(s)\n}",
   ],
 ];
-export const prerequisites=[[],[0],[1],[1],[1,10],[1],[5,13],[6],[13],[10],[1],[1],[4,6],[1],[3]]
+export const prerequisites = [
+  [],
+  [0],
+  [1],
+  [1],
+  [1, 10],
+  [1],
+  [5, 13],
+  [6],
+  [13],
+  [10],
+  [1],
+  [1],
+  [4, 6],
+  [1],
+  [3],
+];
 export const templates = [
   [0, 1, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
   [0, 1, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
