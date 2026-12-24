@@ -15,7 +15,10 @@ export const defaults = {
   target: 50,
   minutes: 60,
   off: [0],
-  lang: "C++", spoken:"Hinglish", track:"Campus placements", strengths:[],
+  lang: "C++",
+  spoken: "Hinglish",
+  track: "Campus placements",
+  strengths: [],
   level: 0,
   skip: [],
   focus: -1,
@@ -78,7 +81,9 @@ export function plan(s, start, n = 14) {
       }
   let order = (
     c.order.length ? c.order : templates[Number(c.platform === "Codeforces")]
-  ).filter((t) => t >= c.level && !c.skip.includes(t) && !c.strengths?.includes(t));
+  ).filter(
+    (t) => t >= c.level && !c.skip.includes(t) && !c.strengths?.includes(t),
+  );
   if (c.focus >= 0) order = [c.focus, ...order.filter((t) => t !== c.focus)];
   const queue: any[] = [],
     lists = order.map((t) =>
@@ -101,16 +106,21 @@ export function plan(s, start, n = 14) {
   );
   for (let k = 0; k < 60; k += quota)
     order.forEach((t, j) => {
+      // Keep the first programming block short so arrays follow the first solve.
+      const from = t === 0 && k > 0 ? k - quota + 1 : k;
+      const to =
+        t === 0 ? Math.min(60, k + quota >= 60 ? 60 : k + 1) : k + quota;
+      const block = lists[j].slice(from, to);
       let id = "lesson" + t + (c.focus === t ? "-" + (c.repeat || 0) : "");
       if (
         !done.has(id) &&
         ((!k && (!lists[j].length || c.focus === t)) ||
-          lists[j].slice(k, k + quota).some((x) => !done.has(x.id)))
+          block.some((x) => !done.has(x.id)))
       ) {
         queue.push({ id, t, title: topics[t][0], min: 20 });
         done.add(id);
       }
-      for (let x of lists[j].slice(k, k + quota))
+      for (let x of block)
         if (!done.has(x.id))
           queue.push({
             id: x.id,
@@ -206,4 +216,3 @@ export function streak(days) {
   }
   return n;
 }
-

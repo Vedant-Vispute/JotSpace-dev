@@ -30,7 +30,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "./style.css";
 import { StudyCalendar } from "./Calendar";
-import { Journey, Preferences, StackArt } from "./Journey";
+import { Journey, Preferences, StackArt, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
 import {
   Layers,
@@ -110,7 +110,9 @@ function App() {
       deadline: add(date("Asia/Kolkata"), 90),
     }),
     [step, S] = use(0),
-    [page, P] = use("Home"),
+    [page, P] = use(
+      pages.find((p) => p.toLowerCase() === location.hash.slice(1)) || "Home",
+    ),
     [theme, T] = use(localStorage.theme || "System"),
     [err, E] = use(""),
     [busy, B] = use(""),
@@ -120,7 +122,19 @@ function App() {
     [item, I] = use<any>(null),
     [dialog, D] = use(""),
     [topic, U] = use(0);
+  useEffect(() => {
+    const jump = () => {
+      const target = pages.find(
+        (p) => p.toLowerCase() === location.hash.slice(1),
+      );
+      if (target) go(target);
+    };
+    window.addEventListener("hashchange", jump);
+    return () => window.removeEventListener("hashchange", jump);
+  }, [s]);
   function go(p) {
+    if (pages.includes(p))
+      window.history.replaceState(null, "", "#" + p.toLowerCase());
     edit(false);
     play("");
     if (p !== "Review changes" && s?.config) C(s.config);
@@ -751,59 +765,56 @@ function App() {
       {x.title} · {x.difficulty}
     </button>
   );
-  const outline = (
-    <section className="milestones">
-      <h2>Milestones</h2>
-      <p>
-        Weekly goal ·{" "}
-        {Math.ceil(
-          need /
-            Math.max(
-              1,
-              Math.ceil(
-                (Date.parse(c.deadline) - Date.parse(start) + 86400000) /
-                  604800000,
-              ),
-            ),
-        )}{" "}
-        {c.kind === "Problems" ? "new solves" : "rating points (aspirational)"}
-      </p>
-      {["Foundations", "Search & structure", "Advanced patterns"].map(
-        (name, i) => (
-          <div className="row" key={name}>
-            <b>{name}</b>
-            <span className="grow">
-              {topics
-                .map((t, j) =>
-                  j >= c.level &&
-                  !c.skip.includes(j) &&
-                  !c.strengths?.includes(j) &&
-                  [j < 3, j >= 3 && j < 7, j >= 7][i]
-                    ? t[0]
-                    : null,
-                )
-                .filter(Boolean)
-                .join(", ") || "Covered"}
-            </span>
-            <small>
-              By{" "}
-              {add(
-                start,
-                Math.max(
-                  0,
-                  Math.floor(
-                    (((Date.parse(c.deadline) - Date.parse(start)) / 86400000) *
-                      (i + 1)) /
-                      3,
-                  ),
-                ),
-              )}
-            </small>
-          </div>
+  const outline =
+    ((!active && step === 12) ||
+      (editing && step === 12) ||
+      page === "Roadmap") &&
+    (() => {
+      const days = plan(
+        { ...s, config: c },
+        start,
+        Math.max(
+          0,
+          Math.min(
+            1096,
+            1 + (Date.parse(c.deadline) - Date.parse(start)) / 86400000,
+          ),
         ),
-      )}
-    </section>
-  );
+      );
+      return (
+        <section className="milestones">
+          <h2>Weekly milestones</h2>
+          <p>
+            Projected from your current pace and available study days. Each week
+            adapts to your progress.
+          </p>
+          {Array.from({ length: Math.ceil(days.length / 7) }, (_, i) => {
+            const week = days.slice(7 * i, 7 * i + 7),
+              work = week.flatMap((d) => d.items),
+              ids = Array.from(new Set(work.map((x) => x.t)));
+            return (
+              <div className="row" key={i}>
+                <b>Week {i + 1}</b>
+                <span className="grow">
+                  <b>
+                    {ids.map((n) => topics[n][0]).join(" · ") ||
+                      "No scheduled work"}
+                  </b>
+                  <br />
+                  <small>
+                    {fmt(week[0].date)} – {fmt(week.at(-1).date)}
+                  </small>
+                </span>
+                <small>
+                  {work.filter((x) => problems.has(x.id)).length} problems ·{" "}
+                  {sum(work)} min
+                </small>
+              </div>
+            );
+          })}
+        </section>
+      );
+    })();
   const propose = (patch) => {
     C({ ...current, ...patch });
     go("Review changes");
@@ -811,6 +822,7 @@ function App() {
   const savePlan = async () => {
     if (await api("plan", { config: c })) {
       F(null);
+      window.history.replaceState(null, "", "#today");
       P("Today");
       window.scrollTo(0, 0);
     }
@@ -1176,6 +1188,10 @@ function App() {
       </section>
     </>
   );
+  const path = routeFor(c).filter(
+    (i) => i >= c.level && !c.skip.includes(i) && !c.strengths?.includes(i),
+  );
+  const nextLesson = path[(path.indexOf(topic) + 1) % path.length] ?? 0;
   const learnPage = (
     <>
       <label>
@@ -1213,8 +1229,8 @@ function App() {
           <p>No matching exercises in this platform catalog.</p>
         )}
         {note("note", "topic" + topic, "Lesson notes")}
-        <button onClick={() => learn((topic + 1) % topics.length)}>
-          Next topic <ArrowRight />
+        <button onClick={() => learn(nextLesson)}>
+          Next · {topics[nextLesson][0]} <ArrowRight />
         </button>
       </section>
       <details className="panel">
@@ -1330,7 +1346,7 @@ function App() {
           {changes}
         </details>
         <details className="panel">
-          <summary>Phases and weekly targets</summary>
+          <summary>Weekly milestones</summary>
           {outline}
         </details>
         <section>

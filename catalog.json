@@ -4320,6 +4320,486 @@
   "url": "https://codeforces.com/problemset/problem/580/E"
  },
  {
+  "p": "Codeforces",
+  "id": "cf169A",
+  "title": "Chores",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/169/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf551A",
+  "title": "GukiZ and Contest",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/551/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf648B",
+  "title": "Собери стол",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/648/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf723A",
+  "title": "The New Year: Meeting Friends",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/723/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf769A",
+  "title": "Year of University Entrance",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/769/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf937A",
+  "title": "Olympiad",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/937/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf984A",
+  "title": "Game",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/984/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf992A",
+  "title": "Nastya and an Array",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/992/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1092B",
+  "title": "Teams Forming",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1092/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1220A",
+  "title": "Cards",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1220/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1398B",
+  "title": "Substring Removal Game",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1398/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1399A",
+  "title": "Remove Smallest",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1399/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1430B",
+  "title": "Barrels",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1430/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1445A",
+  "title": "Array Rearrangment",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1445/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1450A",
+  "title": "Avoid Trygub",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1450/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1473A",
+  "title": "Replacing Elements",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1473/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1487A",
+  "title": "Arena",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1487/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1497A",
+  "title": "Meximization",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1497/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1526A",
+  "title": "Mean Inequality",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1526/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1552A",
+  "title": "Subsequence Permutation",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1552/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1557A",
+  "title": "Ezzat and Two Subsequences",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1557/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1561A",
+  "title": "Simply Strange Sort",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1561/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1592A",
+  "title": "Gamer Hemose",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1592/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1617A",
+  "title": "Forbidden Subsequence",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1617/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1618A",
+  "title": "Polycarp and Sums of Subsequences",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1618/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1626A",
+  "title": "Equidistant Letters",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1626/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1629A",
+  "title": "Download More RAM",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1629/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1637A",
+  "title": "Sorting Parts",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1637/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1646B",
+  "title": "Quality vs Quantity",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1646/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1654A",
+  "title": "Maximum Cake Tastiness",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1654/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1656A",
+  "title": "Good Pairs",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1656/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1669B",
+  "title": "Triple",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1669/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1670A",
+  "title": "Prof. Slim",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1670/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1676B",
+  "title": "Equal Candies",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1676/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1688B",
+  "title": "Patchouli's Magical Talisman",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1688/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1689A",
+  "title": "Lex String",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1689/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1692B",
+  "title": "All Distinct",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1692/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1705A",
+  "title": "Mark the Photographer",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1705/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1720B",
+  "title": "Interesting Sum",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1720/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1728A",
+  "title": "Colored Balls: Revisited",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1728/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1730A",
+  "title": "Planets",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1730/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1733A",
+  "title": "Consecutive Sum",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1733/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1734A",
+  "title": "Select Three Sticks",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1734/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1736A",
+  "title": "Make A Equal to B",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1736/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1738A",
+  "title": "Glory Addicts",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1738/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1740B",
+  "title": "Jumbo Extra Cheese 2",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1740/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1742B",
+  "title": "Increasing",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1742/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1760C",
+  "title": "Advantage",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1760/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1760A",
+  "title": "Medium Number",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1760/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1767B",
+  "title": "Block Towers",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1767/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1783A",
+  "title": "Make it Beautiful",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1783/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1792A",
+  "title": "GamingForces",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1792/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1798A",
+  "title": "Showstopper",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1798/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1822B",
+  "title": "Karina and Array",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1822/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1836A",
+  "title": "Destroyer",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1836/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1843A",
+  "title": "Sasha and Array Coloring",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1843/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1847A",
+  "title": "The Man who became a God ",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1847/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1850B",
+  "title": "Ten Words of Wisdom",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1850/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1850A",
+  "title": "To My Critics",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1850/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1851B",
+  "title": "Parity Sort",
+  "difficulty": "800",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1851/B"
+ },
+ {
   "p": "LeetCode",
   "id": "two-sum",
   "title": "Two Sum",
@@ -5366,6 +5846,246 @@
   "difficulty": "Easy",
   "t": 5,
   "url": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "remove-duplicates-from-sorted-list",
+  "title": "Remove Duplicates from Sorted List",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "remove-linked-list-elements",
+  "title": "Remove Linked List Elements",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/remove-linked-list-elements/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/reverse-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "binary-watch",
+  "title": "Binary Watch",
+  "difficulty": "Easy",
+  "t": 13,
+  "url": "https://leetcode.com/problems/binary-watch/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-harmonious-subsequence",
+  "title": "Longest Harmonious Subsequence",
+  "difficulty": "Easy",
+  "t": 14,
+  "url": "https://leetcode.com/problems/longest-harmonious-subsequence/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-product-of-three-numbers",
+  "title": "Maximum Product of Three Numbers",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/maximum-product-of-three-numbers/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-average-subarray-i",
+  "title": "Maximum Average Subarray I",
+  "difficulty": "Easy",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-average-subarray-i/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "set-mismatch",
+  "title": "Set Mismatch",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/set-mismatch/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "kth-largest-element-in-a-stream",
+  "title": "Kth Largest Element in a Stream",
+  "difficulty": "Easy",
+  "t": 12,
+  "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-hashset",
+  "title": "Design HashSet",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-hashset/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-hashmap",
+  "title": "Design HashMap",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-hashmap/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "largest-number-at-least-twice-of-others",
+  "title": "Largest Number At Least Twice of Others",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/largest-number-at-least-twice-of-others/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "largest-perimeter-triangle",
+  "title": "Largest Perimeter Triangle",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/largest-perimeter-triangle/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximize-sum-of-array-after-k-negations",
+  "title": "Maximize Sum Of Array After K Negations",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "matrix-cells-in-distance-order",
+  "title": "Matrix Cells in Distance Order",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/matrix-cells-in-distance-order/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "last-stone-weight",
+  "title": "Last Stone Weight",
+  "difficulty": "Easy",
+  "t": 12,
+  "url": "https://leetcode.com/problems/last-stone-weight/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "height-checker",
+  "title": "Height Checker",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/height-checker/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "relative-sort-array",
+  "title": "Relative Sort Array",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/relative-sort-array/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-absolute-difference",
+  "title": "Minimum Absolute Difference",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/minimum-absolute-difference/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "convert-binary-number-in-a-linked-list-to-integer",
+  "title": "Convert Binary Number in a Linked List to Integer",
+  "difficulty": "Easy",
+  "t": 11,
+  "url": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "rank-transform-of-an-array",
+  "title": "Rank Transform of an Array",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/rank-transform-of-an-array/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "the-k-weakest-rows-in-a-matrix",
+  "title": "The K Weakest Rows in a Matrix",
+  "difficulty": "Easy",
+  "t": 12,
+  "url": "https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "check-if-n-and-its-double-exist",
+  "title": "Check If N and Its Double Exist",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/check-if-n-and-its-double-exist/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sort-integers-by-the-number-of-1-bits",
+  "title": "Sort Integers by The Number of 1 Bits",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "how-many-numbers-are-smaller-than-the-current-number",
+  "title": "How Many Numbers Are Smaller Than the Current Number",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-the-distance-value-between-two-arrays",
+  "title": "Find the Distance Value Between Two Arrays",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/find-the-distance-value-between-two-arrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-subsequence-in-non-increasing-order",
+  "title": "Minimum Subsequence in Non-Increasing Order",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "make-two-arrays-equal-by-reversing-subarrays",
+  "title": "Make Two Arrays Equal by Reversing Subarrays",
+  "difficulty": "Easy",
+  "t": 10,
+  "url": "https://leetcode.com/problems/make-two-arrays-equal-by-reversing-subarrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-product-of-two-elements-in-an-array",
+  "title": "Maximum Product of Two Elements in an Array",
+  "difficulty": "Easy",
+  "t": 12,
+  "url": "https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/"
  },
  {
   "p": "LeetCode",
@@ -7961,6 +8681,822 @@
  },
  {
   "p": "LeetCode",
+  "id": "swap-nodes-in-pairs",
+  "title": "Swap Nodes in Pairs",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/swap-nodes-in-pairs/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "combinations",
+  "title": "Combinations",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/combinations/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reverse-linked-list-ii",
+  "title": "Reverse Linked List II",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/reverse-linked-list-ii/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "restore-ip-addresses",
+  "title": "Restore IP Addresses",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/restore-ip-addresses/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "insertion-sort-list",
+  "title": "Insertion Sort List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/insertion-sort-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "delete-node-in-a-linked-list",
+  "title": "Delete Node in a Linked List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "additive-number",
+  "title": "Additive Number",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/additive-number/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "odd-even-linked-list",
+  "title": "Odd Even Linked List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/odd-even-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "flatten-a-multilevel-doubly-linked-list",
+  "title": "Flatten a Multilevel Doubly Linked List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "matchsticks-to-square",
+  "title": "Matchsticks to Square",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/matchsticks-to-square/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "target-sum",
+  "title": "Target Sum",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/target-sum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "beautiful-arrangement",
+  "title": "Beautiful Arrangement",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/beautiful-arrangement/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-circular-queue",
+  "title": "Design Circular Queue",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-circular-queue/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "shopping-offers",
+  "title": "Shopping Offers",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/shopping-offers/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-circular-deque",
+  "title": "Design Circular Deque",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-circular-deque/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "top-k-frequent-words",
+  "title": "Top K Frequent Words",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/top-k-frequent-words/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "partition-to-k-equal-sum-subsets",
+  "title": "Partition to K Equal Sum Subsets",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-linked-list",
+  "title": "Design Linked List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-length-of-repeated-subarray",
+  "title": "Maximum Length of Repeated Subarray",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-word-in-dictionary",
+  "title": "Longest Word in Dictionary",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/longest-word-in-dictionary/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "accounts-merge",
+  "title": "Accounts Merge",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/accounts-merge/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "split-linked-list-in-parts",
+  "title": "Split Linked List in Parts",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/split-linked-list-in-parts/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "pyramid-transition-matrix",
+  "title": "Pyramid Transition Matrix",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/pyramid-transition-matrix/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "letter-case-permutation",
+  "title": "Letter Case Permutation",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/letter-case-permutation/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "custom-sort-string",
+  "title": "Custom Sort String",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/custom-sort-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "number-of-matching-subsequences",
+  "title": "Number of Matching Subsequences",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/number-of-matching-subsequences/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "ambiguous-coordinates",
+  "title": "Ambiguous Coordinates",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/ambiguous-coordinates/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "linked-list-components",
+  "title": "Linked List Components",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/linked-list-components/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "binary-trees-with-factors",
+  "title": "Binary Trees With Factors",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/binary-trees-with-factors/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-and-replace-in-string",
+  "title": "Find And Replace in String",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/find-and-replace-in-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "new-21-game",
+  "title": "New 21 Game",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/new-21-game/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "split-array-into-fibonacci-sequence",
+  "title": "Split Array into Fibonacci Sequence",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/split-array-into-fibonacci-sequence/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "exam-room",
+  "title": "Exam Room",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/exam-room/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reordered-power-of-2",
+  "title": "Reordered Power of 2",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/reordered-power-of-2/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "groups-of-special-equivalent-strings",
+  "title": "Groups of Special-Equivalent Strings",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/groups-of-special-equivalent-strings/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "fruit-into-baskets",
+  "title": "Fruit Into Baskets",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/fruit-into-baskets/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sort-an-array",
+  "title": "Sort an Array",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/sort-an-array/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "binary-subarrays-with-sum",
+  "title": "Binary Subarrays With Sum",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/binary-subarrays-with-sum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reorder-data-in-log-files",
+  "title": "Reorder Data in Log Files",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/reorder-data-in-log-files/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-area-rectangle",
+  "title": "Minimum Area Rectangle",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/minimum-area-rectangle/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-increment-to-make-array-unique",
+  "title": "Minimum Increment to Make Array Unique",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/minimum-increment-to-make-array-unique/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "bag-of-tokens",
+  "title": "Bag of Tokens",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/bag-of-tokens/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "largest-time-for-given-digits",
+  "title": "Largest Time for Given Digits",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/largest-time-for-given-digits/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reveal-cards-in-increasing-order",
+  "title": "Reveal Cards In Increasing Order",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/reveal-cards-in-increasing-order/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "array-of-doubled-pairs",
+  "title": "Array of Doubled Pairs",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/array-of-doubled-pairs/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "numbers-with-same-consecutive-differences",
+  "title": "Numbers With Same Consecutive Differences",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/numbers-with-same-consecutive-differences/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "pancake-sorting",
+  "title": "Pancake Sorting",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/pancake-sorting/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "k-closest-points-to-origin",
+  "title": "K Closest Points to Origin",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-turbulent-subarray",
+  "title": "Longest Turbulent Subarray",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/longest-turbulent-subarray/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "smallest-string-starting-from-leaf",
+  "title": "Smallest String Starting From Leaf",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/smallest-string-starting-from-leaf/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "binary-string-with-substrings-representing-1-to-n",
+  "title": "Binary String With Substrings Representing 1 To N",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "two-city-scheduling",
+  "title": "Two City Scheduling",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/two-city-scheduling/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-sum-of-two-non-overlapping-subarrays",
+  "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "moving-stones-until-consecutive-ii",
+  "title": "Moving Stones Until Consecutive II",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/moving-stones-until-consecutive-ii/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-string-chain",
+  "title": "Longest String Chain",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/longest-string-chain/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "grumpy-bookstore-owner",
+  "title": "Grumpy Bookstore Owner",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/grumpy-bookstore-owner/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "distant-barcodes",
+  "title": "Distant Barcodes",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/distant-barcodes/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "letter-tile-possibilities",
+  "title": "Letter Tile Possibilities",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/letter-tile-possibilities/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "largest-values-from-labels",
+  "title": "Largest Values From Labels",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/largest-values-from-labels/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "car-pooling",
+  "title": "Car Pooling",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/car-pooling/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "swap-for-longest-repeated-character-substring",
+  "title": "Swap For Longest Repeated Character Substring",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/swap-for-longest-repeated-character-substring/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "invalid-transactions",
+  "title": "Invalid Transactions",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/invalid-transactions/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "compare-strings-by-frequency-of-the-smallest-character",
+  "title": "Compare Strings by Frequency of the Smallest Character",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "remove-zero-sum-consecutive-nodes-from-linked-list",
+  "title": "Remove Zero Sum Consecutive Nodes from Linked List",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "smallest-string-with-swaps",
+  "title": "Smallest String With Swaps",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/smallest-string-with-swaps/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "get-equal-substrings-within-budget",
+  "title": "Get Equal Substrings Within Budget",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/get-equal-substrings-within-budget/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "path-with-maximum-gold",
+  "title": "Path with Maximum Gold",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/path-with-maximum-gold/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "replace-the-substring-for-balanced-string",
+  "title": "Replace the Substring for Balanced String",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/replace-the-substring-for-balanced-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "circular-permutation-in-binary-representation",
+  "title": "Circular Permutation in Binary Representation",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/circular-permutation-in-binary-representation/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-length-of-a-concatenated-string-with-unique-characters",
+  "title": "Maximum Length of a Concatenated String with Unique Characters",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "count-number-of-nice-subarrays",
+  "title": "Count Number of Nice Subarrays",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "greatest-sum-divisible-by-three",
+  "title": "Greatest Sum Divisible by Three",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/greatest-sum-divisible-by-three/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "search-suggestions-system",
+  "title": "Search Suggestions System",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/search-suggestions-system/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "iterator-for-combination",
+  "title": "Iterator for Combination",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/iterator-for-combination/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "remove-covered-intervals",
+  "title": "Remove Covered Intervals",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/remove-covered-intervals/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "divide-array-in-sets-of-k-consecutive-numbers",
+  "title": "Divide Array in Sets of K Consecutive Numbers",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-number-of-occurrences-of-a-substring",
+  "title": "Maximum Number of Occurrences of a Substring",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sum-of-mutated-array-closest-to-target",
+  "title": "Sum of Mutated Array Closest to Target",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "all-elements-in-two-binary-search-trees",
+  "title": "All Elements in Two Binary Search Trees",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/all-elements-in-two-binary-search-trees/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sort-the-matrix-diagonally",
+  "title": "Sort the Matrix Diagonally",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/sort-the-matrix-diagonally/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "filter-restaurants-by-vegan-friendly-price-and-distance",
+  "title": "Filter Restaurants by Vegan-Friendly, Price and Distance",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/filter-restaurants-by-vegan-friendly-price-and-distance/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reduce-array-size-to-the-half",
+  "title": "Reduce Array Size to The Half",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/reduce-array-size-to-the-half/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+  "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "tweet-counts-per-frequency",
+  "title": "Tweet Counts Per Frequency",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/tweet-counts-per-frequency/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-number-of-events-that-can-be-attended",
+  "title": "Maximum Number of Events That Can Be Attended",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "number-of-substrings-containing-all-three-characters",
+  "title": "Number of Substrings Containing All Three Characters",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "rank-teams-by-votes",
+  "title": "Rank Teams by Votes",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/rank-teams-by-votes/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "linked-list-in-binary-tree",
+  "title": "Linked List in Binary Tree",
+  "difficulty": "Medium",
+  "t": 11,
+  "url": "https://leetcode.com/problems/linked-list-in-binary-tree/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sort-integers-by-the-power-value",
+  "title": "Sort Integers by The Power Value",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/sort-integers-by-the-power-value/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-happy-string",
+  "title": "Longest Happy String",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/longest-happy-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+  "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+  "difficulty": "Medium",
+  "t": 13,
+  "url": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "display-table-of-food-orders-in-a-restaurant",
+  "title": "Display Table of Food Orders in a Restaurant",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-points-you-can-obtain-from-cards",
+  "title": "Maximum Points You Can Obtain from Cards",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "diagonal-traverse-ii",
+  "title": "Diagonal Traverse II",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/diagonal-traverse-ii/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "check-if-a-string-can-break-another-string",
+  "title": "Check If a String Can Break Another String",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/check-if-a-string-can-break-another-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit",
+  "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "rearrange-words-in-a-sentence",
+  "title": "Rearrange Words in a Sentence",
+  "difficulty": "Medium",
+  "t": 10,
+  "url": "https://leetcode.com/problems/rearrange-words-in-a-sentence/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-number-of-vowels-in-a-substring-of-given-length",
+  "title": "Maximum Number of Vowels in a Substring of Given Length",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-two-non-overlapping-sub-arrays-each-with-target-sum",
+  "title": "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "avoid-flood-in-the-city",
+  "title": "Avoid Flood in The City",
+  "difficulty": "Medium",
+  "t": 12,
+  "url": "https://leetcode.com/problems/avoid-flood-in-the-city/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-subarray-of-1s-after-deleting-one-element",
+  "title": "Longest Subarray of 1's After Deleting One Element",
+  "difficulty": "Medium",
+  "t": 14,
+  "url": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/"
+ },
+ {
+  "p": "LeetCode",
   "id": "median-of-two-sorted-arrays",
   "title": "Median of Two Sorted Arrays",
   "difficulty": "Hard",
@@ -8822,5 +10358,293 @@
   "difficulty": "Hard",
   "t": 7,
   "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "merge-k-sorted-lists",
+  "title": "Merge k Sorted Lists",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reverse-nodes-in-k-group",
+  "title": "Reverse Nodes in k-Group",
+  "difficulty": "Hard",
+  "t": 11,
+  "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "n-queens-ii",
+  "title": "N-Queens II",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/n-queens-ii/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "remove-invalid-parentheses",
+  "title": "Remove Invalid Parentheses",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/remove-invalid-parentheses/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "concatenated-words",
+  "title": "Concatenated Words",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/concatenated-words/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "cut-off-trees-for-golf-event",
+  "title": "Cut Off Trees for Golf Event",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/cut-off-trees-for-golf-event/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "24-game",
+  "title": "24 Game",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/24-game/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-sum-of-3-non-overlapping-subarrays",
+  "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "stickers-to-spell-word",
+  "title": "Stickers to Spell Word",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/stickers-to-spell-word/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "special-binary-string",
+  "title": "Special Binary String",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/special-binary-string/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sliding-puzzle",
+  "title": "Sliding Puzzle",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/sliding-puzzle/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sum-of-subsequence-widths",
+  "title": "Sum of Subsequence Widths",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/sum-of-subsequence-widths/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "odd-even-jump",
+  "title": "Odd Even Jump",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/odd-even-jump/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "unique-paths-iii",
+  "title": "Unique Paths III",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/unique-paths-iii/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "vertical-order-traversal-of-a-binary-tree",
+  "title": "Vertical Order Traversal of a Binary Tree",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "subarrays-with-k-different-integers",
+  "title": "Subarrays with K Different Integers",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-number-of-k-consecutive-bit-flips",
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "number-of-squareful-arrays",
+  "title": "Number of Squareful Arrays",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/number-of-squareful-arrays/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "longest-duplicate-substring",
+  "title": "Longest Duplicate Substring",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/longest-duplicate-substring/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "make-array-strictly-increasing",
+  "title": "Make Array Strictly Increasing",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/make-array-strictly-increasing/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "design-skiplist",
+  "title": "Design Skiplist",
+  "difficulty": "Hard",
+  "t": 11,
+  "url": "https://leetcode.com/problems/design-skiplist/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-profit-in-job-scheduling",
+  "title": "Maximum Profit in Job Scheduling",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "tiling-a-rectangle-with-the-fewest-squares",
+  "title": "Tiling a Rectangle with the Fewest Squares",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-score-words-formed-by-letters",
+  "title": "Maximum Score Words Formed by Letters",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/maximum-score-words-formed-by-letters/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-moves-to-move-a-box-to-their-target-location",
+  "title": "Minimum Moves to Move a Box to Their Target Location",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "verbal-arithmetic-puzzle",
+  "title": "Verbal Arithmetic Puzzle",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/verbal-arithmetic-puzzle/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "jump-game-v",
+  "title": "Jump Game V",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/jump-game-v/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "construct-target-array-with-multiple-sums",
+  "title": "Construct Target Array With Multiple Sums",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "largest-multiple-of-three",
+  "title": "Largest Multiple of Three",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/largest-multiple-of-three/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-performance-of-a-team",
+  "title": "Maximum Performance of a Team",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/maximum-performance-of-a-team/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "pizza-with-3n-slices",
+  "title": "Pizza With 3n Slices",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/pizza-with-3n-slices/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reducing-dishes",
+  "title": "Reducing Dishes",
+  "difficulty": "Hard",
+  "t": 10,
+  "url": "https://leetcode.com/problems/reducing-dishes/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "constrained-subsequence-sum",
+  "title": "Constrained Subsequence Sum",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/constrained-subsequence-sum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows",
+  "title": "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+  "difficulty": "Hard",
+  "t": 12,
+  "url": "https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "probability-of-a-two-boxes-having-the-same-number-of-distinct-balls",
+  "title": "Probability of a Two Boxes Having The Same Number of Distinct Balls",
+  "difficulty": "Hard",
+  "t": 13,
+  "url": "https://leetcode.com/problems/probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "max-value-of-equation",
+  "title": "Max Value of Equation",
+  "difficulty": "Hard",
+  "t": 14,
+  "url": "https://leetcode.com/problems/max-value-of-equation/"
  }
 ]

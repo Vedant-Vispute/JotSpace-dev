@@ -26,9 +26,15 @@ let tags = [
   "graph",
   "dynamic programming",
   "greedy",
+  "sorting",
+  "linked list",
+  "heap",
+  "backtracking",
+  "sliding window",
 ];
-let out = [];
+let out = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
 function add(p, id, title, difficulty, list, url) {
+  if (out.some((x) => x.id === id)) return;
   let i = tags.findIndex((t) => list.includes(t));
   for (let j = tags.length - 1; j >= 0; j--)
     if (list.includes(tags[j])) {
@@ -52,6 +58,7 @@ for (let x of cf
     x.tags.map(
       (t) =>
         ({
+          sortings: "sorting",
           implementation: "array",
           trees: "tree",
           graphs: "graph",
@@ -78,17 +85,17 @@ for (let i = 0; i < 1500; i += 100) {
         "https://leetcode.com/problems/" + x.titleSlug + "/",
       );
   console.log(i, out.length);
-  fs.writeFileSync(
-    "catalog.json",
-    JSON.stringify(
-      out.sort(
-        (a, b) =>
-          ["Easy", "Medium", "Hard"].indexOf(a.difficulty) -
-          ["Easy", "Medium", "Hard"].indexOf(b.difficulty),
-      ),
-      null,
-      1,
-    ),
-  );
   await new Promise((r) => setTimeout(r, 1200));
 }
+fs.writeFileSync(
+  "catalog.json",
+  JSON.stringify(
+    out.sort(
+      (a, b) =>
+        ["Easy", "Medium", "Hard"].indexOf(a.difficulty) -
+        ["Easy", "Medium", "Hard"].indexOf(b.difficulty),
+    ),
+    null,
+    1,
+  ),
+);

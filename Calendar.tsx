@@ -27,6 +27,11 @@ const labels = [
   "Graphs",
   "DP",
   "Greedy",
+  "Sorting",
+  "Lists",
+  "Heaps",
+  "Recursion",
+  "Window",
 ];
 const fmt = (day, options) =>
   new Date(day + "T12:00:00").toLocaleDateString("en-IN", options);

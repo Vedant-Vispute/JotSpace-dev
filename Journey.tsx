@@ -127,6 +127,11 @@ const skills = [
   "Use BFS or DFS on a graph",
   "Write a DP recurrence",
   "Justify a greedy choice",
+  "Sort an array using a comparator",
+  "Reverse a linked list",
+  "Use a priority queue",
+  "Generate subsets recursively",
+  "Maintain a sliding window",
 ];
 const icon = [GraduationCap, BriefcaseBusiness, Trophy, BookOpen];
 const descriptions = [
@@ -206,7 +211,7 @@ export function Skills({ c, change }) {
             disabled={
               !list.includes(i) &&
               next === i &&
-              list.length + c.skip.length >= 9
+              list.length + c.skip.length >= topics.length - 1
             }
             onClick={() =>
               change({

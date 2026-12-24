@@ -1,4 +1,5 @@
-import {languages,spoken,tracks} from './languages.ts';import { coach, materials } from "./ai.ts";
+import { languages, spoken, tracks } from "./languages.ts";
+import { coach, materials } from "./ai.ts";
 import { sync } from "./sync.ts";
 import http from "node:http";
 import fs from "node:fs";
@@ -20,7 +21,7 @@ const fresh = () => ({
   practice: {},
   chat: [],
 });
-const topic = z.int().min(0).max(9),
+const topic = z.int().min(0).max(14),
   text = z.string().max(10000),
   platform = z.enum(["LeetCode", "Codeforces"]);
 const config = z.object({
@@ -29,11 +30,14 @@ const config = z.object({
   target: z.int().min(1).max(10000),
   minutes: z.int().min(30).max(720),
   off: z.array(z.int().min(0).max(6)).max(6),
-  lang: z.enum(languages), spoken:z.enum(spoken).optional(), track:z.enum(tracks).optional(), strengths:z.array(topic).max(10).optional(),
+  lang: z.enum(languages),
+  spoken: z.enum(spoken).optional(),
+  track: z.enum(tracks).optional(),
+  strengths: z.array(topic).max(15).optional(),
   level: z.int().min(0).max(2),
   deadline: z.iso.date(),
-  skip: z.array(topic).max(9),
-  focus: z.int().min(-1).max(9),
+  skip: z.array(topic).max(14),
+  focus: z.int().min(-1).max(14),
   repeat: z.int().optional(),
   breaks: z.array(z.iso.date()),
   resources: z.array(materials),
@@ -255,4 +259,3 @@ http
     }
   })
   .listen(port, "127.0.0.1", () => console.log("Traverse at http://" + host));
-

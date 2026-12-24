@@ -5,7 +5,7 @@ import { read, write, key } from "./db.ts";
 import { topics, prerequisites } from "./topics.ts";
 import { problems, plan, add, stats } from "./engine.ts";
 const model = "gpt-5.4-mini";
-const topic = z.int().min(0).max(9),
+const topic = z.int().min(0).max(14),
   text = z.string().max(12000);
 const resource = z.object({
   title: text,
@@ -43,7 +43,7 @@ const reply = z.object({
       minutes: z.int().min(30).max(720).optional(),
       deadline: z.iso.date().optional(),
       focus: topic.optional(),
-      skip: z.array(topic).max(9).optional(),
+      skip: z.array(topic).max(14).optional(),
       breaks: z.array(z.iso.date()).max(365).optional(),
     })
     .optional(),
@@ -130,7 +130,12 @@ export async function coach(s, b, today, send = provider) {
     request: text.parse(b.message || ""),
   };
   const data = hint
-    ? { language: c.lang, explanationLanguage:c.spoken, problem, stage: b.stage }
+    ? {
+        language: c.lang,
+        explanationLanguage: c.spoken,
+        problem,
+        stage: b.stage,
+      }
     : planning
       ? { ...context, catalog, scope, prerequisites }
       : { ...context, chat: s.chat.slice(-8) };
@@ -216,4 +221,3 @@ export async function coach(s, b, today, send = provider) {
       "No verified response. The built-in plan and topic notes remain available.",
   };
 }
-

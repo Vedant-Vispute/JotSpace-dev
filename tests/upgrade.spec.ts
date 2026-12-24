@@ -64,3 +64,30 @@ test("upgrade preserves history, supports C++ and calendar interactions", async 
   expect(after.days).toEqual(old.days);
   expect(after.config.breaks).toHaveLength(1);
 });
+test("returning learner can review and cancel a rebuild without replacing their plan", async ({
+  page,
+}) => {
+  const origin = "http://127.0.0.1:4321";
+  const post = async (data) =>
+    (
+      await page.request.post(origin + "/api", { headers: { origin }, data })
+    ).json();
+  await post({ op: "reset" });
+  const before = await post({
+    op: "plan",
+    config: { ...defaults, off: [], deadline: add(date("Asia/Kolkata"), 60) },
+  });
+  await page.goto(origin + "/#settings");
+  await page.getByRole("button", { name: "Rebuild plan" }).click();
+  for (let n = 0; n < 11; n++) {
+    if (n === 7) await page.getByText("Hindi", { exact: true }).click();
+    if (n === 8) await page.getByText("Write loops and functions").click();
+    await page.locator("article .primary").click();
+  }
+  await page.locator("article .primary").click();
+  await expect(
+    page.getByRole("heading", { name: "Review changes" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  expect((await post({ op: "load" })).config).toEqual(before.config);
+});
