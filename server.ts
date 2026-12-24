@@ -1,4 +1,4 @@
-import { coach, materials } from "./ai.ts";
+import {languages,spoken,tracks} from './languages.ts';import { coach, materials } from "./ai.ts";
 import { sync } from "./sync.ts";
 import http from "node:http";
 import fs from "node:fs";
@@ -29,7 +29,7 @@ const config = z.object({
   target: z.int().min(1).max(10000),
   minutes: z.int().min(30).max(720),
   off: z.array(z.int().min(0).max(6)).max(6),
-  lang: z.enum(["Python", "JavaScript"]),
+  lang: z.enum(languages), spoken:z.enum(spoken).optional(), track:z.enum(tracks).optional(), strengths:z.array(topic).max(10).optional(),
   level: z.int().min(0).max(2),
   deadline: z.iso.date(),
   skip: z.array(topic).max(9),
@@ -255,3 +255,4 @@ http
     }
   })
   .listen(port, "127.0.0.1", () => console.log("Traverse at http://" + host));
+

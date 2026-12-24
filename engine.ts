@@ -15,7 +15,7 @@ export const defaults = {
   target: 50,
   minutes: 60,
   off: [0],
-  lang: "Python",
+  lang: "C++", spoken:"Hinglish", track:"Campus placements", strengths:[],
   level: 0,
   skip: [],
   focus: -1,
@@ -78,7 +78,7 @@ export function plan(s, start, n = 14) {
       }
   let order = (
     c.order.length ? c.order : templates[Number(c.platform === "Codeforces")]
-  ).filter((t) => t >= c.level && !c.skip.includes(t));
+  ).filter((t) => t >= c.level && !c.skip.includes(t) && !c.strengths?.includes(t));
   if (c.focus >= 0) order = [c.focus, ...order.filter((t) => t !== c.focus)];
   const queue: any[] = [],
     lists = order.map((t) =>
@@ -206,3 +206,4 @@ export function streak(days) {
   }
   return n;
 }
+
