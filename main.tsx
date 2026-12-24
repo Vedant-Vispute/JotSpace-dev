@@ -1,3 +1,4 @@
+import { LearnDesk, HistoryBars, Recall, Focus } from "./Workspace";
 import { CodePanel } from "./CodePanel";
 import { GoalEditor, GoalList, validGoals } from "./Goals";
 import { allGoals, horizon } from "./engine.ts";
@@ -48,6 +49,7 @@ import "@fontsource-variable/dm-sans/index.css";
 import "./style.css";
 import "./v3.css";
 import "./next.css";
+import "./desk.css";
 import { StudyCalendar } from "./Calendar";
 import { Journey, Preferences, StackArt, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
@@ -134,6 +136,7 @@ function App() {
     };
   }, []);
 
+  const [density, dense] = use(localStorage.density || "Regular");
   const [editing, edit] = use(false);
   const [playing, play] = use("");
   const [hint, H] = use<any>({}),
@@ -206,6 +209,7 @@ function App() {
     play("");
     if (p !== "Review changes" && s?.config) C(s.config);
     P(p);
+    document.querySelector(".viewBody")?.scrollTo(0, 0);
     M(false);
     window.scrollTo(0, 0);
   }
@@ -575,8 +579,6 @@ function App() {
 
     Learn: (
       <>
-        <h2>{t[0]}</h2>
-        <p>{t[1]}</p>
         <div className="wrap">
           <span className="tag k0">{c.lang}</span>
           <span className="tag k1">
@@ -586,18 +588,6 @@ function App() {
             Change languages
           </button>
         </div>
-        {topic === 0 && (
-          <>
-            <h3>Run your first program</h3>
-            <p>{runHelp[c.lang]}</p>
-          </>
-        )}
-        {[4, 10].includes(topic) && (
-          <Expand key={topic} title={<b>Step through the algorithm</b>} initial>
-            <Lab initial={topic === 4 ? "Binary search" : "Selection sort"} />
-          </Expand>
-        )}
-        <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
         <p>
           Watch the first 15 minutes, then spend five minutes tracing the
           example.
@@ -761,7 +751,9 @@ function App() {
           i,
           n,
           total: a.length,
-          hard: a.filter((x) => x.feedback === "Hard").length,
+          hard: a.filter(
+            (x) => x.feedback === "Hard" || x.feedback === "Assisted",
+          ).length,
         };
       })
       .sort((a, b) => b.hard - a.hard || a.n - b.n);
@@ -784,6 +776,32 @@ function App() {
           <small>
             {x.p} · {when(x.time)}
           </small>
+          {!pastRounds && x.time > Date.now() && page === "Contests" && (
+            <button
+              disabled={
+                (c.goals || []).length >= 31 ||
+                allGoals(c).some((g) => g.contest === x.title)
+              }
+              onClick={() =>
+                propose({
+                  goals: [
+                    ...(c.goals || []),
+                    {
+                      kind: "Contest",
+                      target: 0,
+                      platform: x.p,
+                      contest: x.title.slice(0, 96),
+                      deadline: date(s.zone, x.time),
+                    },
+                  ],
+                })
+              }
+            >
+              {allGoals(c).some((g) => g.contest === x.title)
+                ? "Targeted"
+                : "Target"}
+            </button>
+          )}
         </div>
       ))
     ) : pastRounds ? (
@@ -1189,350 +1207,380 @@ function App() {
     window.scrollTo(0, 0);
   }
   const settings = (
-    <>
-      <section className="rebuild">
-        <h2>Rebuild your plan</h2>
-        <p>
-          Choose a new preparation goal, platform, pace and starting point. Past
-          results and today’s tasks stay locked. This replaces custom topic
-          skips and AI recommendations after you review.
-        </p>
-        <button onClick={rebuild}>
-          Rebuild plan <ArrowRight />
-        </button>
-      </section>
-      <Preferences c={current} propose={propose} key={s.versions.length} />
-      <section>
-        <h2>Connections</h2>
-        {setup}
-        <button className="primary" onClick={saveSetup}>
-          Save connections
-        </button>
-        {s.hasKey && (
-          <button onClick={() => api("setup", { names, key: "" })}>
-            Remove key
+    <div className="desk thirds">
+      <div className="rail">
+        <section className="rebuild">
+          <h2>Rebuild your plan</h2>
+          <p>
+            Choose a new preparation goal, platform, pace and starting point.
+            Past results and today’s tasks stay locked. This replaces custom
+            topic skips and AI recommendations after you review.
+          </p>
+          <button onClick={rebuild}>
+            Rebuild plan <ArrowRight />
           </button>
-        )}
-        <p>
-          Only public profile data is read. LeetCode matching covers recent
-          accepted submissions. Your key is saved in a local file and sent only
-          to OpenAI.
-        </p>
-        <label>
-          Time zone
-          <select
-            value={s.zone}
-            onChange={(e) => api("zone", { zone: e.target.value })}
-          >
-            {Array.from(
-              new Set([
-                "Asia/Kolkata",
-                "UTC",
-                ...Intl.supportedValuesOf("timeZone"),
-              ]),
-            ).map((z) => (
-              <option key={z}>{z}</option>
+        </section>
+        <Preferences c={current} propose={propose} key={s.versions.length} />
+      </div>
+      <div className="rail">
+        <section>
+          <h2>Connections</h2>
+          {setup}
+          <button className="primary" onClick={saveSetup}>
+            Save connections
+          </button>
+          {s.hasKey && (
+            <button onClick={() => api("setup", { names, key: "" })}>
+              Remove key
+            </button>
+          )}
+          <p>
+            Only public profile data is read. LeetCode matching covers recent
+            accepted submissions. Your key is saved in a local file and sent
+            only to OpenAI.
+          </p>
+          <label>
+            Time zone
+            <select
+              value={s.zone}
+              onChange={(e) => api("zone", { zone: e.target.value })}
+            >
+              {Array.from(
+                new Set([
+                  "Asia/Kolkata",
+                  "UTC",
+                  ...Intl.supportedValuesOf("timeZone"),
+                ]),
+              ).map((z) => (
+                <option key={z}>{z}</option>
+              ))}
+            </select>
+          </label>
+        </section>
+        {profiles}
+        {platforms.map((p) => (
+          <details key={p} className="panel">
+            <summary>Enter {p} totals</summary>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                let f = new FormData(e.currentTarget);
+                api("manual", {
+                  platform: p,
+                  count: Number(f.get("count")),
+                  rating: Number(f.get("rating")),
+                });
+              }}
+            >
+              <label>
+                Solved
+                <input
+                  name="count"
+                  type="number"
+                  required
+                  min="0"
+                  defaultValue={stats(s, p).count}
+                />
+              </label>
+              <label>
+                Rating
+                <input
+                  name="rating"
+                  type="number"
+                  required
+                  min="0"
+                  defaultValue={stats(s, p).rating}
+                />
+              </label>
+              <button>Save totals</button>
+            </form>
+          </details>
+        ))}
+      </div>
+      <div className="rail">
+        <section>
+          <h2>Workspace</h2>
+          <div className="wrap">
+            {["Regular", "Compact"].map((x) => (
+              <button
+                key={x}
+                aria-pressed={density === x}
+                onClick={() => {
+                  dense(x);
+                  localStorage.density = x;
+                }}
+              >
+                {x}
+              </button>
             ))}
-          </select>
-        </label>
-      </section>
-      {profiles}
-      {platforms.map((p) => (
-        <details key={p} className="panel">
-          <summary>Enter {p} totals</summary>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              let f = new FormData(e.currentTarget);
-              api("manual", {
-                platform: p,
-                count: Number(f.get("count")),
-                rating: Number(f.get("rating")),
-              });
-            }}
-          >
-            <label>
-              Solved
-              <input
-                name="count"
-                type="number"
-                required
-                min="0"
-                defaultValue={stats(s, p).count}
-              />
-            </label>
-            <label>
-              Rating
-              <input
-                name="rating"
-                type="number"
-                required
-                min="0"
-                defaultValue={stats(s, p).rating}
-              />
-            </label>
-            <button>Save totals</button>
-          </form>
-        </details>
-      ))}
-      <section>
-        <h2>Data & reminders</h2>
-        <button onClick={() => download("traverse.json", JSON.stringify(s))}>
-          Export backup
-        </button>
-        <button onClick={() => calendar([s.days.at(-1), ...future])}>
-          Calendar file
-        </button>
-        <label>
-          Restore a backup
-          <input
-            type="file"
-            accept=".json"
-            onChange={async (e) => {
-              try {
-                const data = JSON.parse(await e.target.files[0].text());
-                if (confirm("Replace all study data with this backup?"))
-                  await api("import", { data });
-              } catch {
-                E("Invalid backup file.");
+          </div>
+          <p>Adjust spacing for lists and panels on this browser.</p>
+          <button onClick={() => go("Goals")}>Manage goals</button>
+        </section>
+        <section>
+          <h2>Data & reminders</h2>
+          <button onClick={() => download("traverse.json", JSON.stringify(s))}>
+            Export backup
+          </button>
+          <button onClick={() => calendar([s.days.at(-1), ...future])}>
+            Calendar file
+          </button>
+          <label>
+            Restore a backup
+            <input
+              type="file"
+              accept=".json"
+              onChange={async (e) => {
+                try {
+                  const data = JSON.parse(await e.target.files[0].text());
+                  if (confirm("Replace all study data with this backup?"))
+                    await api("import", { data });
+                } catch {
+                  E("Invalid backup file.");
+                }
+              }}
+            />
+          </label>
+          <button
+            onClick={async () => {
+              if (
+                confirm(
+                  "Delete all saved plans, history, notes and the API key? Export a backup first.",
+                )
+              ) {
+                if (await api("reset")) location.reload();
               }
             }}
-          />
-        </label>
-        <button
-          onClick={async () => {
-            if (
-              confirm(
-                "Delete all saved plans, history, notes and the API key? Export a backup first.",
-              )
-            ) {
-              if (await api("reset")) location.reload();
-            }
-          }}
-        >
-          Reset all data
-        </button>
-      </section>
-    </>
+          >
+            Reset all data
+          </button>
+        </section>
+      </div>
+    </div>
   );
-  const path = routeFor(c).filter(
+  const path = learningOrder(c).filter(
     (i) => i >= c.level && !c.skip.includes(i) && !c.strengths?.includes(i),
   );
   const nextLesson = path[(path.indexOf(topic) + 1) % path.length] ?? 0;
   const learnPage = (
-    <>
-      <label>
-        My path
-        <select value={topic} onChange={(e) => learn(+e.target.value)}>
-          {topics.map((x, i) => (
-            <option value={i} key={i}>
-              {x[0]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <section>
-        {screens.Learn}
-        <a
-          target="_blank"
-          href={
-            material?.lectures[1].url ||
-            "https://www.youtube.com/watch?v=" + lesson(topic, c).backup
-          }
-        >
-          Alternate lecture ·{" "}
-          {material?.lectures[1].language || lesson(topic, c).backupLabel}
-        </a>
-        {material && (
-          <p>
-            <a href={material.references[0].url} target="_blank">
-              {material.references[0].title}
+    <LearnDesk
+      {...{
+        s,
+        c,
+        topic,
+        learn,
+        path,
+        nextLesson,
+        practice,
+        link,
+        note,
+        go,
+        tick,
+      }}
+      video={
+        <>
+          {screens.Learn}
+          <a
+            target="_blank"
+            href={
+              material?.lectures[1].url ||
+              "https://www.youtube.com/watch?v=" + lesson(topic, c).backup
+            }
+          >
+            Alternate lecture ·{" "}
+            {material?.lectures[1].language || lesson(topic, c).backupLabel}
+          </a>
+          {material && (
+            <p>
+              <a href={material.references[0].url} target="_blank">
+                {material.references[0].title}
+              </a>
+            </p>
+          )}
+          <h3>Reference sheets</h3>
+          <div className="wrap">
+            <a
+              href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
+              target="_blank"
+            >
+              Striver’s A2Z
             </a>
-          </p>
-        )}
-        <h3>Practice</h3>
-        <div className="wrap">{practice.slice(0, 5).map(link)}</div>
-        {!practice.length && (
-          <p>No matching exercises in this platform catalog.</p>
-        )}
-        {note("note", "topic" + topic, "Lesson notes")}
-        <button onClick={() => learn(nextLesson)}>
-          Next · {topics[nextLesson][0]} <ArrowRight />
-        </button>
-      </section>
-      <details className="panel">
-        <summary>Cheatsheet · {c.lang}</summary>
-        <div className="wrap">
-          <a
-            href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
-            target="_blank"
-          >
-            Striver’s A2Z
-          </a>
-          <a
-            href="https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/"
-            target="_blank"
-          >
-            SDE sheet
-          </a>
-          <a
-            href="https://takeuforward.org/interviews/strivers-cp-sheet/"
-            target="_blank"
-          >
-            CP sheet
-          </a>
-        </div>
-        {topics.map((x) => (
-          <div key={x[0]}>
-            <h3>
-              {x[0]} · {x[3]}
-            </h3>
-            <p>{x[1]}</p>
-            <CodePanel lang={c.lang}>
-              {sample(topics.indexOf(x), c.lang)}
-            </CodePanel>
+            <a
+              href="https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/"
+              target="_blank"
+            >
+              SDE sheet
+            </a>
+            <a
+              href="https://takeuforward.org/interviews/strivers-cp-sheet/"
+              target="_blank"
+            >
+              CP sheet
+            </a>
           </div>
-        ))}
-      </details>
-    </>
+        </>
+      }
+    />
+  );
+  const upNext = (
+    <section>
+      <h2>Next study day</h2>
+      {(() => {
+        const d = future.find((d) => d.items.length);
+        return d ? (
+          <>
+            <p>
+              {fmt(d.date)} · {sum(d.items)} min
+            </p>
+            {d.items.map((x) => (
+              <div key={x.id} className="miniDay">
+                <b>{x.title}</b>
+                <small>{x.min}m</small>
+              </div>
+            ))}
+          </>
+        ) : (
+          <p>No scheduled work in the next fortnight.</p>
+        );
+      })()}
+      <button onClick={() => go("Roadmap")}>View roadmap</button>
+    </section>
   );
   Object.assign(screens, {
-    Home: (
-      <>
-        <div className="dashboard">
-          <div>{session}</div>
-          <div>
-            <section className="goal">
-              <div className="wrap">
-                <Target />
-                <b>{c.track || "Current goal"}</b>
-              </div>
-              <GoalList s={s} c={c} />
-              <button onClick={() => go("Roadmap")}>
-                Open calendar <ArrowRight />
-              </button>
-            </section>
-            <section>
-              <h3>Up this week</h3>
-              {future.slice(0, 5).map((d) => (
-                <div className="miniDay" key={d.date}>
-                  <small>{fmt(d.date)}</small>
-                  <b>
-                    {d.items.length
-                      ? (topics[
-                          d.items.find((x) => !x.id.startsWith("review-"))?.t
-                        ]?.[0] ?? "Revision")
-                      : "Rest"}
-                  </b>
-                </div>
-              ))}
-            </section>
-          </div>
+    Today: (
+      <div className="desk todayDesk">
+        <div className="rail">{session}</div>
+        <div className="rail">
+          <Focus />
+          <section>{note("note", "day" + today, "Daily notes")}</section>
         </div>
-        <Expand title={<b>How much should I practice?</b>} initial>
-          <Workload s={s} c={c} />
-          <button onClick={() => go("Practice")}>
-            Browse practice <ArrowRight />
-          </button>
-        </Expand>
-        <div className="split">
+        <div className="rail">
+          {upNext}
+          <HistoryBars s={s} />
+        </div>
+      </div>
+    ),
+    Home: (
+      <div className="desk homeDesk">
+        <div className="rail">{session}</div>
+        <div className="rail">
+          <section className="goal">
+            <div className="wrap">
+              <Target />
+              <b>{c.track || "Current goal"}</b>
+            </div>
+            <GoalList s={s} c={c} />
+            <button onClick={() => go("Roadmap")}>
+              Open calendar <ArrowRight />
+            </button>
+          </section>
+          <section>
+            <h3>Up this week</h3>
+            {future.slice(0, 5).map((d) => (
+              <div className="miniDay" key={d.date}>
+                <small>{fmt(d.date)}</small>
+                <b>
+                  {d.items.length
+                    ? (topics[
+                        d.items.find((x) => !x.id.startsWith("review-"))?.t
+                      ]?.[0] ?? "Revision")
+                    : "Rest"}
+                </b>
+              </div>
+            ))}
+          </section>
+        </div>
+        <div className="rail">
+          <HistoryBars s={s} />
+          <Expand title={<b>How much should I practice?</b>} initial>
+            <Workload s={s} c={c} />
+            <button onClick={() => go("Practice")}>
+              Browse practice <ArrowRight />
+            </button>
+          </Expand>
           {profiles}
           <section>
             <h2>Upcoming contests</h2>
             {eventsList(events.slice(0, 3))}
           </section>
         </div>
-      </>
+      </div>
     ),
     Practice: <Practice s={s} api={api} show={showProblem} notify={notify} />,
     Learn: learnPage,
     Settings: settings,
     "Review changes": compare,
     Problem: problem && (
-      <section>
-        {screens.Problem}
-        <p>
-          {problem.difficulty} · {topics[problem.t][0]}
-        </p>
-        {item?.timed && (
-          <p className="callout">
-            Timed round · Try for {item.min} minutes before checking a hint. Log
-            the outcome, then revisit any missed approach.
+      <div className="desk halves">
+        <section>
+          {screens.Problem}
+          <p>
+            {problem.difficulty} · {topics[problem.t][0]}
           </p>
-        )}
-        <LogPractice
-          key={problem.id}
-          x={problem}
-          s={s}
-          api={api}
-          notify={notify}
-        />
-        <h3>Hint ladder</h3>
-        {hints(problem)}
-        {note("note", problem.id, "Notes")}
-        {note("mistake", problem.id, "Mistake log")}
-        <button onClick={() => go(returnTo)}>Return to {returnTo}</button>
-      </section>
+          {item?.timed && (
+            <p className="callout">
+              Timed round · Try for {item.min} minutes before checking a hint.
+              Log the outcome, then revisit any missed approach.
+            </p>
+          )}
+          <LogPractice
+            key={problem.id}
+            x={problem}
+            s={s}
+            api={api}
+            notify={notify}
+          />
+          <button onClick={() => go(returnTo)}>Return to {returnTo}</button>
+        </section>
+        <section>
+          <h3>Hint ladder</h3>
+          {hints(problem)}
+          {note("note", problem.id, "Notes")}
+          {note("mistake", problem.id, "Mistake log")}
+        </section>
+      </div>
     ),
     Roadmap: (
-      <>
+      <div className="desk mapDesk">
         <StudyCalendar s={s} c={current} open={open} propose={propose} />
-        <p className="caption">
-          Future sessions assume you finish today’s work. Unfinished tasks move
-          forward within your daily limit.
-        </p>
-        <details className="panel" id="adjust">
-          <summary>Adjust schedule</summary>
-          {changes}
-        </details>
-        <details className="panel">
-          <summary>Weekly milestones</summary>
-          {outline}
-        </details>
-        <section>
-          <h2>Plan history</h2>
-          {s.versions.map((v, i) => (
-            <div className="row" key={i}>
-              Version {i + 1} · {v.date} · {v.after.minutes} min ·{" "}
-              {v.after.deadline}
-              {v.before && (
-                <button
-                  onClick={() => {
-                    C(v.before);
-                    go("Review changes");
-                  }}
-                >
-                  Undo v{i + 1}
-                </button>
-              )}
-            </div>
-          ))}
-        </section>
-      </>
+        <div className="rail">
+          <p className="caption">
+            Future sessions assume you finish today’s work. Unfinished tasks
+            move forward within your daily limit.
+          </p>
+          <details className="panel" id="adjust">
+            <summary>Adjust schedule</summary>
+            {changes}
+          </details>
+          <details className="panel">
+            <summary>Weekly milestones</summary>
+            {outline}
+          </details>
+          <section>
+            <h2>Plan history</h2>
+            {s.versions.map((v, i) => (
+              <div className="row" key={i}>
+                Version {i + 1} · {v.date} · {v.after.minutes} min ·{" "}
+                {v.after.deadline}
+                {v.before && (
+                  <button
+                    onClick={() => {
+                      C(v.before);
+                      go("Review changes");
+                    }}
+                  >
+                    Undo v{i + 1}
+                  </button>
+                )}
+              </div>
+            ))}
+          </section>
+        </div>
+      </div>
     ),
     Revision: (
-      <>
-        <section>
-          <h2>Recall queue</h2>
-          <p>
-            After solving, revisit at 1, 3, 7, 14 and 30 days. Hard recalls
-            restart the sequence.
-          </p>
-          {[s.days.at(-1), ...plan({ ...s, today: null, config: c }, start)]
-            .filter(Boolean)
-            .flatMap((d) =>
-              d.items
-                .filter((x) => x.id.startsWith("review-"))
-                .map((x) => (
-                  <div className="row" key={x.id}>
-                    {fmt(d.date)} {link(problems.get(x.id.slice(7)))}
-                  </div>
-                )),
-            )}
-          {!completed.length && (
-            <p>Complete a problem to schedule your first review.</p>
-          )}
-        </section>
+      <div className="desk thirds">
+        <Recall {...{ s, c, start, link }} />
         <section>
           <h2>Mistake log</h2>
           {Object.keys(s.mistakes).length === 0 && (
@@ -1548,26 +1596,45 @@ function App() {
               ),
           )}
         </section>
-      </>
+        <div className="rail">
+          <section>
+            <h2>Retry with less help</h2>
+            <p>Topics where you needed a hint or marked a problem hard.</p>
+            {weak
+              .filter((x) => x.hard)
+              .map((w) => (
+                <button key={w.i} onClick={() => learn(w.i)}>
+                  {topics[w.i][0]} · {w.hard}
+                </button>
+              ))}
+            {!weak.some((x) => x.hard) && (
+              <p>No difficult attempts logged yet.</p>
+            )}
+          </section>
+          {weeklyReview}
+        </div>
+      </div>
     ),
     Contests: (
-      <>
-        <section>
-          <div className="wrap">
-            <h2 className="grow">My contests</h2>
-            <button onClick={() => go("Goals")}>Manage goals</button>
-          </div>
-          {allGoals(c).some((g) => g.kind === "Contest") ? (
-            <GoalList s={s} c={c} contests />
-          ) : (
-            <p>Add the rounds you’re preparing for to see them here.</p>
-          )}
-        </section>
-        <section>
-          {refresh}
-          <p>Times shown in {s.zone}</p>
-          {eventsList(events)}
-        </section>
+      <div className="desk thirds">
+        <div className="rail">
+          <section>
+            <div className="wrap">
+              <h2 className="grow">My contests</h2>
+              <button onClick={() => go("Goals")}>Manage goals</button>
+            </div>
+            {allGoals(c).some((g) => g.kind === "Contest") ? (
+              <GoalList s={s} c={c} contests />
+            ) : (
+              <p>Add the rounds you’re preparing for to see them here.</p>
+            )}
+          </section>
+          <section>
+            {refresh}
+            <p>Times shown in {s.zone}</p>
+            {eventsList(events)}
+          </section>
+        </div>
         <section>
           <h2>Virtual practice</h2>
           <p>
@@ -1615,47 +1682,51 @@ function App() {
               ),
           )}
         </section>
-      </>
+      </div>
     ),
     Progress: (
-      <>
-        {c.goals?.length > 0 && (
+      <div className="desk thirds">
+        <div className="rail">
+          <HistoryBars s={s} />
+          {c.goals?.length > 0 && (
+            <section>
+              <h2>My goals</h2>
+              <GoalList s={s} c={c} />
+            </section>
+          )}
           <section>
-            <h2>My goals</h2>
-            <GoalList s={s} c={c} />
+            <h2>
+              {profile.count} solved on {c.platform}
+            </h2>
+            <p>
+              {streak(day.some((x) => x.done) ? s.days : past)} day streak ·{" "}
+              {mean(scores)} / 5 consistency
+            </p>
+            <h3>Forecast · estimate</h3>
+            <p>
+              {c.kind === "Problems"
+                ? completed.length
+                  ? profile.count +
+                    Math.round(capacity * rate) +
+                    " solves at your recent pace"
+                  : "Complete a problem to begin estimating your pace."
+                : c.kind !== "Rating"
+                  ? "Use the study calendar to track your pace."
+                  : ratingEstimate !== null
+                    ? "Estimated rating " +
+                      ratingEstimate +
+                      " from your recent contest trend, capped at one more comparable period. No rating is guaranteed."
+                    : "More contests needed to estimate a trend."}{" "}
+              · {goalLabel(c)}
+            </p>
           </section>
-        )}
-        <section>
-          <h2>
-            {profile.count} solved on {c.platform}
-          </h2>
-          <p>
-            {streak(day.some((x) => x.done) ? s.days : past)} day streak ·{" "}
-            {mean(scores)} / 5 consistency
-          </p>
-          <h3>Forecast · estimate</h3>
-          <p>
-            {c.kind === "Problems"
-              ? completed.length
-                ? profile.count +
-                  Math.round(capacity * rate) +
-                  " solves at your recent pace"
-                : "Complete a problem to begin estimating your pace."
-              : c.kind !== "Rating"
-                ? "Use the study calendar to track your pace."
-                : ratingEstimate !== null
-                  ? "Estimated rating " +
-                    ratingEstimate +
-                    " from your recent contest trend, capped at one more comparable period. No rating is guaranteed."
-                  : "More contests needed to estimate a trend."}{" "}
-            · {goalLabel(c)}
-          </p>
-        </section>
-        {weeklyReview}
+          {weeklyReview}
+        </div>
         <section>
           <h2>Mastery map</h2>
           <p>
-            Unaided solves out of logged problems. Hard attempts appear first.
+            Unaided solves out of logged problems. Hard or assisted attempts
+            appear first.
           </p>
           {weak.map((w) => (
             <div key={w.i} className="row">
@@ -1669,31 +1740,77 @@ function App() {
                 value={Math.min(5, w.n)}
               />
               <span>
-                {w.n} / {w.total} · {w.hard} hard
+                {w.n} / {w.total} · {w.hard} to retry
               </span>
             </div>
           ))}
         </section>
-        {platforms.map((p) => (
-          <details className="panel" key={p}>
-            <summary>{p} rating history</summary>
-            {stats(s, p).history?.length ? (
-              stats(s, p)
-                .history.slice()
-                .reverse()
-                .map(([d, n], i) => (
-                  <div className="row" key={i}>
-                    {d} · {n}
-                  </div>
-                ))
-            ) : (
-              <p>Sync a rated account or enter totals in Settings.</p>
-            )}
-          </details>
-        ))}
-      </>
+        <div className="rail">
+          {profiles}
+          {platforms.map((p) => (
+            <details className="panel" key={p}>
+              <summary>{p} rating history</summary>
+              {stats(s, p).history?.length ? (
+                stats(s, p)
+                  .history.slice()
+                  .reverse()
+                  .map(([d, n], i) => (
+                    <div className="row" key={i}>
+                      {d} · {n}
+                    </div>
+                  ))
+              ) : (
+                <p>Sync a rated account or enter totals in Settings.</p>
+              )}
+            </details>
+          ))}
+        </div>
+      </div>
     ),
-    Coach: coach,
+    Coach: (
+      <div className="desk thirds">
+        <div className="rail">
+          <section>
+            <h2>What to do next</h2>
+            <p>
+              {next
+                ? next.title + " · " + next.min + " min"
+                : "Today’s scheduled work is clear."}
+            </p>
+            <button
+              className="primary"
+              onClick={() => (next ? open(next) : go("Practice"))}
+            >
+              {next ? "Resume task" : "Explore practice"}
+            </button>
+          </section>
+          {weeklyReview}
+        </div>
+        {coach}
+        <div className="rail">
+          <section>
+            <h2>Adjust your pace</h2>
+            <p>
+              Your daily budget is {c.minutes} minutes. Preview how a change
+              would affect your week.
+            </p>
+            <div className="wrap">
+              {[-15, 15].map((n) => (
+                <button
+                  key={n}
+                  disabled={c.minutes + n < 30 || c.minutes + n > 720}
+                  onClick={() => propose({ minutes: c.minutes + n })}
+                >
+                  {n > 0 ? "+" : ""}
+                  {n} min
+                </button>
+              ))}
+            </div>
+          </section>
+          {upNext}
+        </div>
+      </div>
+    ),
   });
 
   return (
@@ -1791,7 +1908,7 @@ function App() {
           review={() => go("Review changes")}
         />
       ) : (
-        <div className="shell">
+        <div className="shell" data-density={density}>
           <nav className={menu ? "shown" : ""}>
             <small>Workspace</small>
             {pages.map((p, i) => {
@@ -1812,6 +1929,7 @@ function App() {
             })}
           </nav>
           <main
+            data-screen={page}
             className={
               page === "Roadmap" || page === "Home" || page === "Practice"
                 ? "full"
@@ -1872,11 +1990,15 @@ function App() {
                 Change goal, pace or languages <ChevronRight />
               </button>
             )}
-            {page === "Practice" ||
-            (page === "Problem" && returnTo === "Practice") ? (
-              <div hidden={page !== "Practice"}>{screens.Practice}</div>
-            ) : null}
-            {page !== "Practice" && screens[page]}
+            <div className="viewBody">
+              {page === "Practice" ||
+              (page === "Problem" && returnTo === "Practice") ? (
+                <div hidden={page !== "Practice"}>{screens.Practice}</div>
+              ) : null}
+              {page !== "Practice" && (
+                <React.Fragment key={page}>{screens[page]}</React.Fragment>
+              )}
+            </div>
           </main>
         </div>
       )}

@@ -314,6 +314,21 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
         </div>
       </section>
       <section className="agenda" aria-label="Selected day">
+        {!preview && (
+          <label className="jumpDate">
+            Jump to date
+            <input
+              type="date"
+              min={s.days[0]?.date || today}
+              max={limit}
+              value={selected}
+              onChange={(e) => {
+                let d = e.target.value;
+                if (d && d >= (s.days[0]?.date || today) && d <= limit) move(d);
+              }}
+            />
+          </label>
+        )}
         <div className="agendaTop">
           <CalendarDays />
           {selected === today

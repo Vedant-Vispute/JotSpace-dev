@@ -94,6 +94,7 @@ function QueueRow({ id, ids, move, show, remove, end }) {
   );
 }
 export function Practice({ s, api, show, notify }) {
+  const [filters, F] = useState(false);
   const [tab, tabTo] = useState("Library"),
     [q, query] = useState(""),
     [p, platform] = useState(s.config.platform),
@@ -238,156 +239,193 @@ export function Practice({ s, api, show, notify }) {
         </section>
       ) : (
         <>
-          <div className="practiceHero spotlight">
-            <div>
-              <small>Recommended next</small>
-              <h2>{list[0]?.title || "No matching problems"}</h2>
-              <span>
-                {list[0]
-                  ? topics[list[0].t][0] +
-                    " · " +
-                    list[0].difficulty +
-                    " · about " +
-                    cost(list[0]) +
-                    " min"
-                  : "Try a different filter."}
-              </span>
-            </div>
-            <button
-              className="primary"
-              disabled={!list.length}
-              onClick={() => show(list[0])}
-            >
-              Start practice <ArrowUpRight />
-            </button>
-          </div>
-          <section className="library">
-            <div className="searchline">
-              <label>
-                <Search />
-                <input
-                  placeholder="Search problems or topics"
-                  aria-label="Search practice"
-                  value={q}
-                  onChange={(e) => query(e.target.value)}
-                />
-              </label>
-              <button
-                disabled={!list.length}
-                onClick={() =>
-                  show(list[Math.floor(Math.random() * list.length)])
-                }
-              >
-                <Shuffle /> Surprise me
-              </button>
-            </div>
-            <div className="filters">
-              {[
-                [
-                  "Platform",
-                  p,
-                  (v) => {
-                    platform(v);
-                    difficulty("Any");
-                  },
-                  ["LeetCode", "Codeforces"],
-                ],
-                [
-                  "Topic",
-                  t,
-                  topic,
-                  ["All", ...topics.map((_, i) => String(i))],
-                ],
-                ["Difficulty", level, difficulty, ["Any", ...levels]],
-                [
-                  "Sort by",
-                  sort,
-                  by,
-                  ["Recommended", "Easiest", "Hardest", "Title"],
-                ],
-              ].map(([label, value, set, options]: any) => (
-                <label key={label}>
-                  {label}
-                  <select
-                    value={value}
-                    onChange={(e) => {
-                      set(e.target.value);
-                      limit(15);
-                    }}
-                  >
-                    {options.map((x) => (
-                      <option key={x} value={x}>
-                        {label === "Topic" && x !== "All" ? topics[+x][0] : x}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-            </div>
-            <div className="wrap">
-              <b className="grow">
-                <Counter n={list.length} /> results
-              </b>
-              <label className="tickbox">
-                <input
-                  type="checkbox"
-                  checked={hide}
-                  onChange={(e) => filter(e.target.checked)}
-                />{" "}
-                Hide solved
-              </label>
-            </div>
-            {!list.length && (
-              <p>
-                No problems match this combination. Some topics have no
-                exercises on the selected platform.
-              </p>
-            )}
-            <motion.div layoutScroll>
-              {list.slice(0, max).map((x) => (
-                <motion.div
-                  className="pRow"
-                  initial={{ y: 8, opacity: 0.6 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  key={x.id}
-                  layout="position"
-                  transition={spring}
-                >
-                  <button className="bare grow" onClick={() => show(x)}>
-                    <b>
-                      {solved.has(x.id) ? "✓ " : ""}
-                      {x.title}
-                    </b>
-                    <small>
-                      {topics[x.t][0]} · {cost(x)} min
-                    </small>
-                  </button>
-                  <span
-                    className={
-                      "tag " +
-                      (rank(x) < 1200 ? "k1" : rank(x) < 1700 ? "k3" : "k2")
-                    }
-                  >
-                    {x.difficulty}
+          <div className="desk browseDesk">
+            <div className="rail">
+              <div className="practiceHero spotlight">
+                <div>
+                  <small>Recommended next</small>
+                  <h2>{list[0]?.title || "No matching problems"}</h2>
+                  <span>
+                    {list[0]
+                      ? topics[list[0].t][0] +
+                        " · " +
+                        list[0].difficulty +
+                        " · about " +
+                        cost(list[0]) +
+                        " min"
+                      : "Try a different filter."}
                   </span>
+                </div>
+                <button
+                  className="primary"
+                  disabled={!list.length}
+                  onClick={() => show(list[0])}
+                >
+                  Start practice <ArrowUpRight />
+                </button>
+              </div>
+              <section className="library" data-filters={filters}>
+                <div className="searchline">
+                  <label>
+                    <Search />
+                    <input
+                      placeholder="Search problems or topics"
+                      aria-label="Search practice"
+                      value={q}
+                      onChange={(e) => query(e.target.value)}
+                    />
+                  </label>
                   <button
-                    className="saveBtn"
-                    aria-pressed={ids.includes(x.id)}
-                    aria-label={
-                      (ids.includes(x.id) ? "Remove " : "Save ") + x.title
+                    disabled={!list.length}
+                    onClick={() =>
+                      show(list[Math.floor(Math.random() * list.length)])
                     }
-                    onClick={() => toggle(x.id)}
                   >
-                    <Mark on={ids.includes(x.id)} />
-                    <span>{ids.includes(x.id) ? "Saved" : "Save"}</span>
+                    <Shuffle /> Surprise me
                   </button>
-                </motion.div>
-              ))}
-            </motion.div>
-            {max < list.length && (
-              <button onClick={() => limit(max + 15)}>Show more</button>
-            )}
-          </section>
+                </div>
+                <button
+                  className="filterToggle"
+                  aria-expanded={filters}
+                  onClick={() => F(!filters)}
+                >
+                  {filters ? "Hide filters" : "Filters · " + p}
+                </button>
+                <div className="filters">
+                  {[
+                    [
+                      "Platform",
+                      p,
+                      (v) => {
+                        platform(v);
+                        difficulty("Any");
+                      },
+                      ["LeetCode", "Codeforces"],
+                    ],
+                    [
+                      "Topic",
+                      t,
+                      topic,
+                      ["All", ...topics.map((_, i) => String(i))],
+                    ],
+                    ["Difficulty", level, difficulty, ["Any", ...levels]],
+                    [
+                      "Sort by",
+                      sort,
+                      by,
+                      ["Recommended", "Easiest", "Hardest", "Title"],
+                    ],
+                  ].map(([label, value, set, options]: any) => (
+                    <label key={label}>
+                      {label}
+                      <select
+                        value={value}
+                        onChange={(e) => {
+                          set(e.target.value);
+                          limit(15);
+                        }}
+                      >
+                        {options.map((x) => (
+                          <option key={x} value={x}>
+                            {label === "Topic" && x !== "All"
+                              ? topics[+x][0]
+                              : x}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+                <button
+                  onClick={() => {
+                    query("");
+                    platform(s.config.platform);
+                    topic("All");
+                    difficulty("Any");
+                    by("Recommended");
+                    filter(true);
+                  }}
+                >
+                  Reset filters
+                </button>
+                <button
+                  onClick={() => {
+                    topic(String(next));
+                    difficulty("Any");
+                    query("");
+                  }}
+                  disabled={next == null}
+                >
+                  Today’s topic
+                </button>
+              </section>
+            </div>
+            <section className="libraryResults">
+              <div className="wrap">
+                <b className="grow">
+                  <Counter n={list.length} /> results
+                </b>
+                <label className="tickbox">
+                  <input
+                    type="checkbox"
+                    checked={hide}
+                    onChange={(e) => filter(e.target.checked)}
+                  />{" "}
+                  Hide solved
+                </label>
+              </div>
+              {!list.length && (
+                <p>
+                  No problems match this combination. Some topics have no
+                  exercises on the selected platform.
+                </p>
+              )}
+              <motion.div layoutScroll>
+                {list.slice(0, max).map((x) => (
+                  <motion.div
+                    className="pRow"
+                    initial={{ y: 8, opacity: 0.6 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    key={x.id}
+                    layout="position"
+                    transition={spring}
+                  >
+                    <button className="bare grow" onClick={() => show(x)}>
+                      <b>
+                        {solved.has(x.id) ? "✓ " : ""}
+                        {x.title}
+                      </b>
+                      <small>
+                        {topics[x.t][0]} · {cost(x)} min
+                      </small>
+                    </button>
+                    <span
+                      className={
+                        "tag " +
+                        (rank(x) < 1200 ? "k1" : rank(x) < 1700 ? "k3" : "k2")
+                      }
+                    >
+                      {x.difficulty}
+                    </span>
+                    <button
+                      className="saveBtn"
+                      aria-pressed={ids.includes(x.id)}
+                      aria-label={
+                        (ids.includes(x.id) ? "Remove " : "Save ") + x.title
+                      }
+                      onClick={() => toggle(x.id)}
+                    >
+                      <Mark on={ids.includes(x.id)} />
+                      <span>{ids.includes(x.id) ? "Saved" : "Save"}</span>
+                    </button>
+                  </motion.div>
+                ))}
+              </motion.div>
+              {max < list.length && (
+                <button onClick={() => limit(max + 15)}>Show more</button>
+              )}
+            </section>
+          </div>
         </>
       )}
     </div>
