@@ -36,6 +36,24 @@ test("screen matrix", async ({ browser }) => {
           path,
         ).toBeTruthy();
         {
+          expect(
+            await page
+              .locator(
+                ".viewBody, .desk > *, .desk .rail > section, .planner > section",
+              )
+              .evaluateAll((els) =>
+                els
+                  .filter(
+                    (el) =>
+                      el.scrollHeight > el.clientHeight + 2 &&
+                      ["auto", "scroll"].includes(
+                        getComputedStyle(el).overflowY,
+                      ),
+                  )
+                  .map((e) => e.className),
+              ),
+            path,
+          ).toEqual([]);
           let a = await new AxeBuilder({ page })
             .exclude("iframe")
             .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -72,6 +90,14 @@ test("screen matrix", async ({ browser }) => {
         if (width === 375) await page.locator(".mobile").click();
         await page.locator("nav").getByText(name, { exact: true }).click();
         await shot(name);
+        if (name === "Learn" && width === 1440 && colorScheme === "light") {
+          await page.getByText("Theory", { exact: true }).click();
+          await page.waitForTimeout(350);
+          await page.screenshot({
+            path: "test-results/theory.png",
+            fullPage: true,
+          });
+        }
         if (name === "Today") {
           await page.locator(".task .bare").last().click();
           await shot("Problem");
