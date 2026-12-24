@@ -24,7 +24,18 @@ const fresh = () => ({
 const topic = z.int().min(0).max(14),
   text = z.string().max(10000),
   platform = z.enum(["LeetCode", "Codeforces"]);
+const additionalGoal = z
+  .object({
+    platform: z.string().trim().min(1).max(60),
+    kind: z.enum(["Rating", "Problems", "Contest"]),
+    target: z.int().min(0).max(10000),
+    contest: z.string().trim().max(96).optional(),
+    deadline: z.iso.date(),
+    manual: z.int().min(0).max(1000000).optional(),
+  })
+  .refine((g) => (g.kind === "Contest" ? !!g.contest : g.target > 0));
 const config = z.object({
+  goals: z.array(additionalGoal).max(31).optional(),
   platform,
   kind: z.enum(["Problems", "Rating", "Contest", "Guided"]),
   contest: z.string().trim().max(96).optional(),
@@ -220,7 +231,8 @@ async function action(b) {
     );
     if (
       b.op === "plan" &&
-      (c.deadline < today || c.deadline > add(today, 1095))
+      ([c, ...(c.goals || [])].some((g) => g.deadline > add(today, 1095)) ||
+        [c, ...(c.goals || [])].every((g) => g.deadline < today))
     )
       throw Error();
     if (

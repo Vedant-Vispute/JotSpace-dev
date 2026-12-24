@@ -1,3 +1,4 @@
+import { GoalEditor, validGoals, GoalList } from "./Goals";
 import { Target } from "lucide-react";
 import { Magnet, Workload } from "./Interactions";
 import { goalLabel, addMonths, learningOrder } from "./engine.ts";
@@ -299,7 +300,7 @@ export function Preferences({ c, propose }) {
 }
 const titles = [
   "What are you preparing for?",
-  "What’s your goal?",
+  "What are your goals?",
   "Set your study rhythm",
   "Choose your languages",
   "Bring in your history",
@@ -308,18 +309,12 @@ const titles = [
 ];
 const sub = [
   "Choose a path. You won’t need a problem count to get started.",
-  "Pick one outcome. We’ll work out a practice load from your schedule.",
+  "Combine ratings, solve counts and contest dates in one plan.",
   "Leave room for classes, exams and time off.",
   "Your coding language and the language you learn in can be different.",
   "Optional. Use public handles to skip solved problems. No passwords needed.",
   "Choose only the skills you can use independently. Leave them blank to start from scratch.",
   "Check the pace, explore the calendar and adjust anything before you commit.",
-];
-const goals = [
-  ["Guided", "Build my skills", "Use my available time. No fixed number."],
-  ["Rating", "Reach a rating", "Work towards a platform rating."],
-  ["Contest", "Prepare for a contest", "Choose your event and its date."],
-  ["Problems", "Solve a set number", "Aim for a total solved count."],
 ];
 export function Journey({
   s,
@@ -345,14 +340,9 @@ export function Journey({
     start = s.today;
   const sequence = editing ? [0, 1, 2, 3, 5, 6] : [0, 1, 2, 3, 4, 5, 6];
   const ix = sequence.indexOf(step);
-  const noNumber = ["Contest", "Guided"].includes(c.kind);
   const valid =
     (step !== 1 ||
-      ((noNumber ||
-        (Number.isInteger(c.target) && c.target > 0 && c.target <= 10000)) &&
-        (c.kind !== "Contest" || c.contest?.trim()) &&
-        c.deadline >= (editing ? add(start, 1) : start) &&
-        c.deadline <= add(start, 1095))) &&
+      validGoals(c, editing ? add(start, 1) : start, add(start, 1095))) &&
     (step !== 2 ||
       (Number.isInteger(c.minutes) && c.minutes >= 30 && c.minutes <= 720));
   function navigate(n) {
@@ -369,76 +359,8 @@ export function Journey({
     navigate(sequence[ix + 1]);
   }
   const page = [
-    <TrackPicker c={c} change={change} />,
-    <>
-      <div className="goalGrid">
-        {goals.map(([kind, name, desc], i) => {
-          let Icon = [Route, Target, Trophy, CodeXml][i];
-          return (
-            <button
-              key={kind}
-              aria-pressed={c.kind === kind}
-              onClick={() => {
-                if (c.kind !== kind) change({ kind, target: 0, contest: "" });
-              }}
-            >
-              <Icon />
-              <b>{name}</b>
-              <small>{desc}</small>
-            </button>
-          );
-        })}
-      </div>
-      <div className="goalFields">
-        <label>
-          Platform
-          <select
-            value={c.platform}
-            onChange={(e) => change({ platform: e.target.value })}
-          >
-            <option>Codeforces</option>
-            <option>LeetCode</option>
-          </select>
-        </label>
-        {!noNumber && (
-          <label>
-            {c.kind === "Rating" ? "Target rating" : "Total problems solved"}
-            <input
-              type="number"
-              inputMode="numeric"
-              placeholder="Enter your target"
-              min={1}
-              max={10000}
-              value={c.target || ""}
-              onChange={(e) => change({ target: +e.target.value })}
-            />
-          </label>
-        )}
-        {c.kind === "Contest" && (
-          <label>
-            Contest name
-            <input
-              maxLength={96}
-              value={c.contest || ""}
-              placeholder="Name your round or qualifier"
-              onChange={(e) => change({ contest: e.target.value })}
-            />
-          </label>
-        )}
-      </div>
-      <div className="wrap duration">
-        {[1, 2, 4, 6].map((n) => (
-          <button
-            key={n}
-            aria-pressed={c.deadline === addMonths(start, n)}
-            onClick={() => change({ deadline: addMonths(start, n) })}
-          >
-            {n} month{n === 1 ? "" : "s"}
-          </button>
-        ))}
-      </div>
-      {deadline}
-    </>,
+    <TrackPicker c={c} change={change} editing={editing} />,
+    <GoalEditor {...{ s, c, change, editing }} />,
     <>
       <div className="wrap">
         {[30, 60, 90, 120, 180].map((n) => (

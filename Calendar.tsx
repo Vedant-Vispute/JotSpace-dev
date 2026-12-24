@@ -1,3 +1,4 @@
+import { horizon, allGoals } from "./engine.ts";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
@@ -90,11 +91,11 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
     let items = rows.get(d) || [],
       contests = events.get(d) || [];
     let rest =
-      d <= c.deadline &&
+      d <= horizon(c) &&
       rows.has(d) &&
       (c.off.includes(new Date(d).getUTCDay()) || c.breaks.includes(d));
     let empty =
-      d > c.deadline
+      d > horizon(c)
         ? "After deadline"
         : !rows.has(d)
           ? "Before plan"
@@ -104,7 +105,7 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
     return { items, contests, empty };
   };
   const current = detail(selected),
-    limit = c.deadline < today ? today : c.deadline;
+    limit = horizon(c) < today ? today : horizon(c);
   function move(d) {
     setAnchor(d);
     setMonth(d.slice(0, 7) + "-01");
@@ -218,7 +219,7 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
                 >
                   <span className="dateNo">
                     <b>{Number(d.slice(-2))}</b>
-                    {d === c.deadline ? (
+                    {allGoals(c).some((g) => g.deadline === d) ? (
                       <Flag />
                     ) : items.length > 0 && items.every((x) => x.done) ? (
                       <Check />
@@ -286,6 +287,13 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
                       {items.length > 4 && (
                         <span>+ {items.length - 4} more</span>
                       )}
+                      {allGoals(c)
+                        .filter((g) => g.deadline === d)
+                        .map((g, i) => (
+                          <span key={i}>
+                            {g.platform} · {goalLabel(g)}
+                          </span>
+                        ))}
                       {contests.map((e) => (
                         <span key={e.url}>{e.title}</span>
                       ))}
@@ -323,7 +331,13 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
           <h2>
             {fmt(selected, { weekday: "long", day: "numeric", month: "short" })}
           </h2>
-          {selected === c.deadline && <p>Target date · {goalLabel(c)}</p>}
+          {allGoals(c)
+            .filter((g) => g.deadline === selected)
+            .map((g, i) => (
+              <p key={i}>
+                <Flag /> {g.platform} · {goalLabel(g)}
+              </p>
+            ))}
           {current.items.length ? (
             <p>
               {sum(current.items)} min · {current.items.length} task
@@ -365,7 +379,7 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
           ))}
           {propose &&
             selected > today &&
-            selected <= c.deadline &&
+            selected <= horizon(c) &&
             !c.off.includes(new Date(selected).getUTCDay()) && (
               <button
                 className="break"

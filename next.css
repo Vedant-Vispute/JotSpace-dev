@@ -1,0 +1,201 @@
+.snippet {
+  --base: #fbfbfc;
+  --bar: #f0f1f3;
+  --stroke: #ccd0d6;
+  --fg: #24242c;
+  --keyword: #95345e;
+  --method: #673bba;
+  --constant: #075ba8;
+  --str: #00644e;
+  --comment: #596373;
+  background: var(--base);
+  color: var(--fg);
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  overflow: hidden;
+  margin: 20px 0;
+  color-scheme: light;
+}
+.snippet[data-palette="Graphite"] {
+  --base: #1d1d20;
+  --bar: #29292d;
+  --stroke: #4a4a52;
+  --fg: #f2efec;
+  --keyword: #ff9cb9;
+  --method: #d8b0ff;
+  --constant: #93ceff;
+  --str: #85e5b9;
+  --comment: #bbbac0;
+  color-scheme: dark;
+}
+.snippet[data-palette="Sand"] {
+  --base: #fffaee;
+  --bar: #f6ecd7;
+  --stroke: #d5c6a9;
+  --fg: #35291f;
+  --keyword: #963e1b;
+  --method: #733887;
+  --constant: #005976;
+  --str: #336319;
+  --comment: #70614c;
+}
+.snippetTop {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--stroke);
+  font-size: 13px;
+}
+.snippetTop strong {
+  flex: 1;
+  color: inherit;
+}
+.snippetTop button,
+.snippetTop select {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+  min-height: 34px;
+  width: auto;
+  background: var(--base);
+  color: var(--fg);
+  border: 1px solid var(--stroke);
+  box-shadow: none;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font: inherit;
+  margin: 0;
+}
+.snippetTop svg {
+  width: 16px;
+  height: 16px;
+}
+.snippet pre,
+.snippet pre code {
+  color: inherit;
+  background: none;
+  border: 0;
+  white-space: pre;
+  overflow: auto;
+  line-height: 1.8;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  margin: 0;
+  padding: 0;
+}
+.snippet pre {
+  padding: 17px 21px;
+}
+.snippet .hljs-keyword,
+.snippet .hljs-type,
+.snippet .hljs-meta {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.snippet .hljs-title,
+.snippet .hljs-built_in {
+  color: var(--method);
+}
+.snippet .hljs-number,
+.snippet .hljs-literal,
+.snippet .hljs-attr {
+  color: var(--constant);
+}
+.snippet .hljs-string {
+  color: var(--str);
+}
+.snippet .hljs-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.targetCard {
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--soft);
+  margin: 14px 0;
+}
+.targetCard .goalFields {
+  margin: 12px 0;
+}
+.targetCard .goalFields label:only-child {
+  grid-column: auto;
+}
+.targetCard input,
+.targetCard select {
+  min-width: 0;
+  width: 100%;
+}
+.targetCard label {
+  min-width: 0;
+}
+.targetCard .wrap,
+.addGoals {
+  flex-wrap: wrap;
+}
+.goalHelp {
+  font-size: 14px;
+}
+.milestones > div {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.milestones > div:first-child {
+  border: 0;
+}
+.milestones strong {
+  font-size: 19px;
+  line-height: 1.25;
+}
+.milestones progress {
+  width: 100%;
+  margin: 2px 0;
+}
+@media (max-width: 520px) {
+  .snippetTop {
+    padding: 6px;
+    gap: 5px;
+  }
+  .snippetTop > svg {
+    display: none;
+  }
+  .snippetTop button,
+  .snippetTop select {
+    padding: 4px 6px;
+  }
+  .snippet pre {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .targetCard {
+    padding: 11px;
+  }
+  .targetCard .goalFields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.targetCard .goalFields label,
+.targetCard > label {
+  margin: 0;
+}
+.targetCard .duration {
+  margin-bottom: 12px;
+}
+@media (min-width: 760px) {
+  .targetCard .goalFields {
+    grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+    align-items: end;
+  }
+  .targetCard .goalFields input,
+  .targetCard .goalFields select {
+    font-size: 14px;
+  }
+}

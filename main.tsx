@@ -1,3 +1,6 @@
+import { CodePanel } from "./CodePanel";
+import { GoalEditor, GoalList, validGoals } from "./Goals";
+import { allGoals, horizon } from "./engine.ts";
 import { Lab } from "./Lab";
 import { addMonths } from "./engine.ts";
 import { Practice, LogPractice } from "./Practice";
@@ -44,6 +47,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "./style.css";
 import "./v3.css";
+import "./next.css";
 import { StudyCalendar } from "./Calendar";
 import { Journey, Preferences, StackArt, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
@@ -145,7 +149,9 @@ function App() {
     }),
     [step, S] = use(0),
     [page, P] = use(
-      pages.find((p) => p.toLowerCase() === location.hash.slice(1)) || "Home",
+      [...pages, "Goals"].find(
+        (p) => p.toLowerCase() === location.hash.slice(1),
+      ) || "Home",
     ),
     [theme, T] = use(localStorage.theme || "System"),
     [err, E] = use(""),
@@ -158,7 +164,7 @@ function App() {
     [topic, U] = use(0);
   useEffect(() => {
     const jump = () => {
-      const target = pages.find(
+      const target = [...pages, "Goals"].find(
         (p) => p.toLowerCase() === location.hash.slice(1),
       );
       if (target) go(target);
@@ -193,8 +199,8 @@ function App() {
     return () => window.removeEventListener("hashchange", preview);
   }, [s]);
   function go(p) {
-    if (pages.includes(p)) loadedDraft.current = "";
-    if (pages.includes(p))
+    if (pages.includes(p) || p === "Goals") loadedDraft.current = "";
+    if (pages.includes(p) || p === "Goals")
       window.history.replaceState(null, "", "#" + p.toLowerCase());
     edit(false);
     play("");
@@ -275,7 +281,7 @@ function App() {
         0,
         Math.min(
           1096,
-          1 + (Date.parse(c.deadline) - Date.parse(start)) / 86400000,
+          1 + (Date.parse(horizon(c)) - Date.parse(start)) / 86400000,
         ),
       ),
     },
@@ -549,6 +555,21 @@ function App() {
   const t = topics[topic],
     problem = problems.get(item?.id.replace("review-", ""));
   const screens: any = {
+    Goals: (
+      <section>
+        <GoalEditor {...{ s, c, change }} editing />
+        <div className="actions">
+          <button onClick={() => go("Home")}>Cancel</button>
+          <button
+            className="primary"
+            disabled={!validGoals(c, start, add(today, 1095))}
+            onClick={() => go("Review changes")}
+          >
+            Review changes
+          </button>
+        </div>
+      </section>
+    ),
     Home: session,
     Today: session,
 
@@ -576,7 +597,7 @@ function App() {
             <Lab initial={topic === 4 ? "Binary search" : "Selection sort"} />
           </Expand>
         )}
-        <pre>{sample(topic, c.lang)}</pre>
+        <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
         <p>
           Watch the first 15 minutes, then spend five minutes tracing the
           example.
@@ -711,7 +732,7 @@ function App() {
                 </button>
               ))}
             </div>
-            {hint.id === x.id && <pre>{hint.body}</pre>}
+            {hint.id === x.id && <CodePanel>{hint.body}</CodePanel>}
           </>
         ) : (
           <p>
@@ -863,7 +884,7 @@ function App() {
           0,
           Math.min(
             1096,
-            1 + (Date.parse(c.deadline) - Date.parse(start)) / 86400000,
+            1 + (Date.parse(horizon(c)) - Date.parse(start)) / 86400000,
           ),
         ),
       );
@@ -1026,7 +1047,33 @@ function App() {
         {c.off.join() !== current.off.join() && (
           <p>Rest days · {c.off.map((i) => days[i]).join(", ") || "None"}</p>
         )}
-        {(current.deadline !== c.deadline ||
+        {JSON.stringify(current.goals || []) !==
+          JSON.stringify(c.goals || []) && (
+          <>
+            <h3>Additional goals</h3>
+            {[
+              ["Before", current],
+              ["After", c],
+            ].map(([name, v]) => (
+              <div key={name}>
+                <b>{name}</b>
+                {v.goals?.length ? (
+                  v.goals.map((g, i) => (
+                    <p key={i}>
+                      {goalLabel(g)} · {g.platform} · {g.deadline}
+                      {g.manual != null ? " · Current " + g.manual : ""}
+                    </p>
+                  ))
+                ) : (
+                  <p>None</p>
+                )}
+              </div>
+            ))}
+          </>
+        )}
+        {(JSON.stringify(current.goals || []) !==
+          JSON.stringify(c.goals || []) ||
+          current.deadline !== c.deadline ||
           current.target !== c.target ||
           c.minutes !== current.minutes) && <Workload s={s} c={c} />}
         <Diff before={oldWeek} after={future.slice(0, 7)} fmt={fmt} />
@@ -1043,7 +1090,7 @@ function App() {
             disabled={
               c.minutes < 30 ||
               c.minutes > 720 ||
-              c.deadline < start ||
+              horizon(c) < start ||
               c.deadline > add(today, 1095) ||
               !!busy
             }
@@ -1341,7 +1388,9 @@ function App() {
               {x[0]} · {x[3]}
             </h3>
             <p>{x[1]}</p>
-            <pre>{sample(topics.indexOf(x), c.lang)}</pre>
+            <CodePanel lang={c.lang}>
+              {sample(topics.indexOf(x), c.lang)}
+            </CodePanel>
           </div>
         ))}
       </details>
@@ -1358,30 +1407,7 @@ function App() {
                 <Target />
                 <b>{c.track || "Current goal"}</b>
               </div>
-              <h2>{goalLabel(c)}</h2>
-              {c.target > 0 && (
-                <>
-                  <progress
-                    aria-label="Goal progress"
-                    value={
-                      c.kind === "Problems"
-                        ? profile.count
-                        : profile.rating || 0
-                    }
-                    max={c.target}
-                  />
-                  <small>
-                    {c.kind === "Problems"
-                      ? profile.count + " solved"
-                      : profile.rating
-                        ? "Rating " + profile.rating
-                        : "Rating not synced"}
-                  </small>
-                </>
-              )}
-              <p>
-                {c.platform} · {fmt(c.deadline)}
-              </p>
+              <GoalList s={s} c={c} />
               <button onClick={() => go("Roadmap")}>
                 Open calendar <ArrowRight />
               </button>
@@ -1527,6 +1553,17 @@ function App() {
     Contests: (
       <>
         <section>
+          <div className="wrap">
+            <h2 className="grow">My contests</h2>
+            <button onClick={() => go("Goals")}>Manage goals</button>
+          </div>
+          {allGoals(c).some((g) => g.kind === "Contest") ? (
+            <GoalList s={s} c={c} contests />
+          ) : (
+            <p>Add the rounds you’re preparing for to see them here.</p>
+          )}
+        </section>
+        <section>
           {refresh}
           <p>Times shown in {s.zone}</p>
           {eventsList(events)}
@@ -1582,6 +1619,12 @@ function App() {
     ),
     Progress: (
       <>
+        {c.goals?.length > 0 && (
+          <section>
+            <h2>My goals</h2>
+            <GoalList s={s} c={c} />
+          </section>
+        )}
         <section>
           <h2>
             {profile.count} solved on {c.platform}
@@ -1781,6 +1824,8 @@ function App() {
                 <p>
                   {
                     {
+                      Goals:
+                        "Choose the milestones you want to track together.",
                       Home: fmt(today) + " · " + (c.track || c.platform),
                       Today: fmt(today) + " · " + sum(day) + " min planned",
                       Roadmap:
@@ -1815,9 +1860,9 @@ function App() {
                 </button>
               )}
               {page === "Home" && (
-                <button onClick={rebuild}>
+                <button onClick={() => go("Goals")}>
                   <SlidersHorizontal />
-                  Edit goal
+                  Edit goals
                 </button>
               )}
             </div>

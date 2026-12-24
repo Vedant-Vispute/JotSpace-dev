@@ -88,6 +88,19 @@ export function addMonths(d, n) {
   dt.setUTCDate(Math.min(day, end.getUTCDate()));
   return dt.toISOString().slice(0, 10);
 }
+export const allGoals = ({
+  platform,
+  kind,
+  contest = "",
+  target,
+  deadline,
+  goals = [],
+}) => [{ platform, kind, contest, target, deadline }, ...goals];
+export const horizon = (c) =>
+  allGoals(c).reduce(
+    (end, g) => (g.deadline > end ? g.deadline : end),
+    c.deadline,
+  );
 export const goalLabel = (c) =>
   c.kind === "Contest"
     ? c.contest || "Contest prep"
@@ -107,11 +120,15 @@ export function workload(s, c) {
   const start = s.config ? add(s.today, 1) : s.today;
   const n = Math.max(
     0,
-    Math.min(1096, 1 + (Date.parse(c.deadline) - Date.parse(start)) / 86400000),
+    Math.min(1096, 1 + (Date.parse(horizon(c)) - Date.parse(start)) / 86400000),
   );
   const days = plan({ ...s, config: c }, start, n);
   const items = days.flatMap((d) => d.items);
   return {
+    mainCount: days
+      .filter((d) => d.date <= c.deadline)
+      .flatMap((d) => d.items)
+      .filter((x) => problems.has(x.id)).length,
     sessions: days.filter((d) => d.items.length).length,
     count: items.filter((x) => problems.has(x.id)).length,
     minutes: sum(items),
@@ -121,7 +138,9 @@ export function workload(s, c) {
 }
 export function plan(s, start, n = 14) {
   const c = s.config,
-    order = learningOrder(c);
+    order = learningOrder(c),
+    end = horizon(c),
+    goals = allGoals(c);
   const done = new Set<string>(
     Object.values(s.profiles).flatMap((p: any) =>
       Object.keys(p.solves || {}).filter((id) => p.solves[id] < start),
@@ -205,7 +224,7 @@ export function plan(s, start, n = 14) {
     const d = add(start, i),
       items: any[] = [];
     if (
-      d <= c.deadline &&
+      d <= end &&
       !c.off.includes(new Date(startMs + 86400000 * i).getUTCDay()) &&
       !c.breaks.includes(d)
     ) {
@@ -279,8 +298,14 @@ export function plan(s, start, n = 14) {
       const practice = items.find((x) => problems.has(x.id));
       if (
         practice &&
-        ++practicedDays % (c.kind === "Contest" ? 3 : 6) === 0 &&
-        ["Contest", "Rating"].includes(c.kind)
+        ++practicedDays %
+          (goals.some((g) => g.kind === "Contest" && g.deadline >= d)
+            ? 3
+            : 6) ===
+          0 &&
+        goals.some(
+          (g) => ["Contest", "Rating"].includes(g.kind) && g.deadline >= d,
+        )
       ) {
         practice.timed = true;
         practice.title = "Timed · " + practice.title;

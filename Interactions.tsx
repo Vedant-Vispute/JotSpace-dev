@@ -1,3 +1,5 @@
+import { horizon } from "./engine.ts";
+import { GoalList } from "./Goals";
 import React, { useEffect, useState, useRef, useId } from "react";
 import {
   motion,
@@ -182,6 +184,7 @@ export function Workload({ s, c }) {
       <b>
         <Target /> {c.platform} · {goalLabel(c)}
       </b>
+      {c.goals?.length > 0 && <GoalList s={s} c={c} />}
       <div className="volumes">
         {[
           [a.count, "new problems"],
@@ -197,16 +200,16 @@ export function Workload({ s, c }) {
         ))}
       </div>
       <small>
-        Estimate through {c.deadline}, assuming you complete the sessions.
+        Estimate through {horizon(c)}, assuming you complete the sessions.
         Includes {a.reviews} reviews.
       </small>
       <p>
         {c.kind === "Rating"
           ? "Your rating depends on contest performance. This is a practice budget, not a required solve count."
           : c.kind === "Problems"
-            ? gap > a.count
+            ? gap > a.mainCount
               ? "About " +
-                (gap - a.count) +
+                (gap - a.mainCount) +
                 " solves beyond your projected pace. Extend the deadline or lower the target."
               : gap <= 0
                 ? "You already meet this goal."
