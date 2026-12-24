@@ -24,14 +24,25 @@ Open [Traverse](http://127.0.0.1:4317). Keep the terminal open. Press Ctrl+C to 
 
 ## First session
 
-1. Choose a preparation track. Guided practice estimates a workload without a quota. You can also choose a rating, a named contest or a problem count. Public handles and the AI key are optional.
+1. Choose a preparation track. Guided practice estimates a workload without a quota. Combine ratings, named contests and solve counts with separate deadlines. The main goal selects the practice library. All goals share one time budget through the latest deadline. Public handles and the AI key are optional.
 2. Choose a platform, goal, deadline, study hours, rest days, language and experience. Choose C++17, Java, Python or JavaScript. Pick English, Hindi or Hinglish separately for lectures. Mark skills you can demonstrate. Leave today selected as a study day for immediate practice.
 3. Review the time estimate and preview. Select **Start my plan**.
 4. Open **Today**, follow the first lesson and return to check the circle. Open the next problem on its platform. Use **Log** for actual time and assistance. Record mistakes on the problem page.
 5. Use **Roadmap** for a break or schedule change. Review the comparison before applying. Undo from plan history. **Settings** exports a backup or the next fortnight of calendar reminders.
 
 6. Open **Practice** to search problems, sort by difficulty, build a queue and log extra solves. Drag a handle or use the arrow controls to reorder. Extra solves enter spaced review without changing the denominator for today’s score.
-7. In **Lab**, step through selection sort or binary search. Use **Home → Edit goal** to preview a new pace. Expand a changed day to compare tasks.
+7. In **Lab**, step through selection sort or binary search. Use **Home → Edit goals** to preview a new pace. Expand a changed day to compare tasks.
+
+## Dashboard and lessons
+
+Desktop panels scroll separately. **Settings → Workspace** switches between regular and compact spacing. On smaller screens, **Learn** has separate views for the path, lesson, and practice with notes.
+
+- Search or bookmark any of the 15 lessons. Open **Walkthrough** to trace the example and try a variation. Binary search and sorting also have interactive labs.
+- Choose Paper, Graphite or Sand in a code block. The code theme, lesson bookmarks and density stay in browser storage. The focus timer runs while **Today** is open.
+- Use **Contests → Target** to preview adding a round. In **Edit goals**, choose Other platform on an additional goal to track a custom platform manually. Codeforces and LeetCode support public profile sync. The plan supports up to 32 goals.
+- **Revision** filters pending reviews by date range and name. **Progress** charts logged minutes on scheduled tasks over 7, 14 or 30 days.
+
+![Lesson workspace](docs/learn.png)
 
 ![Goal selection](docs/goals.png)
 

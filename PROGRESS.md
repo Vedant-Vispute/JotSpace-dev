@@ -24,3 +24,7 @@ The calendar redesign passed 14 unit tests and five browser tests including migr
 ## Version 3
 
 Type checking, production build, 18 unit tests and eight Chromium tests passed. The current matrix covers 76 light and dark desktop and mobile views. Additional checks cover rating drafts, queue drag and undo, independent practice, lab steps, review ordering and missed days.
+
+## Version 3.1
+
+Verified the build, TypeScript check, 18 unit tests and 10 Chromium browser tests. Visited the ten workspace sections at desktop and phone sizes. Regression coverage includes internal scrolling, completion from Learn, multiple goals, undo, code palettes and date navigation. Desktop layout checks used 1746 × 808 and 1280 × 720. The accessibility matrix also runs at 1440 and 375 pixels wide.
