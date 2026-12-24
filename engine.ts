@@ -1,5 +1,5 @@
 import catalog from "./catalog.json" with { type: "json" };
-import { topics, templates } from "./topics.ts";
+import { topics, templates, prerequisites } from "./topics.ts";
 export const problems = new Map(catalog.map((x) => [x.id, x]));
 export const add = (d, n) =>
   new Date(Date.parse(d) + 86400000 * n).toISOString().slice(0, 10);
@@ -30,7 +30,7 @@ export const defaults = {
 export function stats(s, p) {
   const profile = s.profiles[p] || {};
   const ids = new Set([
-    ...Object.keys(profile.solves || {}),
+    ...Object.keys(profile.solves || {}),...Object.keys(s.independent||{}).filter(id=>problems.get(id)?.p===p),
     ...s.days.flatMap((d) =>
       d.items
         .filter((i) => i.done && problems.get(i.id)?.p === p)
@@ -44,135 +44,114 @@ export function stats(s, p) {
       (profile.count || 0) +
         [...ids].filter(
           (id) =>
-            !profile.solves?.[id] &&
+            !profile.solves?.[id] && (s.independent?.[id]?.date >= (profile.asof||"9999") ||
             s.days.some(
               (d) =>
                 d.date >= (profile.asof || "9999") &&
                 d.items.some((x) => x.id === id && x.done),
-            ),
+            )),
         ).length,
     ),
   };
 }
-export function plan(s, start, n = 14) {
-  const c = s.config,
-    done = new Set<string>(
-      Object.values(s.profiles).flatMap((p: any) =>
-        Object.keys(p.solves || {}).filter((id) => p.solves[id] < start),
-      ),
-    ),
-    reviews = new Map<string, any>();
-  for (let d of s.days)
-    for (let i of d.items)
-      if (i.done || (d.date === s.today && start > d.date)) {
-        done.add(i.id);
-        if (i.id.startsWith("lesson")) continue;
-        let key = i.id.replace("review-", ""),
-          stage =
-            i.feedback === "Hard" ? 0 : (reviews.get(key)?.stage ?? -1) + 1;
-        reviews.set(key, {
-          id: "review-" + key,
-          t: i.t,
-          title: "Recall · " + problems.get(key)?.title,
-          min: 10,
-          stage,
-          date: due(d.date, stage),
-        });
-      }
-  let order = (
-    c.order.length ? c.order : templates[Number(c.platform === "Codeforces")]
-  ).filter(
-    (t) => t >= c.level && !c.skip.includes(t) && !c.strengths?.includes(t),
-  );
-  if (c.focus >= 0) order = [c.focus, ...order.filter((t) => t !== c.focus)];
-  const queue: any[] = [],
-    lists = order.map((t) =>
-      catalog
-        .filter((x) => x.t === t && x.p === c.platform)
-        .sort(
-          (a, b) =>
-            (c.preferred.indexOf(a.id) + 1 || 9999) -
-            (c.preferred.indexOf(b.id) + 1 || 9999),
-        ),
-    );
-  let quota = Math.max(
-    1,
-    Math.min(
-      8,
-      Math.ceil(
-        (c.kind === "Problems" ? c.target : 60) / Math.max(1, order.length),
-      ),
-    ),
-  );
-  for (let k = 0; k < 60; k += quota)
-    order.forEach((t, j) => {
-      // Keep the first programming block short so arrays follow the first solve.
-      const from = t === 0 && k > 0 ? k - quota + 1 : k;
-      const to =
-        t === 0 ? Math.min(60, k + quota >= 60 ? 60 : k + 1) : k + quota;
-      const block = lists[j].slice(from, to);
-      let id = "lesson" + t + (c.focus === t ? "-" + (c.repeat || 0) : "");
-      if (
-        !done.has(id) &&
-        ((!k && (!lists[j].length || c.focus === t)) ||
-          block.some((x) => !done.has(x.id)))
-      ) {
-        queue.push({ id, t, title: topics[t][0], min: 20 });
-        done.add(id);
-      }
-      for (let x of block)
-        if (!done.has(x.id))
-          queue.push({
-            id: x.id,
-            t,
-            title: x.title,
-            min: Math.min(
-              c.minutes,
-              x.difficulty === "Hard" || +x.difficulty >= 1700
-                ? 60
-                : x.difficulty === "Medium" || +x.difficulty >= 1200
-                  ? 40
-                  : 30,
-            ),
-          });
-    });
-  const days = [];
-  for (let i = 0; i < n; i++) {
-    const d = add(start, i),
-      items = [];
-    if (
-      d <= c.deadline &&
-      !c.off.includes(new Date(d).getUTCDay()) &&
-      !c.breaks.includes(d)
-    ) {
-      let left = c.minutes;
-      for (let r of reviews.values())
-        if (
-          r.date <= d &&
-          left >= r.min &&
-          (left >= r.min + (queue[0]?.min || 0) || d > r.date) &&
-          items.length < 2
-        ) {
-          items.push(r);
-          left -= r.min;
-          reviews.delete(r.id.slice(7));
-        }
-      while (queue.length && left >= queue[0].min) {
-        let x = queue.shift();
-        items.push(x);
-        left -= x.min;
-      }
-      for (let [id, r] of reviews)
-        if (r.date <= d && left >= 10) {
-          items.push(r);
-          left -= 10;
-          reviews.delete(id);
-        }
-    }
-    days.push({ date: d, items });
-  }
-  return days;
+export const sessionFloor=[1,5,3,4,5,3,5,6,7,4,3,3,4,5,4]
+export function learningOrder(c){
+ const raw=c.order.length?c.order:templates[Number(c.platform==='Codeforces')]
+ const order:number[]=[]
+ const visit=(t:number)=>{
+  if(order.includes(t)||t<c.level||c.skip.includes(t)||c.strengths?.includes(t)&&t!==c.focus)return
+  for(let dep of prerequisites[t])visit(dep)
+  order.push(t)
+ }
+ if(c.focus>=0)visit(c.focus)
+ for(let t of raw)visit(t)
+ return order
 }
+export function addMonths(d,n){
+ const dt=new Date(d),day=dt.getUTCDate()
+ dt.setUTCDate(1);dt.setUTCMonth(dt.getUTCMonth()+n)
+ const end=new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+1,0))
+ dt.setUTCDate(Math.min(day,end.getUTCDate()))
+ return dt.toISOString().slice(0,10)
+}
+export const goalLabel=c=>c.kind==='Contest'?c.contest||'Contest prep':c.kind==='Guided'?'Guided practice':(c.target||'Choose a')+' '+c.kind.toLowerCase()
+export const cost=(x,limit=60)=>Math.min(limit,x.difficulty==='Hard'||+x.difficulty>=1700?60:x.difficulty==='Medium'||+x.difficulty>=1200?45:30)
+export function workload(s,c){
+ const start=s.config?add(s.today,1):s.today
+ const n=Math.max(0,Math.min(1096,1+(Date.parse(c.deadline)-Date.parse(start))/86400000))
+ const days=plan({...s,config:c},start,n)
+ const items=days.flatMap(d=>d.items)
+ return {sessions:days.filter(d=>d.items.length).length,count:items.filter(x=>problems.has(x.id)).length,minutes:sum(items),reviews:items.filter(x=>x.id.startsWith('review-')).length,first:items.find(x=>!x.id.startsWith('review-'))?.t}
+}
+export function plan(s,start,n=14){
+ const c=s.config, order=learningOrder(c)
+ const done=new Set<string>(Object.values(s.profiles).flatMap((p:any)=>Object.keys(p.solves||{}).filter(id=>p.solves[id]<start)))
+ const sessions=topics.map(()=>0),solves=topics.map(()=>0),extra=topics.map(()=>0)
+ const reviews=new Map<string,any>()
+ const record=(d,items)=>{
+  let practiced=new Set<number>()
+  for(const x of items){
+   done.add(x.id)
+   if(x.id.startsWith('lesson')){practiced.add(x.t);continue}
+   const key=x.id.replace('review-',''),p=problems.get(key)
+   if(!p||p.p!==c.platform)continue
+   if(x.id===key){practiced.add(x.t);solves[x.t]++}
+   if(x.feedback==='Hard'||x.feedback==='Assisted')extra[x.t]=Math.min(3,extra[x.t]+1)
+   const stage=x.feedback==='Hard'?0:(reviews.get(key)?.stage??-1)+1
+   reviews.set(key,{id:'review-'+key,t:x.t,title:'Recall · '+p.title,min:10,stage,date:due(d,stage)})
+  }
+  for(let t of practiced)sessions[t]++
+ }
+ for(let d of s.days)record(d.date,d.items.filter(x=>x.done||(d.date===s.today&&start>d.date)))
+ for(let [id,x] of Object.entries(s.independent||{}) as any)if(problems.has(id)&&!done.has(id))record(x.date,[{...x,id,t:problems.get(id).t}])
+ const rank=x=>({Easy:1,Medium:2,Hard:3}[x.difficulty]||Number(x.difficulty))
+ const lists=topics.map((_,t)=>catalog.filter(x=>x.t===t&&x.p===c.platform&&!done.has(x.id)).sort((a,b)=>rank(a)-rank(b)||(c.preferred.indexOf(a.id)+1||9999)-(c.preferred.indexOf(b.id)+1||9999)))
+ const lessonId=t=>'lesson'+t+(c.focus===t?'-'+(c.repeat||0):'')
+ const unfinished=t=>!done.has(lessonId(t))||sessions[t]<sessionFloor[t]+extra[t]||(lists[t].length&&solves[t]<Math.min(3,sessionFloor[t]))
+ let previousReviewOnly=s.days.findLast(d=>d.items.length)?.items.every(x=>x.id.startsWith("review-"))
+ const days=[],startMs=Date.parse(start)
+ let rotation=0
+ for(let i=0;i<n;i++){
+  const d=add(start,i),items:any[]=[]
+  if(d<=c.deadline&&!c.off.includes(new Date(startMs+86400000*i).getUTCDay())&&!c.breaks.includes(d)){
+   let left=c.minutes
+   let t=order.find(unfinished)
+   if(t===undefined){
+    const available=order.filter(k=>lists[k].length)
+    if(available.length)t=available[rotation++%available.length]
+   }
+   const fresh=t!==undefined&&!done.has(lessonId(t))
+   const dueNow=[...reviews.values()].filter(r=>r.date<=d).sort((a,b)=>a.date.localeCompare(b.date))
+   const limit=Math.max(1,Math.min(4,Math.floor(c.minutes/40)))
+   for(const r of dueNow){
+    if(items.length>=limit||left<10+(fresh?20:0))break
+    if(t!==undefined&&!fresh&&lists[t].length&&left<10+cost(lists[t][0],c.minutes)&&(r.date===d||previousReviewOnly))break
+    items.push(r);left-=10
+   }
+   if(t!==undefined){
+    if(fresh){items.push({id:lessonId(t),t,title:topics[t][0],min:20});left-=20}
+    const list=lists[t]
+    if(!list.length&&!fresh&&left>=20){
+     items.push({id:'lesson-trace-'+t+'-'+sessions[t],t,title:['Explain the example','Trace by hand','Code from memory','Test edge cases','Review complexity'][Math.min(sessions[t],4)]+' · '+topics[t][0],min:20});left-=20
+    }
+    let count=0
+    const cap=t===0?1:Math.min(4,1+Math.floor(sessions[t]/2)+(c.minutes>=120?1:0))
+    while(list.length&&count<cap){
+     const x=list[0]
+     const min=cost(x,c.minutes)
+     if(left<min)break
+     items.push({id:x.id,t,title:x.title,min});left-=min;list.shift();count++
+    }
+   }
+   if(!items.length&&dueNow.length)items.push(dueNow[0])
+   if(items.length)previousReviewOnly=items.every(x=>x.id.startsWith('review-'))
+   record(d,items)
+  }
+  days.push({date:d,items})
+ }
+ return days
+}
+
 export function advance(s, today) {
   if (!s.config) return;
   for (

@@ -26,8 +26,8 @@ const topic = z.int().min(0).max(14),
   platform = z.enum(["LeetCode", "Codeforces"]);
 const config = z.object({
   platform,
-  kind: z.enum(["Problems", "Rating"]),
-  target: z.int().min(1).max(10000),
+  kind: z.enum(["Problems", "Rating","Contest","Guided"]), contest:z.string().trim().max(96).optional(),
+  target: z.int().min(0).max(10000),
   minutes: z.int().min(30).max(720),
   off: z.array(z.int().min(0).max(6)).max(6),
   lang: z.enum(languages),
@@ -92,6 +92,8 @@ const backup = z.object({
     z.object({ p: platform, title: text, time: z.number(), url: safeURL }),
   ),
   practice: dict,
+ queue:z.array(z.string().refine(id=>problems.has(id))).max(1500).optional(),
+ independent:z.record(z.string().refine(id=>problems.has(id)),z.object({date:z.iso.date(),feedback:z.enum(["Unaided","Assisted","Hard"]),spent:z.int().min(0).max(1440)})).optional(),
   chat: z.array(z.array(text)),
 });
 let lock = Promise.resolve();
@@ -136,6 +138,19 @@ async function action(b) {
     if (b.value) group[id] = text.parse(b.value);
     else delete group[id];
   }
+  if(b.op==='queue'){
+    s.queue=[...new Set(z.array(z.string().refine(id=>problems.has(id))).max(1500).parse(b.ids))]
+  }
+  if(b.op==='solve'){
+    const id=z.string().refine(id=>problems.has(id)).parse(b.id)
+    const entry={feedback:z.enum(["Unaided","Assisted","Hard"]).parse(b.feedback),spent:z.int().min(0).max(1440).parse(b.spent)}
+    const todayItem=s.days.at(-1)?.items.find(x=>x.id===id)
+    if(todayItem&&!todayItem.done)Object.assign(todayItem,entry,{done:true})
+    else if(!todayItem&&!s.days.some(d=>d.items.some(x=>x.id===id&&x.done))){
+     s.independent??={};s.independent[id]??={...entry,date:today}
+    }
+  }
+  if(b.op==='unlog'&&s.independent?.[b.id]?.date===today)delete s.independent[b.id]
   if (b.op === "manual") {
     let p = platform.parse(b.platform),
       old = s.profiles[p] || {},
@@ -175,6 +190,7 @@ async function action(b) {
       (c.deadline < today || c.deadline > add(today, 1095))
     )
       throw Error();
+    if((['Problems','Rating'].includes(c.kind)&&!c.target)||(c.kind==='Contest'&&!c.contest))throw Error()
     s.versions.push({ date: today, before: s.config, after: c });
     s.config = c;
     advance(s, today);
