@@ -20,3 +20,7 @@ The catalog is a finite snapshot. Topics and milestone dates are broad guidance.
 The animation pass covers task entry, check-off feedback, curved progress motion, press feedback, reduced motion and completion. Full gesture physics and exhaustive interrupted-motion checks remain outstanding. Browser verification used Chromium. Next priorities are live paid-provider verification with user authorization and broader browser and keyboard testing.
 
 The calendar redesign passed 14 unit tests and five browser tests including migration and rebuild cancellation. The screen matrix covers 96 captures. The embedded YouTube player loads by request and has external accessibility issues outside our control. Hindi and Hinglish sometimes use the same bilingual lesson.
+
+## Version 3
+
+Type checking, production build, 18 unit tests and eight Chromium tests passed. The current matrix covers 76 light and dark desktop and mobile views. Additional checks cover rating drafts, queue drag and undo, independent practice, lab steps, review ordering and missed days.

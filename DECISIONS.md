@@ -15,3 +15,7 @@
 - Offer C++17, Java, Python and JavaScript code separately from spoken language to suit bilingual instruction.
 - Default to four weeks so a late-month start still shows upcoming topics.
 - Make onboarding repeatable so changing direction preserves history.
+
+## Version 3
+
+A rating target helps select timed practice. Available minutes, rest days, completed work and prerequisites set the projected workload. Practice outside the schedule enters spaced recall without changing the daily score. See [curriculum references](PRODUCT-V3.md).
