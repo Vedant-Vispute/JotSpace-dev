@@ -33,3 +33,20 @@ progress{accent-color:var(--ok);height:6px;width:100%;margin-bottom:24px}
 dialog,.status{position:fixed;inset:12% auto auto 50%;transform:translateX(-50%);width:min(92%,520px);background:var(--paper);color:inherit;padding:22px;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 100px #10163642;max-height:78vh;overflow:auto;z-index:5}.status{top:5px;width:fit-content;z-index:10}
 @media(max-width:800px){header{height:65px;padding:0 12px;gap:0}.brand{font-size:23px;gap:6px}.brand svg{width:27px}header button{padding:8px}.mobile{display:flex}.shell{display:block}nav{display:none}nav.shown{display:block;min-height:0;background:var(--paper);padding:10px}.welcome{display:block;margin:18px auto;max-width:520px}aside{min-height:0;height:135px;overflow:hidden;padding:22px}aside h1{font-size:34px;position:relative;z-index:1}aside p{display:none}.land{width:56%;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 28%)}article{padding:25px;max-height:none}article h1{font-size:29px}main{margin:24px auto;padding:0 16px}.hero,section{padding:18px}.ring{width:78px;height:78px;padding:6px}.ring b{font-size:20px}.task,.row{gap:9px}.row{flex-wrap:wrap}.row .grow{min-width:120px}button+button{margin-left:2px}article>button{margin-bottom:6px}h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@property --amount{syntax:"<percentage>";initial-value:0%;inherits:false}
+.ring{background:conic-gradient(var(--ok) var(--amount),var(--line) 0);transition:--amount .24s .04s ease-out}
+.spark{position:fixed;inset:0 auto auto 0;width:11px;height:11px;border-radius:50%;background:var(--ok);pointer-events:none;z-index:12}
+.complete,.check[aria-pressed=true] svg{animation:pop .23s ease-in-out}
+@keyframes pop{40%{transform:scale(1.065,.94)}75%{transform:scale(.97,1.04)}}
+dialog{margin:0;animation:enter .2s ease-out}
+dialog::backdrop{background:#0a102957}
+@keyframes enter{from{opacity:0;scale:.95}}
+.calendar{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.calendar div,.offline{background:var(--tint);padding:10px;text-align:center;border-radius:8px}
+nav.shown{transform-origin:top right;animation:enter .15s ease-out}
+.status{animation:enter .14s ease-out}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+section,p,h2,button{overflow-wrap:anywhere}
+@media(min-width:801px) and (max-width:1000px){aside{padding:32px}aside h1{font-size:46px}.shell{grid-template-columns:185px 1fr}.welcome article{padding:36px}}
+@media(max-width:800px){.task details[open]{min-width:130px}.row .grow{min-width:100px}.hero>div:first-child{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

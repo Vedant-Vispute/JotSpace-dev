@@ -15,6 +15,7 @@ const backup=z.object({version:z.literal(1),zone:z.string().max(80),days:z.array
 let lock=Promise.resolve()
 async function action(b){
  let s=read('user')||fresh(),today=date(s.zone)
+ if(b.op==='load'&&s.config&&s.days.at(-1)?.date<today&&Object.values(s.names).some(Boolean))await sync(s,today)
  advance(s,today)
  if(b.op==='setup'){if(b.key!==undefined)key(z.string().trim().max(500).parse(b.key));for(let p of Object.keys(s.names)){let name=z.string().regex(/^[\w.-]{0,40}$/).parse(b.names[p]);if(name!==s.names[p])delete s.profiles[p];s.names[p]=name}}
  if(['chat','hint','personalize'].includes(b.op)){
@@ -34,7 +35,7 @@ async function action(b){
  let p=platform.parse(b.platform),old=s.profiles[p]||{},rating=z.int().nonnegative().parse(b.rating)
  s.profiles[p]={...old,rating,count:z.int().nonnegative().parse(b.count),asof:today,manual:true,history:[...(old.history||[]),[today,rating]]}
  }
- if(b.op==='zone'){date(b.zone);s.zone=z.string().max(80).parse(b.zone)}
+ if(b.op==='zone'){const local=date(b.zone);if(local<today)throw Error();s.zone=z.string().max(80).parse(b.zone);advance(s,local)}
  if(b.op==='import'){s=backup.parse(b.data);today=date(s.zone);if(!s.days.length||s.days.at(-1).date>today||s.days.at(-1).date<add(today,-3650))throw Error();advance(s,today)}
  if(b.op==='plan'||b.op==='undo'){
  let c=config.parse(b.op==='undo'?s.versions.at(-1)?.before:b.config)
@@ -42,6 +43,7 @@ async function action(b){
  s.versions.push({date:today,before:s.config,after:c});s.config=c;advance(s,today)
  }
  if(b.op==='tick'){
+ if(b.date&&b.date!==today)throw Error()
  const i=s.days.at(-1).items.find(x=>x.id===b.id)
  Object.assign(i,{done:z.boolean().parse(b.done),spent:z.int().min(0).max(1440).parse(b.spent),feedback:z.enum(['Unaided','Assisted','Hard','Synced','']).parse(b.feedback)})
  }
