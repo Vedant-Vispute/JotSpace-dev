@@ -1,1 +1,1 @@
-Research and local tooling ready. Next milestone is first session.
+First day saved and restored by Playwright. Scheduler and samples pass. Next: profiles and study tools.

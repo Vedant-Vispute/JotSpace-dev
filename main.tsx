@@ -1,0 +1,53 @@
+import React,{useState as use,useEffect} from 'react'
+import {createRoot} from 'react-dom/client'
+import {MountainSnow,Sun,Moon,Star,ArrowRight,Check,Menu,X,BookOpen,CodeXml,CalendarDays,LayoutDashboard,Map,ChartNoAxesCombined,RotateCcw,Trophy,Settings,MessagesSquare,ArrowUpRight,Clock3,Monitor,KeyRound} from 'lucide-react'
+import {motion,MotionConfig} from 'motion/react'
+import '@fontsource-variable/source-serif-4/index.css'
+import './style.css'
+import {Landscape} from './Landscape'
+import {topics,video} from './topics.ts'
+import {add,date,defaults,plan,score,sum,stats,problems,streak} from './engine.ts'
+const platforms=['LeetCode','Codeforces'],days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short'})
+const mean=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'—'
+const pages=['Home','Today','Learn','Roadmap','Revision','Contests','Progress','Coach','Settings']
+const icons=[LayoutDashboard,CalendarDays,BookOpen,Map,RotateCcw,Trophy,ChartNoAxesCombined,MessagesSquare,Settings]
+function App(){
+ const [s,set]=use<any>(null),[c,C]=use<any>({...defaults,deadline:add(date('Asia/Kolkata'),90)}),[step,S]=use(0),[page,P]=use('Home'),[theme,T]=use(localStorage.theme||'System'),[err,E]=use(''),[busy,B]=use(''),[names,N]=use({LeetCode:'',Codeforces:''}),[secret,K]=use(''),[menu,M]=use(false),[item,I]=use<any>(null),[dialog,D]=use(''),[topic,U]=use(0)
+ function go(p){P(p);M(false);window.scrollTo(0,0)}
+ async function api(op='load',data:any={},label='Saving…'){
+ B(label);E('')
+ try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...data})})
+ if(!r.ok)throw Error()
+ let v=await r.json();set(v);if(v.config)C(v.config);if(['load','reset','setup','import'].includes(op))N(v.names);return v
+ }catch{E('Could not save or load. Check your entries and local server, then try again.')}finally{B('')}
+ }
+ useEffect(()=>{api();let t=setInterval(()=>{if(s&&date(s.zone)!==s.today)api()},30000);return()=>clearInterval(t)},[s?.today])
+ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.theme=theme},[theme])
+ if(!s)return <main>{err||'Opening your study desk…'}{err&&<button onClick={()=>api()}>Retry</button>}</main>
+ const today=s.today,active=!!s.config,day=s.days.at(-1)?.items||[],next=day.find(x=>!x.done),past=s.days.slice(0,-1),scores=past.filter(d=>d.items.length).map(d=>score(d.items)),pct=Math.round((score(day)||0)*20)
+ const change=x=>C({...c,...x}),start=active?add(today,1):today,future=plan({...s,config:c},start),profile=stats(s,c.platform)
+ const capacity=Array.from({length:Math.max(0,Math.min(1096,1+(Date.parse(c.deadline)-Date.parse(start))/86400000))},(_,i)=>add(start,i)).filter(d=>!c.off.includes(new Date(d).getUTCDay())&&!c.breaks.includes(d)).length
+ const need=Math.max(0,c.target-(c.kind==='Problems'?profile.count:profile.rating||0)),required=c.kind==='Problems'?need*50:Math.ceil(need/100)*1200,short=required>capacity*c.minutes
+ function choices(values,k){return values.map((x,i)=><button key={x} aria-pressed={c[k]===(k==='level'?i:x)} onClick={()=>change({[k]:k==='level'?i:x})}>{x}</button>)}
+ const hours=<label>Hours per study day<input type="number" min=".5" max="12" step=".5" value={c.minutes/60||''} onChange={e=>change({minutes:+e.target.value*60})}/></label>
+ const deadline=<label>Finish by<input type="date" min={start} max={add(today,1095)} value={c.deadline} onChange={e=>change({deadline:e.target.value})}/></label>
+ const off=<div className="wrap">{days.map((d,i)=><button key={d} aria-pressed={c.off.includes(i)} onClick={()=>change({off:c.off.includes(i)?c.off.filter(x=>x!==i):c.off.length<6?[...c.off,i]:c.off})}>{d}</button>)}</div>
+ const setup=<>{platforms.map((p,i)=><label key={p}><span>{i?<ChartNoAxesCombined/>:<CodeXml/>}{p} username</span><input autoComplete="off" value={names[p]} maxLength={40} placeholder="Public username" onChange={e=>N({...names,[p]:e.target.value.trim()})}/></label>)}<label><span><KeyRound/>OpenAI API key</span><input autoComplete="off" type="password" placeholder={s.hasKey?'Key saved locally':'Optional · for AI coaching'} value={secret} onChange={e=>K(e.target.value)}/></label></>
+ async function saveSetup(){let v=await api('setup',{names,key:secret||undefined});if(v){K('');if(!active)S(1)}}
+ const preview=<>{future.map((d,i)=><React.Fragment key={d.date}>{i%7===0&&<h3>Week {i/7+1} · {future.slice(i,i+7).flatMap(x=>x.items).filter(x=>problems.has(x.id)).length} problems</h3>}<div className="row"><b>{fmt(d.date)}</b><span className="grow">{d.items.map(x=>x.title).join(' · ')||(d.date>c.deadline?'After goal date':'Rest')}</span><small>{sum(d.items)} min</small></div></React.Fragment>)}</>
+ const titles=['Set up your desk','Where will you practice?','What’s your goal?','When is your deadline?','How much time do you have?','Which days are for rest?','Which language do you use?','Where are you starting?','Quick check','Does the goal fit?','Your study plan']
+ const content=[setup,choices(platforms,'platform'),<>{choices(['Problems','Rating'],'kind')}<label>Target {c.kind.toLowerCase()}<input type="number" value={c.target||''} onChange={e=>change({target:+e.target.value})}/></label></>,deadline,hours,off,choices(['Python','JavaScript'],'lang'),choices(['New to coding','Know loops and functions','Comfortable with arrays'],'level'),<><p>{profile.count} known solves. Which takes less work on a sorted array of a million values?</p><button onClick={()=>{change({level:Math.min(1,c.level)});S(9)}}>Scan each value</button><button onClick={()=>{change({level:Math.max(1,c.level)});S(9)}}>Halve the search range</button></>,<><h2>{short?'A tight schedule':'Fits the time budget'}</h2><p>{capacity} study days give you {Math.round(capacity*c.minutes/60)} hours. Allow roughly {Math.ceil(required/60)} hours at {c.kind==='Problems'?'50 minutes per problem including review':'20 hours per 100 rating points, a planning assumption only'}. Ratings are never guaranteed.</p>{short&&<>{hours}{deadline}<button onClick={()=>S(2)}>Lower target</button></>}</>,<><p>{c.platform} · {c.target} {c.kind.toLowerCase()} by {c.deadline}</p>{preview}</>]
+ const brand=<strong className="brand"><MountainSnow size={32}/>Traverse</strong>
+ function open(x){U(x.t);I(x);go(x.id.startsWith('lesson')?'Learn':'Problem')}
+ async function tick(x,changes){await api('tick',{id:x.id,spent:x.spent??x.min,feedback:x.feedback||'',done:!!x.done,...changes})}
+ const list=<>{day.map((x,i)=><motion.div key={x.id} className="task" initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:.18,delay:Math.min(i,4)*.035}}><button className="check" aria-label={'Complete '+x.title} aria-pressed={!!x.done} onClick={()=>tick(x,{done:!x.done})}>{x.done&&<Check/>}</button><button className="grow bare" onClick={()=>open(x)}><small>{x.id.startsWith('lesson')?'Lesson':x.id.startsWith('review')?'Revision':c.platform} · {x.min} min</small><b>{x.title}</b></button><details><summary>Log</summary><label>Minutes<input type="number" defaultValue={x.spent??x.min} onBlur={e=>tick(x,{spent:+e.target.value})}/></label><select aria-label="Difficulty" value={x.feedback||''} onChange={e=>tick(x,{feedback:e.target.value})}><option value="">Feedback</option>{['Unaided','Assisted','Hard','Synced'].map(f=><option key={f}>{f}</option>)}</select></details></motion.div>)}</>
+ const session=<><section className="hero"><div><h2>{next?next.title:day.length?'Day complete':'Time to rest'}</h2><p>{next?sum(day.filter(x=>!x.done))+' minutes left today':(day.length?'Finished '+day.at(-1).title+'. ':'')+'Tomorrow · '+(future[0].items[0]?.title||'Rest')}</p>{next&&<button className="primary" onClick={()=>open(next)}>Continue <ArrowRight/></button>}</div><div className="ring" style={{background:'conic-gradient(var(--ok) '+pct+'%,var(--line) 0)'}}><b>{pct}%</b></div></section>{list}</>
+ const t=topics[topic],problem=problems.get(item?.id.replace('review-',''))
+ const screens:any={Home:session,Today:session,Roadmap:preview,Learn:<><h2>{t[0]}</h2><p>{t[1]}</p><iframe title="Lecture" src={'https://www.youtube-nocookie.com/embed/'+video(topic,c.lang)} allowFullScreen/><p>{t[2]}</p><pre>{t[c.lang==='Python'?5:6]}</pre></>,Problem:problem&&<><h2>{problem.title}</h2><a href={problem.url} target="_blank">Open on {problem.p} <ArrowUpRight/></a></>,Settings:<>{setup}<button onClick={saveSetup}>Save connections</button></>}
+ return <><header>{brand}<div className="grow"/><button className="bare" aria-label={'Theme · '+theme} onClick={()=>T(theme==='System'?'Dark':theme==='Dark'?'Light':'System')}>{theme==='System'?<Monitor/>:theme==='Dark'?<Moon/>:<Sun/>}</button><button className="rating" onClick={()=>D('Consistency')}><Star/>{mean(scores)} / 5</button>{active&&<button className="mobile" aria-label="Menu" onClick={()=>M(!menu)}><Menu/></button>}</header>
+ {busy&&<div className="status" role="status">{busy}</div>}{err&&<div role="alert" className="status">{err}<button onClick={()=>E('')}>Dismiss</button></div>}
+ {!active?<main className="welcome"><aside><h1>One day<br/>at a time.</h1><p>A personal study plan for data structures and algorithms.</p><Landscape/></aside><article>{step>0&&<progress max="10" value={step}/>}<h1>{titles[step]}</h1>{!step&&<p>Connect your accounts for automatic progress tracking. All fields are optional.</p>}{content[step]}<div className="actions">{step>0&&<button onClick={()=>S(step-1)}>Back</button>}<button className="primary" disabled={!!busy||!c.target||c.target>10000||c.minutes<30||c.minutes>720||!Number.isInteger(c.minutes)||!c.deadline||c.deadline<today||c.deadline>add(today,1095)} onClick={()=>!step?saveSetup():step===10?api('plan',{config:c}):S(step+1)}>{step===10?'Start my plan':step===8?'Skip check':'Continue'}<ArrowRight/></button></div>{!step&&<small>Stored on this computer only</small>}</article></main>:<div className="shell"><nav className={menu?'shown':''}>{pages.map((p,i)=>{let Icon=icons[i];return <button aria-current={page===p?'page':undefined} key={p} onClick={()=>go(p)}><Icon/>{p}</button>})}</nav><main><h1>{page==='Home'?fmt(today):page}</h1>{screens[page]}</main></div>}
+ {dialog&&<dialog open><button onClick={()=>D('')} aria-label="Close"><X/></button><h2>{dialog}</h2>{[7,30].map(n=><p key={n}>{n} days · {mean(past.slice(-n).filter(d=>d.items.length).map(d=>score(d.items)))}</p>)}{past.map(d=><p key={d.date}>{d.date} · {score(d.items)?.toFixed(1)??'Rest'}</p>)}</dialog>}</>
+}
+createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><App/></MotionConfig>)
