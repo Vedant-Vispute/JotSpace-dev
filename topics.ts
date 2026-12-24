@@ -1,15 +1,99 @@
-export const topics=[
-['First programs','Store values, make a decision with if, and loop over a range. Print a result to check your reasoning.','Sum 1 through 3. Starting at 0, add 1, then 2, then 3 to reach 6.','O(n)','kqtD5dpn9C8','print(sum(range(1,4)))','console.log([1,2,3].reduce((s,x)=>s+x,0))'],
-['Arrays & strings','Track a running answer as you visit consecutive positions. Check the empty input before indexing.','On [4,2,7] the largest seen stays 4 until 7 replaces it.','O(n)','37E9ckMDdTk','print(max([4,2,7]))','console.log(Math.max(...[4,2,7]))'],
-['Hash tables','Map a key to information about its earlier occurrences. Check membership before updating.','For a,b,a the counts become a → 2 and b → 1.','O(1) average lookup','KyUTuwz_b7Q','from collections import Counter\nprint(Counter("aba"))','let m=new Map(); for(let c of "aba") m.set(c,(m.get(c)||0)+1); console.log(m)'],
-['Two pointers','On sorted data, move the boundary that rules out impossible pairs.','For [1,3,6] and 9, 1+6 is too small. Advance left to find 3+6.','O(n)','8hly31xKli0','a=[1,3,6]; l,r=0,2\nwhile l<r and a[l]+a[r]!=9:\n if a[l]+a[r]<9: l+=1\n else: r-=1\nprint(l,r)','let a=[1,3,6],l=0,r=2; while(l<r&&a[l]+a[r]!=9) a[l]+a[r]<9?l++:r--; console.log(l,r)'],
-['Binary search','Keep a half-open interval. Discard the half that cannot contain the first valid index.','In [2,4,7], the first element at least 5 is 7 at index 2.','O(log n)','8hly31xKli0','from bisect import bisect_left\nprint(bisect_left([2,4,7],5))','let a=[2,4,7],l=0,r=a.length; while(l<r){let m=(l+r)>>1; if(a[m]<5) l=m+1; else r=m} console.log(l)'],
-['Stacks','Keep unresolved values in last-in, first-out order.','Push 2 then 5. Pop gives 5 and leaves 2.','O(1) amortized push','RBSGKlAvoiM','s=[2]; s.append(5); print(s.pop())','let s=[2]; s.push(5); console.log(s.pop())'],
-['Trees','Solve each child subtree and combine its answer at the parent.','A root and two leaves have height 2 measured in nodes.','O(n)','fAAZixBzIAI','def height(t): return 0 if t is None else 1+max(map(height,t),default=0)\nprint(height([[],[]]))','const height=t=>1+Math.max(0,...t.map(height)); console.log(height([[],[]]))'],
-['Graphs','Mark a vertex before exploring neighbors so cycles cannot repeat work.','Starting at 0 on 0 → 1 → 0 reaches two distinct vertices.','O(V + E)','tWVWeAqZ0WU','g=[[1],[0]]; seen=set(); q=[0]\nwhile q:\n v=q.pop()\n if v not in seen: seen.add(v); q.extend(g[v])\nprint(len(seen))','let g=[[1],[0]],s=new Set(),q=[0]; while(q.length){let v=q.pop(); if(!s.has(v)){s.add(v);q.push(...g[v])}}console.log(s.size)'],
-['Dynamic programming','Define a state and base cases before writing transitions. Keep only states needed later.','With steps of 1 or 2, ways to climb 3 steps equal ways for 2 plus ways for 1, or 3.','O(n) for this recurrence','oBt53YbR9Kk','a,b=1,1\nfor i in range(2,4): a,b=b,a+b\nprint(b)','let a=1,b=1; for(let i=2;i<=3;i++) [a,b]=[b,a+b]; console.log(b)'],
-['Greedy choices','Prove that exchanging a choice for the local optimum leaves a valid answer.','Choose the two cheapest costs from 5,1,3. Swapping 5 for 3 saves 2.','O(n log n) with sorting','0IAPZzGSbME','print(sum(sorted([5,1,3])[:2]))','console.log([5,1,3].sort((a,b)=>a-b).slice(0,2).reduce((a,b)=>a+b))']
-]
-export const prerequisites=[[],[0],[1],[1],[1],[1],[5],[6],[1],[1]]
-export const templates=[[0,1,2,3,4,5,6,7,8,9],[0,1,4,3,9,2,5,6,7,8]]
-export const video=(t,lang)=>t===0&&lang==='JavaScript'?'W6NZfCO5SIk':topics[t][4]
+export const topics = [
+  [
+    "First programs",
+    "Store values, make a decision with if, and loop over a range. Print a result to check your reasoning.",
+    "Sum 1 through 3. Starting at 0, add 1, then 2, then 3 to reach 6.",
+    "O(n)",
+    "kqtD5dpn9C8",
+    "print(sum(range(1,4)))",
+    "console.log([1,2,3].reduce((s,x)=>s+x,0))",
+  ],
+  [
+    "Arrays & strings",
+    "Track a running answer as you visit consecutive positions. Check the empty input before indexing.",
+    "On [4,2,7] the largest seen stays 4 until 7 replaces it.",
+    "O(n)",
+    "37E9ckMDdTk",
+    "print(max([4,2,7]))",
+    "console.log(Math.max(...[4,2,7]))",
+  ],
+  [
+    "Hash tables",
+    "Map a key to information about its earlier occurrences. Check membership before updating.",
+    "For a,b,a the counts become a → 2 and b → 1.",
+    "O(1) average lookup",
+    "KyUTuwz_b7Q",
+    'from collections import Counter\nprint(Counter("aba"))',
+    'let m=new Map(); for(let c of "aba") m.set(c,(m.get(c)||0)+1); console.log(m)',
+  ],
+  [
+    "Two pointers",
+    "On sorted data, move the boundary that rules out impossible pairs.",
+    "For [1,3,6] and 9, 1+6 is too small. Advance left to find 3+6.",
+    "O(n)",
+    "8hly31xKli0",
+    "a=[1,3,6]; l,r=0,2\nwhile l<r and a[l]+a[r]!=9:\n if a[l]+a[r]<9: l+=1\n else: r-=1\nprint(l,r)",
+    "let a=[1,3,6],l=0,r=2; while(l<r&&a[l]+a[r]!=9) a[l]+a[r]<9?l++:r--; console.log(l,r)",
+  ],
+  [
+    "Binary search",
+    "Keep a half-open interval. Discard the half that cannot contain the first valid index.",
+    "In [2,4,7], the first element at least 5 is 7 at index 2.",
+    "O(log n)",
+    "8hly31xKli0",
+    "from bisect import bisect_left\nprint(bisect_left([2,4,7],5))",
+    "let a=[2,4,7],l=0,r=a.length; while(l<r){let m=(l+r)>>1; if(a[m]<5) l=m+1; else r=m} console.log(l)",
+  ],
+  [
+    "Stacks",
+    "Keep unresolved values in last-in, first-out order.",
+    "Push 2 then 5. Pop gives 5 and leaves 2.",
+    "O(1) amortized push",
+    "RBSGKlAvoiM",
+    "s=[2]; s.append(5); print(s.pop())",
+    "let s=[2]; s.push(5); console.log(s.pop())",
+  ],
+  [
+    "Trees",
+    "Solve each child subtree and combine its answer at the parent.",
+    "A root and two leaves have height 2 measured in nodes.",
+    "O(n)",
+    "fAAZixBzIAI",
+    "def height(t): return 0 if t is None else 1+max(map(height,t),default=0)\nprint(height([[],[]]))",
+    "const height=t=>1+Math.max(0,...t.map(height)); console.log(height([[],[]]))",
+  ],
+  [
+    "Graphs",
+    "Mark a vertex before exploring neighbors so cycles cannot repeat work.",
+    "Starting at 0 on 0 → 1 → 0 reaches two distinct vertices.",
+    "O(V + E)",
+    "tWVWeAqZ0WU",
+    "g=[[1],[0]]; seen=set(); q=[0]\nwhile q:\n v=q.pop()\n if v not in seen: seen.add(v); q.extend(g[v])\nprint(len(seen))",
+    "let g=[[1],[0]],s=new Set(),q=[0]; while(q.length){let v=q.pop(); if(!s.has(v)){s.add(v);q.push(...g[v])}}console.log(s.size)",
+  ],
+  [
+    "Dynamic programming",
+    "Define a state and base cases before writing transitions. Keep only states needed later.",
+    "With steps of 1 or 2, ways to climb 3 steps equal ways for 2 plus ways for 1, or 3.",
+    "O(n) for this recurrence",
+    "oBt53YbR9Kk",
+    "a,b=1,1\nfor i in range(2,4): a,b=b,a+b\nprint(b)",
+    "let a=1,b=1; for(let i=2;i<=3;i++) [a,b]=[b,a+b]; console.log(b)",
+  ],
+  [
+    "Greedy choices",
+    "Prove that exchanging a choice for the local optimum leaves a valid answer.",
+    "Choose the two cheapest costs from 5,1,3. Swapping 5 for 3 saves 2.",
+    "O(n log n) with sorting",
+    "0IAPZzGSbME",
+    "print(sum(sorted([5,1,3])[:2]))",
+    "console.log([5,1,3].sort((a,b)=>a-b).slice(0,2).reduce((a,b)=>a+b))",
+  ],
+];
+export const prerequisites = [[], [0], [1], [1], [1], [1], [5], [6], [1], [1]];
+export const templates = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [0, 1, 4, 3, 9, 2, 5, 6, 7, 8],
+];
+export const video = (t, lang) =>
+  t === 0 && lang === "JavaScript" ? "W6NZfCO5SIk" : topics[t][4];
