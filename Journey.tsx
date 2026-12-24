@@ -1,3 +1,6 @@
+import { Target } from "lucide-react";
+import { Magnet, Workload } from "./Interactions";
+import { goalLabel, addMonths, learningOrder } from "./engine.ts";
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -155,12 +158,13 @@ export function TrackPicker({ c, change, editing = false }) {
               change({
                 track: x,
                 order: trackOrder[i],
-                ...(editing
+                ...(editing || c.track === x
                   ? {}
                   : {
                       platform: i === 2 ? "Codeforces" : "LeetCode",
-                      kind: i === 2 ? "Rating" : "Problems",
-                      target: [100, 50, 1200, 30][i],
+                      kind: "Guided",
+                      target: 0,
+                      contest: "",
                     }),
               })
             }
@@ -200,7 +204,7 @@ export function Choices({ c, change, field, items, help = [] }) {
 }
 export function Skills({ c, change }) {
   const list = c.strengths || [],
-    next = routeFor(c).find((i) => !list.includes(i) && !c.skip.includes(i));
+    next = learningOrder(c)[0];
   return (
     <>
       <div className="skillGrid">
@@ -295,61 +299,28 @@ export function Preferences({ c, propose }) {
 }
 const titles = [
   "What are you preparing for?",
-  "Which platform tracks your goal?",
-  "What would you like to reach?",
-  "When do you want to get there?",
-  "How long can you study each day?",
-  "Which days are for rest?",
-  "What do you code in?",
-  "How do you like lectures explained?",
-  "What can you solve without help?",
-  "Try a quick check",
-  "Connect your accounts",
-  "Does this pace work?",
-  "Your study calendar",
+  "What’s your goal?",
+  "Set your study rhythm",
+  "Choose your languages",
+  "Bring in your history",
+  "Where should we start?",
+  "Your training plan",
 ];
 const sub = [
-  "Choose a goal to shape the order of your topics.",
-  "You can connect both accounts later.",
-  "Use a total solved count or a contest rating.",
-  "Pick an interview date, a contest or your own deadline.",
-  "Choose a budget you can keep on a busy college day.",
-  "Select days to leave free each week.",
-  "We’ll use this for examples, templates and hints.",
-  "This is separate from your programming language. Some teachers mix languages.",
-  "Mark every skill you already have. Leave all blank to start with your first program.",
-  "Optional. Try this without running code.",
-  "Optional. Public handles help us avoid problems you’ve already solved.",
-  "Review the workload before we schedule your sessions.",
-  "Select a day to see its tasks. Your plan adapts as you check off work.",
+  "Choose a path. You won’t need a problem count to get started.",
+  "Pick one outcome. We’ll work out a practice load from your schedule.",
+  "Leave room for classes, exams and time off.",
+  "Your coding language and the language you learn in can be different.",
+  "Optional. Use public handles to skip solved problems. No passwords needed.",
+  "Choose only the skills you can use independently. Leave them blank to start from scratch.",
+  "Check the pace, explore the calendar and adjust anything before you commit.",
 ];
-const checks = [
-  [
-    "After adding 1, 2 and 3 to a total that starts at 0, what is the total?",
-    ["3", "6", "7"],
-    1,
-    0,
-  ],
-  ["Which value occurs most often in [3, 1, 3, 2, 3]?", ["1", "2", "3"], 2, 1],
-  [
-    "Which structure lets you look up a frequency by value in constant time on average?",
-    ["Hash map", "Stack", "Sorted list"],
-    0,
-    2,
-  ],
-  [
-    "In a sorted array, the sum at the two ends is too small. Which pointer moves?",
-    ["Left pointer advances", "Right pointer retreats", "Both move"],
-    0,
-    3,
-  ],
-  [
-    "How many halvings take a search range from 1,024 candidates to one?",
-    ["10", "32", "512"],
-    0,
-    4,
-  ],
-] as const;
+const goals = [
+  ["Guided", "Build my skills", "Use my available time. No fixed number."],
+  ["Rating", "Reach a rating", "Work towards a platform rating."],
+  ["Contest", "Prepare for a contest", "Choose your event and its date."],
+  ["Problems", "Solve a set number", "Aim for a total solved count."],
+];
 export function Journey({
   s,
   c,
@@ -363,81 +334,106 @@ export function Journey({
   hours,
   deadline,
   off,
-  need,
-  capacity,
-  short,
-  required,
   outline,
   editing,
   cancel,
   review,
 }) {
-  const [answer, choose] = useState(-1),
+  const [direction, slide] = useState(1),
     reduced = useReducedMotion();
-  const diag =
-    [...checks].reverse().find((a) => c.strengths.includes(a[3])) || checks[0];
   const profile = stats(s, c.platform),
     start = s.today;
+  const sequence = editing ? [0, 1, 2, 3, 5, 6] : [0, 1, 2, 3, 4, 5, 6];
+  const ix = sequence.indexOf(step);
+  const noNumber = ["Contest", "Guided"].includes(c.kind);
+  const valid =
+    (step !== 1 ||
+      ((noNumber ||
+        (Number.isInteger(c.target) && c.target > 0 && c.target <= 10000)) &&
+        (c.kind !== "Contest" || c.contest?.trim()) &&
+        c.deadline >= (editing ? add(start, 1) : start) &&
+        c.deadline <= add(start, 1095))) &&
+    (step !== 2 ||
+      (Number.isInteger(c.minutes) && c.minutes >= 30 && c.minutes <= 720));
   function navigate(n) {
-    choose(-1);
+    slide(n < step ? -1 : 1);
     S(n);
     window.scrollTo(0, 0);
   }
   function forward() {
-    if (step === 9 && answer >= 0 && answer !== diag[2])
-      change({ strengths: c.strengths.filter((i) => i !== diag[3]) });
-    if (step === 10) return saveSetup();
-    if (step === 12 && editing) return review();
-    if (step === 12)
-      return api("plan", { config: c }, "Building your calendar…");
-    navigate(step === 9 && editing ? 11 : step + 1);
+    if (step === 4) return saveSetup();
+    if (step === 6)
+      return editing
+        ? review()
+        : api("plan", { config: c }, "Building your calendar…");
+    navigate(sequence[ix + 1]);
   }
   const page = [
-    <TrackPicker c={c} change={change} editing={editing} />,
-    <Choices
-      c={c}
-      change={change}
-      field="platform"
-      items={["LeetCode", "Codeforces"]}
-      help={[
-        "Interview and placement practice",
-        "Rated rounds and competitive programming",
-      ]}
-    />,
+    <TrackPicker c={c} change={change} />,
     <>
-      <div className="wrap">
-        {["Problems", "Rating"].map((k) => (
-          <button
-            key={k}
-            aria-pressed={c.kind === k}
-            onClick={() =>
-              change({ kind: k, target: k === "Rating" ? 1200 : 100 })
-            }
-          >
-            {k}
-          </button>
-        ))}
+      <div className="goalGrid">
+        {goals.map(([kind, name, desc], i) => {
+          let Icon = [Route, Target, Trophy, CodeXml][i];
+          return (
+            <button
+              key={kind}
+              aria-pressed={c.kind === kind}
+              onClick={() => {
+                if (c.kind !== kind) change({ kind, target: 0, contest: "" });
+              }}
+            >
+              <Icon />
+              <b>{name}</b>
+              <small>{desc}</small>
+            </button>
+          );
+        })}
       </div>
-      <label>
-        Target {c.kind.toLowerCase()}
-        <input
-          type="number"
-          min="1"
-          max="10000"
-          value={c.target || ""}
-          onChange={(e) => change({ target: +e.target.value })}
-        />
-      </label>
-    </>,
-    <>
-      <div className="wrap">
-        {[30, 60, 90, 180].map((n) => (
+      <div className="goalFields">
+        <label>
+          Platform
+          <select
+            value={c.platform}
+            onChange={(e) => change({ platform: e.target.value })}
+          >
+            <option>Codeforces</option>
+            <option>LeetCode</option>
+          </select>
+        </label>
+        {!noNumber && (
+          <label>
+            {c.kind === "Rating" ? "Target rating" : "Total problems solved"}
+            <input
+              type="number"
+              inputMode="numeric"
+              placeholder="Enter your target"
+              min={1}
+              max={10000}
+              value={c.target || ""}
+              onChange={(e) => change({ target: +e.target.value })}
+            />
+          </label>
+        )}
+        {c.kind === "Contest" && (
+          <label>
+            Contest name
+            <input
+              maxLength={96}
+              value={c.contest || ""}
+              placeholder="Name your round or qualifier"
+              onChange={(e) => change({ contest: e.target.value })}
+            />
+          </label>
+        )}
+      </div>
+      <div className="wrap duration">
+        {[1, 2, 4, 6].map((n) => (
           <button
             key={n}
-            aria-pressed={c.deadline === add(start, n)}
-            onClick={() => change({ deadline: add(start, n) })}
+            aria-pressed={c.deadline === addMonths(start, n)}
+            onClick={() => change({ deadline: addMonths(start, n) })}
           >
-            {n} days
+            {n} month{n === 1 ? "" : "s"}
           </button>
         ))}
       </div>
@@ -445,7 +441,7 @@ export function Journey({
     </>,
     <>
       <div className="wrap">
-        {[30, 60, 90, 120].map((n) => (
+        {[30, 60, 90, 120, 180].map((n) => (
           <button
             key={n}
             aria-pressed={c.minutes === n}
@@ -456,129 +452,86 @@ export function Journey({
         ))}
       </div>
       {hours}
-    </>,
-    <>
+      <h3>Rest days</h3>
       {off}
-      <p>{7 - c.off.length} study days each week</p>
+      <p>{7 - c.off.length} study days per week</p>
+      <Workload s={s} c={c} />
     </>,
-    <Choices
-      c={c}
-      change={change}
-      field="lang"
-      items={languages}
-      help={descriptions}
-    />,
-    <Choices
-      c={c}
-      change={change}
-      field="spoken"
-      items={spoken}
-      help={[
-        "English explanations",
-        "Hindi with technical English",
-        "A natural mix of Hindi and English",
-      ]}
-    />,
-    <Skills c={c} change={change} />,
     <>
-      <h3>{diag[0]}</h3>
-      <div className="wrap">
-        {diag[1].map((x, i) => (
-          <button key={x} onClick={() => choose(i)} aria-pressed={answer === i}>
-            {x}
-          </button>
-        ))}
-      </div>
-      {answer >= 0 && (
-        <p>
-          {answer === diag[2]
-            ? "Correct. We’ll keep your selected starting point."
-            : "The answer is " +
-              diag[1][diag[2]] +
-              ". We’ll include " +
-              topics[diag[3]][0] +
-              " in your practice."}
-        </p>
-      )}
+      <h3>Code examples</h3>
+      <Choices
+        c={c}
+        change={change}
+        field="lang"
+        items={languages}
+        help={descriptions}
+      />
+      <h3>Lecture language</h3>
+      <Choices
+        c={c}
+        change={change}
+        field="spoken"
+        items={spoken}
+        help={[
+          "English explanations",
+          "Hindi with technical English",
+          "Hindi and English together",
+        ]}
+      />
     </>,
     setup,
     <>
-      <h3>{short ? "You may need more time" : "Within your time budget"}</h3>
-      <p>
-        {profile.count} recorded solves · {capacity} study days ·{" "}
-        {Math.floor((capacity * c.minutes) / 60)} hours available
-      </p>
-      <p>
-        Allow about {Math.ceil(required / 60)} hours at{" "}
-        {c.kind === "Problems"
-          ? "50 minutes per new solve including review."
-          : "20 hours per 100 rating points. This is a rough guide. A rating is never guaranteed."}
-      </p>
-      {s.messages?.map((x) => (
-        <p key={x}>{x}</p>
-      ))}
-      {short && (
-        <>
-          {hours}
-          {deadline}
-          <button onClick={() => navigate(2)}>Lower target</button>
-        </>
+      {profile.count > 0 && (
+        <p>
+          {profile.count} solves recorded on {c.platform}. We’ll skip matched
+          problems and let you decide what to revisit.
+        </p>
       )}
+      <Skills c={c} change={change} />
     </>,
     <>
+      <Workload s={s} c={c} />
+      <div className="wrap">
+        <button onClick={() => navigate(1)}>Edit goal</button>
+        <button onClick={() => navigate(2)}>Edit hours</button>
+      </div>
       <StudyCalendar s={s} c={c} open={() => {}} preview />
-      {outline}
+      <details>
+        <summary>See weekly milestones</summary>
+        {outline}
+      </details>
     </>,
   ][step];
-  const valid =
-    c.minutes >= 30 &&
-    c.minutes <= 720 &&
-    Number.isInteger(c.minutes) &&
-    c.target > 0 &&
-    Number.isInteger(c.target) &&
-    c.target <= 10000 &&
-    c.deadline >= (editing ? add(start, 1) : start) &&
-    c.deadline <= add(start, 1095);
   return (
-    <main className={"journey " + (step === 12 ? "wide" : "")}>
-      {step !== 12 && (
-        <div className="blueprint">
-          <StackArt
-            symbol={
-              [
-                "</>",
-                "{}",
-                "++",
-                "01",
-                "//",
-                "<>",
-                "++",
-                "{}",
-                "[]",
-                "?",
-                "@",
-                "✓",
-              ][step]
-            }
-          />
+    <main className={"journey v3journey " + (step === 6 ? "wide" : "")}>
+      {step !== 6 && (
+        <div className="blueprint spotlight">
+          <div className="plateTitle">
+            <span>TRAVERSE / DSA</span>
+            <h2>{step === 0 ? "Build your path." : c.track}</h2>
+          </div>
+          <StackArt symbol={["</>", "{}", "01", "++", "@", "[]"][step]} />
           <div>
-            <h2>{c.track}</h2>
+            <h3>{step === 0 ? "Your training plan" : goalLabel(c)}</h3>
             <p>
-              {c.platform} · {c.target} {c.kind.toLowerCase()}
+              {step === 0
+                ? "Start with a goal. See your first week before committing."
+                : c.platform + " · " + c.deadline}
             </p>
-            <div className="summaryLines">
-              {[
-                [CalendarDays, c.deadline],
-                [Clock3, c.minutes + " minutes a day"],
-                [CodeXml, c.lang],
-                [Languages, c.spoken],
-              ].map(([Icon, x]: any, i) => (
-                <div key={i}>
-                  <Icon />
-                  {x}
-                </div>
-              ))}
-            </div>
+            {step > 0 && (
+              <div className="summaryLines">
+                {[
+                  [Clock3, c.minutes + " minutes a day"],
+                  [CodeXml, c.lang],
+                  [Languages, c.spoken],
+                ].map(([Icon, x]: any, i) => (
+                  <div key={i}>
+                    <Icon />
+                    {x}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -588,25 +541,24 @@ export function Journey({
             <button onClick={cancel} className="bare">
               Cancel rebuild
             </button>
-            <small>Today and your history stay locked.</small>
+            <small>History and today stay locked.</small>
           </div>
         )}
         <div className="stage">
           <span>
-            Step {step + 1 - (editing && step > 10 ? 1 : 0)} of{" "}
-            {editing ? 12 : 13}
+            Step {ix + 1} of {sequence.length}
           </span>
           <div>
-            {titles.map((_, i) => (
-              <i className={i <= step ? "on" : ""} key={i} />
+            {sequence.map((n) => (
+              <i key={n} className={n <= step ? "on" : ""} />
             ))}
           </div>
         </div>
         <motion.div
           key={step}
-          initial={reduced ? false : { opacity: 0, x: 12 }}
+          initial={reduced ? false : { opacity: 0, x: direction * 28 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.19 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         >
           <h1>{titles[step]}</h1>
           <p>{sub[step]}</p>
@@ -614,28 +566,19 @@ export function Journey({
         </motion.div>
         <div className="actions">
           {step > 0 && (
-            <button
-              onClick={() => navigate(editing && step === 11 ? 9 : step - 1)}
-            >
+            <button onClick={() => navigate(sequence[ix - 1])}>
               <ArrowLeft /> Back
             </button>
           )}
-          <button
-            className="primary"
-            disabled={!!busy || (!valid && [2, 3, 4, 11, 12].includes(step))}
-            onClick={forward}
-          >
-            {step === 12
+          <Magnet disabled={!!busy || !valid} onClick={forward}>
+            {step === 6
               ? editing
                 ? "Review changes"
                 : "Start my plan"
-              : step === 9 && answer === -1
-                ? "Skip check"
-                : step === 11
-                  ? "Preview calendar"
-                  : "Continue"}{" "}
-            <ArrowRight />
-          </button>
+              : step === 5
+                ? "Preview calendar"
+                : "Continue"}
+          </Magnet>
         </div>
         {step === 0 && !editing && (
           <label className="restore">

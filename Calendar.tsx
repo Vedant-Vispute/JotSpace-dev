@@ -14,7 +14,7 @@ import {
   Trophy,
   Flag,
 } from "lucide-react";
-import { plan, add, sum, date } from "./engine.ts";
+import { goalLabel, plan, add, sum, date } from "./engine.ts";
 import { topics } from "./topics.ts";
 const labels = [
   "Basics",
@@ -323,11 +323,7 @@ export function StudyCalendar({ s, c, open, preview = false, propose = null }) {
           <h2>
             {fmt(selected, { weekday: "long", day: "numeric", month: "short" })}
           </h2>
-          {selected === c.deadline && (
-            <p>
-              Target date · {c.target} {c.kind.toLowerCase()}
-            </p>
-          )}
+          {selected === c.deadline && <p>Target date · {goalLabel(c)}</p>}
           {current.items.length ? (
             <p>
               {sum(current.items)} min · {current.items.length} task

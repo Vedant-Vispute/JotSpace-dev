@@ -9,8 +9,8 @@ test("first day", async ({ page }) => {
   await page.reload();
   await page.getByText("What are you preparing for?").waitFor();
   await page.screenshot({ path: "test-results/setup.png" });
-  for (let i = 0; i < 12; i++) {
-    if (i === 5) await page.getByText("Sun", { exact: true }).click();
+  for (let i = 0; i < 6; i++) {
+    if (i === 2) await page.getByText("Sun", { exact: true }).click();
     await page.locator(".primary").click();
   }
   await page.getByText("Start my plan").click();

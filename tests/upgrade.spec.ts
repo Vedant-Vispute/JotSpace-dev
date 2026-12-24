@@ -79,9 +79,9 @@ test("returning learner can review and cancel a rebuild without replacing their 
   });
   await page.goto(origin + "/#settings");
   await page.getByRole("button", { name: "Rebuild plan" }).click();
-  for (let n = 0; n < 11; n++) {
-    if (n === 7) await page.getByText("Hindi", { exact: true }).click();
-    if (n === 8) await page.getByText("Write loops and functions").click();
+  for (let n = 0; n < 5; n++) {
+    if (n === 3) await page.getByText("Hindi", { exact: true }).click();
+    if (n === 4) await page.getByText("Write loops and functions").click();
     await page.locator("article .primary").click();
   }
   await page.locator("article .primary").click();

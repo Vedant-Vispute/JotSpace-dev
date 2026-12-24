@@ -50,15 +50,16 @@ test("screen matrix", async ({ browser }) => {
         }
       }
       await page.locator("article").waitFor();
-      for (let i = 0; i <= 12; i++) {
+      for (let i = 0; i <= 6; i++) {
         await shot(i ? String(i) : "setup");
-        if (i === 5) await page.getByText("Sun", { exact: true }).click();
+        if (i === 2) await page.getByText("Sun", { exact: true }).click();
         await page.locator(".primary").click();
       }
       await page.locator(".hero").waitFor();
       for (let name of [
         "Home",
         "Today",
+        "Practice",
         "Learn",
         "Roadmap",
         "Revision",

@@ -1,3 +1,17 @@
+import { Lab } from "./Lab";
+import { addMonths } from "./engine.ts";
+import { Practice, LogPractice } from "./Practice";
+import {
+  Counter,
+  Workload,
+  Diff,
+  UndoNotice,
+  Expand,
+  Magnet,
+} from "./Interactions";
+import { goalLabel, learningOrder } from "./engine.ts";
+import { Dumbbell } from "lucide-react";
+
 import { calendar, download } from "./tools.ts";
 import React, { useState as use, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -29,6 +43,7 @@ import { motion, MotionConfig } from "motion/react";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "./style.css";
+import "./v3.css";
 import { StudyCalendar } from "./Calendar";
 import { Journey, Preferences, StackArt, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
@@ -66,6 +81,7 @@ const pages = [
   "Home",
   "Today",
   "Learn",
+  "Practice",
   "Roadmap",
   "Revision",
   "Contests",
@@ -77,6 +93,7 @@ const icons = [
   LayoutDashboard,
   CalendarDays,
   BookOpen,
+  Dumbbell,
   Map,
   RotateCcw,
   Trophy,
@@ -85,6 +102,22 @@ const icons = [
   Settings,
 ];
 function App() {
+  const [notice, setNotice] = use<any>(null);
+  const notify = (title, revert) =>
+    setNotice({ time: Date.now(), title, revert });
+  const [returnTo, backTo] = use("Today");
+  useEffect(() => {
+    const spotlight = (e) => {
+      let el = e.target.closest?.(".spotlight");
+      if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    };
+    document.addEventListener("pointermove", spotlight);
+    return () => document.removeEventListener("pointermove", spotlight);
+  }, []);
+
   const [online, O] = use(navigator.onLine),
     [origin, G] = use("50% 50%");
   useEffect(() => {
@@ -105,7 +138,8 @@ function App() {
   const [s, set] = use<any>(null),
     [c, C] = use<any>({
       ...defaults,
-      target: 100,
+      kind: "Guided",
+      target: 0,
       order: trackOrder[0],
       deadline: add(date("Asia/Kolkata"), 90),
     }),
@@ -132,7 +166,34 @@ function App() {
     window.addEventListener("hashchange", jump);
     return () => window.removeEventListener("hashchange", jump);
   }, [s]);
+  const loadedDraft = React.useRef("");
+  useEffect(() => {
+    function preview() {
+      const m = /^#rating-(\d{1,4})-(\d{1,2})$/.exec(location.hash);
+      if (
+        !s?.config ||
+        !m ||
+        !+m[1] ||
+        !+m[2] ||
+        +m[2] > 24 ||
+        loadedDraft.current === location.hash
+      )
+        return;
+      loadedDraft.current = location.hash;
+      C({
+        ...s.config,
+        kind: "Rating",
+        target: Number(m[1]),
+        deadline: addMonths(s.today, +m[2]),
+      });
+      go("Review changes");
+    }
+    preview();
+    window.addEventListener("hashchange", preview);
+    return () => window.removeEventListener("hashchange", preview);
+  }, [s]);
   function go(p) {
+    if (pages.includes(p)) loadedDraft.current = "";
     if (pages.includes(p))
       window.history.replaceState(null, "", "#" + p.toLowerCase());
     edit(false);
@@ -222,12 +283,6 @@ function App() {
   ).filter(
     (d) => !c.off.includes(new Date(d).getUTCDay()) && !c.breaks.includes(d),
   ).length;
-  const need = Math.max(
-      0,
-      c.target - (c.kind === "Problems" ? profile.count : profile.rating || 0),
-    ),
-    required = c.kind === "Problems" ? need * 50 : Math.ceil(need / 100) * 1200,
-    short = required > capacity * c.minutes;
   const hours = (
     <label>
       Hours per study day
@@ -313,7 +368,7 @@ function App() {
     if (v) {
       K("");
       if (!active) {
-        S(11);
+        S(5);
         window.scrollTo(0, 0);
       }
       if (Object.values(names).some(Boolean))
@@ -329,12 +384,13 @@ function App() {
     </strong>
   );
   function open(x) {
+    backTo(page);
     U(x.t);
     I(x);
     go(x.id.startsWith("lesson") ? "Learn" : "Problem");
   }
   async function tick(x, changes) {
-    await api("tick", {
+    const updated = await api("tick", {
       date: today,
       id: x.id,
       spent: x.spent ?? x.min,
@@ -342,6 +398,16 @@ function App() {
       done: !!x.done,
       ...changes,
     });
+    if (updated && changes.done === true)
+      notify("Task completed", () =>
+        api("tick", {
+          id: x.id,
+          date: today,
+          spent: x.spent ?? x.min,
+          feedback: x.feedback || "",
+          done: false,
+        }),
+      );
   }
   function finish(e, x) {
     if (!x.done && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
@@ -390,7 +456,9 @@ function App() {
                 ? "Lesson"
                 : x.id.startsWith("review")
                   ? "Revision"
-                  : c.platform}{" "}
+                  : x.timed
+                    ? "Timed practice"
+                    : c.platform}{" "}
               · {x.min} min
             </small>
             <b>{x.title}</b>
@@ -422,7 +490,7 @@ function App() {
   );
   const session = (
     <>
-      <section className="hero">
+      <section className="hero spotlight">
         <StackArt symbol={c.lang === "C++" ? "++" : "</>"} />
         <div>
           <small>{next ? "Up next · " + c.lang : "Today"}</small>
@@ -451,7 +519,11 @@ function App() {
           className={"ring " + (pct === 100 ? "complete" : "")}
           style={{ "--amount": pct + "%" } as React.CSSProperties}
         >
-          <b>{pct}%</b>
+          <b>
+            <span>
+              <Counter n={pct} />%
+            </span>
+          </b>
         </div>
       </section>
       <section className="taskcard">
@@ -498,6 +570,11 @@ function App() {
             <h3>Run your first program</h3>
             <p>{runHelp[c.lang]}</p>
           </>
+        )}
+        {[4, 10].includes(topic) && (
+          <Expand key={topic} title={<b>Step through the algorithm</b>} initial>
+            <Lab initial={topic === 4 ? "Binary search" : "Selection sort"} />
+          </Expand>
         )}
         <pre>{sample(topic, c.lang)}</pre>
         <p>
@@ -646,7 +723,15 @@ function App() {
     );
   }
   const current = s.config || c,
-    history = s.days.flatMap((d) => d.items.filter((x) => x.done)),
+    history = [
+      ...s.days.flatMap((d) => d.items.filter((x) => x.done)),
+      ...Object.entries(s.independent || {}).map(([id, x]: any) => ({
+        ...x,
+        id,
+        t: problems.get(id)?.t,
+        done: true,
+      })),
+    ],
     weak = topics
       .map((t, i) => {
         const a = history.filter((x) => x.t === i && problems.has(x.id)),
@@ -756,6 +841,7 @@ function App() {
     (x) => x.p === c.platform && x.t === topic,
   );
   const showProblem = (x) => {
+    backTo(page);
     I(x);
     U(x.t);
     go("Problem");
@@ -766,8 +852,8 @@ function App() {
     </button>
   );
   const outline =
-    ((!active && step === 12) ||
-      (editing && step === 12) ||
+    ((!active && step === 6) ||
+      (editing && step === 6) ||
       page === "Roadmap") &&
     (() => {
       const days = plan(
@@ -822,6 +908,7 @@ function App() {
   const savePlan = async () => {
     if (await api("plan", { config: c })) {
       F(null);
+      notify("Plan updated", () => api("undo"));
       window.history.replaceState(null, "", "#today");
       P("Today");
       window.scrollTo(0, 0);
@@ -874,7 +961,15 @@ function App() {
     <>
       <section>
         <h2>From {fmt(start)}</h2>
-        {["platform", "kind", "target", "track", "lang", "spoken"].map(
+        {[
+          "platform",
+          "kind",
+          "target",
+          "track",
+          "lang",
+          "spoken",
+          "contest",
+        ].map(
           (k, i) =>
             current[k] !== c[k] && (
               <p key={k}>
@@ -886,6 +981,7 @@ function App() {
                     "Goal",
                     "Code",
                     "Lectures",
+                    "Contest",
                   ][i]
                 }{" "}
                 · {current[k] || "Unset"} → {c[k]}
@@ -930,26 +1026,10 @@ function App() {
         {c.off.join() !== current.off.join() && (
           <p>Rest days · {c.off.map((i) => days[i]).join(", ") || "None"}</p>
         )}
-        {future.slice(0, 7).map((d, i) => {
-          let old = oldWeek[i];
-          const desc = (x) => x.items.map((j) => j.title).join(", ") || "Rest";
-          return (
-            <div className="row" key={i}>
-              <b>{fmt(d.date)}</b>
-              <span className="grow">
-                {desc(old) === desc(d) ? (
-                  desc(d)
-                ) : (
-                  <>
-                    <small>Before · {desc(old)}</small>
-                    <br />
-                    After · {desc(d)}
-                  </>
-                )}
-              </span>
-            </div>
-          );
-        })}
+        {(current.deadline !== c.deadline ||
+          current.target !== c.target ||
+          c.minutes !== current.minutes) && <Workload s={s} c={c} />}
+        <Diff before={oldWeek} after={future.slice(0, 7)} fmt={fmt} />
         <div className="actions">
           <button
             onClick={() => {
@@ -1278,21 +1358,29 @@ function App() {
                 <Target />
                 <b>{c.track || "Current goal"}</b>
               </div>
-              <h2>
-                {c.kind === "Problems"
-                  ? profile.count
-                  : (profile.rating ?? "—")}{" "}
-                <small>/ {c.target}</small>
-              </h2>
-              <progress
-                aria-label="Goal progress"
-                value={
-                  c.kind === "Problems" ? profile.count : profile.rating || 0
-                }
-                max={c.target}
-              />
+              <h2>{goalLabel(c)}</h2>
+              {c.target > 0 && (
+                <>
+                  <progress
+                    aria-label="Goal progress"
+                    value={
+                      c.kind === "Problems"
+                        ? profile.count
+                        : profile.rating || 0
+                    }
+                    max={c.target}
+                  />
+                  <small>
+                    {c.kind === "Problems"
+                      ? profile.count + " solved"
+                      : profile.rating
+                        ? "Rating " + profile.rating
+                        : "Rating not synced"}
+                  </small>
+                </>
+              )}
               <p>
-                {c.platform} {c.kind.toLowerCase()} by {fmt(c.deadline)}
+                {c.platform} · {fmt(c.deadline)}
               </p>
               <button onClick={() => go("Roadmap")}>
                 Open calendar <ArrowRight />
@@ -1303,12 +1391,24 @@ function App() {
               {future.slice(0, 5).map((d) => (
                 <div className="miniDay" key={d.date}>
                   <small>{fmt(d.date)}</small>
-                  <b>{d.items.length ? d.items[0].title : "Rest"}</b>
+                  <b>
+                    {d.items.length
+                      ? (topics[
+                          d.items.find((x) => !x.id.startsWith("review-"))?.t
+                        ]?.[0] ?? "Revision")
+                      : "Rest"}
+                  </b>
                 </div>
               ))}
             </section>
           </div>
         </div>
+        <Expand title={<b>How much should I practice?</b>} initial>
+          <Workload s={s} c={c} />
+          <button onClick={() => go("Practice")}>
+            Browse practice <ArrowRight />
+          </button>
+        </Expand>
         <div className="split">
           {profiles}
           <section>
@@ -1318,6 +1418,7 @@ function App() {
         </div>
       </>
     ),
+    Practice: <Practice s={s} api={api} show={showProblem} notify={notify} />,
     Learn: learnPage,
     Settings: settings,
     "Review changes": compare,
@@ -1327,11 +1428,24 @@ function App() {
         <p>
           {problem.difficulty} · {topics[problem.t][0]}
         </p>
+        {item?.timed && (
+          <p className="callout">
+            Timed round · Try for {item.min} minutes before checking a hint. Log
+            the outcome, then revisit any missed approach.
+          </p>
+        )}
+        <LogPractice
+          key={problem.id}
+          x={problem}
+          s={s}
+          api={api}
+          notify={notify}
+        />
         <h3>Hint ladder</h3>
         {hints(problem)}
         {note("note", problem.id, "Notes")}
         {note("mistake", problem.id, "Mistake log")}
-        <button onClick={() => go("Today")}>Return to today</button>
+        <button onClick={() => go(returnTo)}>Return to {returnTo}</button>
       </section>
     ),
     Roadmap: (
@@ -1484,12 +1598,14 @@ function App() {
                   Math.round(capacity * rate) +
                   " solves at your recent pace"
                 : "Complete a problem to begin estimating your pace."
-              : ratingEstimate !== null
-                ? "Estimated rating " +
-                  ratingEstimate +
-                  " from your recent contest trend, capped at one more comparable period. No rating is guaranteed."
-                : "More contests needed to estimate a trend."}{" "}
-            · Target {c.target}
+              : c.kind !== "Rating"
+                ? "Use the study calendar to track your pace."
+                : ratingEstimate !== null
+                  ? "Estimated rating " +
+                    ratingEstimate +
+                    " from your recent contest trend, capped at one more comparable period. No rating is guaranteed."
+                  : "More contests needed to estimate a trend."}{" "}
+            · {goalLabel(c)}
           </p>
         </section>
         {weeklyReview}
@@ -1624,10 +1740,7 @@ function App() {
             hours,
             deadline,
             off,
-            need,
-            capacity,
-            short,
-            required,
+
             outline,
             editing,
           }}
@@ -1655,7 +1768,13 @@ function App() {
               );
             })}
           </nav>
-          <main className={page === "Roadmap" || page === "Home" ? "full" : ""}>
+          <main
+            className={
+              page === "Roadmap" || page === "Home" || page === "Practice"
+                ? "full"
+                : ""
+            }
+          >
             <div className="titleRow">
               <div className="grow">
                 <h1>{page === "Home" ? "Study overview" : page}</h1>
@@ -1667,11 +1786,11 @@ function App() {
                       Roadmap:
                         c.platform +
                         " · " +
-                        c.target +
-                        " " +
-                        c.kind.toLowerCase() +
+                        goalLabel(c) +
                         " by " +
                         fmt(c.deadline),
+                      Practice:
+                        "Find your next problem or build a personal queue.",
                       Learn: "Lessons and practice in " + c.lang,
                       Progress: "Your practice history and next steps",
                       Revision: "Recall and revisit past mistakes",
@@ -1696,23 +1815,27 @@ function App() {
                 </button>
               )}
               {page === "Home" && (
-                <button onClick={() => go("Roadmap")}>
-                  <CalendarDays />
-                  Roadmap
+                <button onClick={rebuild}>
+                  <SlidersHorizontal />
+                  Edit goal
                 </button>
               )}
             </div>
             {active && !s.config.spoken && page === "Home" && (
               <button className="upgrade" onClick={rebuild}>
                 <Languages />
-                Set up your new study path · C++ and lecture preferences{" "}
-                <ChevronRight />
+                Change goal, pace or languages <ChevronRight />
               </button>
             )}
-            {screens[page]}
+            {page === "Practice" ||
+            (page === "Problem" && returnTo === "Practice") ? (
+              <div hidden={page !== "Practice"}>{screens.Practice}</div>
+            ) : null}
+            {page !== "Practice" && screens[page]}
           </main>
         </div>
       )}
+      <UndoNotice notice={notice} clear={() => setNotice(null)} />
       {dialog && (
         <dialog
           aria-label="Consistency"
