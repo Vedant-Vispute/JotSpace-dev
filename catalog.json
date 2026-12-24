@@ -1025,14 +1025,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1200A",
-  "title": "Hotelier",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1200/A"
- },
- {
-  "p": "Codeforces",
   "id": "cf1206A",
   "title": "Choose Two Numbers",
   "difficulty": "800",
@@ -1537,30 +1529,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1703B",
-  "title": "ICPC Balloons",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1703/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1722C",
-  "title": "Word Game",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1722/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1760C",
-  "title": "Advantage",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1760/C"
- },
- {
-  "p": "Codeforces",
   "id": "cf1789B",
   "title": "Serval and Inversion Magic",
   "difficulty": "800",
@@ -1641,14 +1609,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf2133A",
-  "title": "Redstone?",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2133/A"
- },
- {
-  "p": "Codeforces",
   "id": "cf2143A",
   "title": "All Lengths Subtraction",
   "difficulty": "800",
@@ -1702,14 +1662,6 @@
   "difficulty": "800",
   "t": 8,
   "url": "https://codeforces.com/problemset/problem/2274/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2275B",
-  "title": "Did Not Go to Print",
-  "difficulty": "800",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2275/B"
  },
  {
   "p": "Codeforces",
@@ -1769,14 +1721,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1380A",
-  "title": "Three Indices",
-  "difficulty": "900",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1380/A"
- },
- {
-  "p": "Codeforces",
   "id": "cf1475B",
   "title": "New Year's Number",
   "difficulty": "900",
@@ -1798,14 +1742,6 @@
   "difficulty": "900",
   "t": 8,
   "url": "https://codeforces.com/problemset/problem/1709/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1807D",
-  "title": "Odd Queries",
-  "difficulty": "900",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1807/D"
  },
  {
   "p": "Codeforces",
@@ -1961,51 +1897,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1907B",
-  "title": "YetnotherrokenKeoard",
-  "difficulty": "1000",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1907/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1955B",
-  "title": "Progressive Square",
-  "difficulty": "1000",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1955/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2000C",
-  "title": "Numeric String Template",
-  "difficulty": "1000",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2000/C"
- },
- {
-  "p": "Codeforces",
   "id": "cf2090B",
   "title": "Pushing Balls",
   "difficulty": "1000",
   "t": 8,
   "url": "https://codeforces.com/problemset/problem/2090/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2123C",
-  "title": "Prefix Min and Suffix Max",
-  "difficulty": "1000",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2123/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2275C",
-  "title": "Unrequited Love",
-  "difficulty": "1000",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2275/C"
  },
  {
   "p": "Codeforces",
@@ -2057,30 +1953,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf427B",
-  "title": "Prison Transfer",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/427/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf501B",
-  "title": "Misha and Changing Handles",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/501/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf519B",
-  "title": "A and B and Compilation Errors",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/519/B"
- },
- {
-  "p": "Codeforces",
   "id": "cf522B",
   "title": "Photo to Remember",
   "difficulty": "1100",
@@ -2105,22 +1977,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf767A",
-  "title": "Snacktower",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/767/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf834B",
-  "title": "The Festive Evening",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/834/B"
- },
- {
-  "p": "Codeforces",
   "id": "cf919B",
   "title": "Perfect Number",
   "difficulty": "1100",
@@ -2142,14 +1998,6 @@
   "difficulty": "1100",
   "t": 4,
   "url": "https://codeforces.com/problemset/problem/1099/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1213B",
-  "title": "Bad Prices",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1213/B"
  },
  {
   "p": "Codeforces",
@@ -2233,30 +2081,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1575A",
-  "title": "Another Sorting Problem",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1575/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1638B",
-  "title": "Odd Swap Sort",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1638/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1703D",
-  "title": "Double Strings",
-  "difficulty": "1100",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1703/D"
- },
- {
-  "p": "Codeforces",
   "id": "cf1820B",
   "title": "JoJo's Incredible Adventures",
   "difficulty": "1100",
@@ -2300,7 +2124,7 @@
   "id": "cf1862C",
   "title": "Flower City Fence",
   "difficulty": "1100",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/1862/C"
  },
  {
@@ -2404,7 +2228,7 @@
   "id": "cf2185D",
   "title": "OutOfMemoryError",
   "difficulty": "1100",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/2185/D"
  },
  {
@@ -2428,16 +2252,8 @@
   "id": "cf2253B",
   "title": "Hypercarp and the Control Panel",
   "difficulty": "1100",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/2253/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf18C",
-  "title": "Stripe",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/18/C"
  },
  {
   "p": "Codeforces",
@@ -2460,7 +2276,7 @@
   "id": "cf264A",
   "title": "Escape from Stones",
   "difficulty": "1200",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/264/A"
  },
  {
@@ -2532,16 +2348,8 @@
   "id": "cf637B",
   "title": "Chat Order",
   "difficulty": "1200",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/637/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf701B",
-  "title": "Cells Not Under Attack",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/701/B"
  },
  {
   "p": "Codeforces",
@@ -2566,14 +2374,6 @@
   "difficulty": "1200",
   "t": 3,
   "url": "https://codeforces.com/problemset/problem/842/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf879B",
-  "title": "Table Tennis",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/879/B"
  },
  {
   "p": "Codeforces",
@@ -2604,7 +2404,7 @@
   "id": "cf1006C",
   "title": "Three Parts of the Array",
   "difficulty": "1200",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/1006/C"
  },
  {
@@ -2638,14 +2438,6 @@
   "difficulty": "1200",
   "t": 4,
   "url": "https://codeforces.com/problemset/problem/1100/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1104B",
-  "title": "Game with string",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1104/B"
  },
  {
   "p": "Codeforces",
@@ -2692,7 +2484,7 @@
   "id": "cf1364A",
   "title": "XXXXX",
   "difficulty": "1200",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/1364/A"
  },
  {
@@ -2724,7 +2516,7 @@
   "id": "cf1520D",
   "title": "Same Differences",
   "difficulty": "1200",
-  "t": 5,
+  "t": 2,
   "url": "https://codeforces.com/problemset/problem/1520/D"
  },
  {
@@ -2769,22 +2561,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1669E",
-  "title": "2-Letter Strings",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1669/E"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1679B",
-  "title": "Stone Age Problem",
-  "difficulty": "1200",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1679/B"
- },
- {
-  "p": "Codeforces",
   "id": "cf1692E",
   "title": "Binary Deque",
   "difficulty": "1200",
@@ -2804,7 +2580,7 @@
   "id": "cf1763B",
   "title": "Incinerate",
   "difficulty": "1200",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/1763/B"
  },
  {
@@ -2812,7 +2588,7 @@
   "id": "cf1793C",
   "title": "Dora and Search",
   "difficulty": "1200",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/1793/C"
  },
  {
@@ -2916,7 +2692,7 @@
   "id": "cf2148E",
   "title": "Split",
   "difficulty": "1200",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/2148/E"
  },
  {
@@ -2948,7 +2724,7 @@
   "id": "cf4C",
   "title": "Registration System",
   "difficulty": "1300",
-  "t": 5,
+  "t": 2,
   "url": "https://codeforces.com/problemset/problem/4/C"
  },
  {
@@ -3006,22 +2782,6 @@
   "difficulty": "1300",
   "t": 4,
   "url": "https://codeforces.com/problemset/problem/192/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf195B",
-  "title": "After Training",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/195/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf222B",
-  "title": "Cosmic Tables",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/222/B"
  },
  {
   "p": "Codeforces",
@@ -3084,7 +2844,7 @@
   "id": "cf600B",
   "title": "Queries about less or equal elements",
   "difficulty": "1300",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/600/B"
  },
  {
@@ -3102,14 +2862,6 @@
   "difficulty": "1300",
   "t": 7,
   "url": "https://codeforces.com/problemset/problem/755/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf808B",
-  "title": "Average Sleep Time",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/808/B"
  },
  {
   "p": "Codeforces",
@@ -3132,7 +2884,7 @@
   "id": "cf932B",
   "title": "Recursive Queries",
   "difficulty": "1300",
-  "t": 5,
+  "t": 4,
   "url": "https://codeforces.com/problemset/problem/932/B"
  },
  {
@@ -3148,7 +2900,7 @@
   "id": "cf1007A",
   "title": "Reorder the Array",
   "difficulty": "1300",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/1007/A"
  },
  {
@@ -3169,30 +2921,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1100B",
-  "title": "Build a Contest",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1100/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1187B",
-  "title": "Letters Shop",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1187/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1217A",
-  "title": "Creating a Character",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1217/A"
- },
- {
-  "p": "Codeforces",
   "id": "cf1225B2",
   "title": "TV Subscriptions (Hard Version)",
   "difficulty": "1300",
@@ -3201,51 +2929,19 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1234B2",
-  "title": "Social Network (hard version)",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1234/B2"
- },
- {
-  "p": "Codeforces",
   "id": "cf1237B",
   "title": "Balanced Tunnel",
   "difficulty": "1300",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/1237/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1260B",
-  "title": "Obtain Two Zeroes",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1260/B"
  },
  {
   "p": "Codeforces",
   "id": "cf1265B",
   "title": "Beautiful Numbers",
   "difficulty": "1300",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/1265/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1279B",
-  "title": "Verse For Santa",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1279/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1328B",
-  "title": "K-th Beautiful String",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1328/B"
  },
  {
   "p": "Codeforces",
@@ -3254,38 +2950,6 @@
   "difficulty": "1300",
   "t": 3,
   "url": "https://codeforces.com/problemset/problem/1366/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1381A1",
-  "title": "Prefix Flip (Easy Version)",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1381/A1"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1424G",
-  "title": "Years",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1424/G"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1538C",
-  "title": "Number of Pairs",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1538/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1612C",
-  "title": "Chat Ban",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1612/C"
  },
  {
   "p": "Codeforces",
@@ -3305,35 +2969,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1698C",
-  "title": "3SUM Closure",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1698/C"
- },
- {
-  "p": "Codeforces",
   "id": "cf1711B",
   "title": "Party",
   "difficulty": "1300",
   "t": 7,
   "url": "https://codeforces.com/problemset/problem/1711/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1736C1",
-  "title": "Good Subarrays (Easy Version)",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/1736/C1"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1737B",
-  "title": "Ela's Fitness and the Luxury Number",
-  "difficulty": "1300",
-  "t": 4,
-  "url": "https://codeforces.com/problemset/problem/1737/B"
  },
  {
   "p": "Codeforces",
@@ -3396,23 +3036,15 @@
   "id": "cf2150A",
   "title": "Incremental Path",
   "difficulty": "1300",
-  "t": 5,
+  "t": 2,
   "url": "https://codeforces.com/problemset/problem/2150/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2201A1",
-  "title": "Lost Civilization (Easy Version)",
-  "difficulty": "1300",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/2201/A1"
  },
  {
   "p": "Codeforces",
   "id": "cf2242C",
   "title": "Unstable Elements",
   "difficulty": "1300",
-  "t": 5,
+  "t": 3,
   "url": "https://codeforces.com/problemset/problem/2242/C"
  },
  {
@@ -3438,22 +3070,6 @@
   "difficulty": "1400",
   "t": 7,
   "url": "https://codeforces.com/problemset/problem/107/A"
- },
- {
-  "p": "Codeforces",
-  "id": "cf158C",
-  "title": "Cd and pwd commands",
-  "difficulty": "1400",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/158/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf159C",
-  "title": "String Manipulation 1.0",
-  "difficulty": "1400",
-  "t": 5,
-  "url": "https://codeforces.com/problemset/problem/159/C"
  },
  {
   "p": "Codeforces",
@@ -3585,6 +3201,22 @@
  },
  {
   "p": "Codeforces",
+  "id": "cf1932C",
+  "title": "LR-remainders",
+  "difficulty": "1400",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1932/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1955D",
+  "title": "Inaccurate Subsequence Search",
+  "difficulty": "1400",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1955/D"
+ },
+ {
+  "p": "Codeforces",
   "id": "cf2020C",
   "title": "Bitwise Balancing",
   "difficulty": "1400",
@@ -3598,6 +3230,14 @@
   "difficulty": "1400",
   "t": 7,
   "url": "https://codeforces.com/problemset/problem/2034/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf2074D",
+  "title": "Counting Points",
+  "difficulty": "1400",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/2074/D"
  },
  {
   "p": "Codeforces",
@@ -3630,6 +3270,14 @@
   "difficulty": "1400",
   "t": 7,
   "url": "https://codeforces.com/problemset/problem/2276/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf2285C",
+  "title": "Max Substitution",
+  "difficulty": "1400",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/2285/C"
  },
  {
   "p": "Codeforces",
@@ -3809,6 +3457,14 @@
  },
  {
   "p": "Codeforces",
+  "id": "cf2149E",
+  "title": "Hidden Knowledge of the Ancients",
+  "difficulty": "1500",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/2149/E"
+ },
+ {
+  "p": "Codeforces",
   "id": "cf2218F",
   "title": "The 67th Tree Problem",
   "difficulty": "1500",
@@ -3830,6 +3486,14 @@
   "difficulty": "1600",
   "t": 3,
   "url": "https://codeforces.com/problemset/problem/46/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf733D",
+  "title": "Kostya the Sculptor",
+  "difficulty": "1600",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/733/D"
  },
  {
   "p": "Codeforces",
@@ -3894,6 +3558,14 @@
   "difficulty": "1600",
   "t": 3,
   "url": "https://codeforces.com/problemset/problem/1660/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1840E",
+  "title": "Character Blocking",
+  "difficulty": "1600",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/1840/E"
  },
  {
   "p": "Codeforces",
@@ -3977,6 +3649,14 @@
  },
  {
   "p": "Codeforces",
+  "id": "cf644B",
+  "title": "Processing Queries",
+  "difficulty": "1700",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/644/B"
+ },
+ {
+  "p": "Codeforces",
   "id": "cf696B",
   "title": "Puzzles",
   "difficulty": "1700",
@@ -4001,6 +3681,14 @@
  },
  {
   "p": "Codeforces",
+  "id": "cf1381A2",
+  "title": "Prefix Flip (Hard Version)",
+  "difficulty": "1700",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1381/A2"
+ },
+ {
+  "p": "Codeforces",
   "id": "cf1468F",
   "title": "Full Turn",
   "difficulty": "1700",
@@ -4022,6 +3710,22 @@
   "difficulty": "1700",
   "t": 2,
   "url": "https://codeforces.com/problemset/problem/1731/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1735D",
+  "title": "Meta-set",
+  "difficulty": "1700",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/1735/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1833F",
+  "title": "Ira and Flamenco",
+  "difficulty": "1700",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1833/F"
  },
  {
   "p": "Codeforces",
@@ -4070,14 +3774,6 @@
   "difficulty": "1800",
   "t": 6,
   "url": "https://codeforces.com/problemset/problem/482/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf652C",
-  "title": "Foe Pairs",
-  "difficulty": "1800",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/652/C"
  },
  {
   "p": "Codeforces",
@@ -4185,14 +3881,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf190D",
-  "title": "Non-Secret Cypher",
-  "difficulty": "1900",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/190/D"
- },
- {
-  "p": "Codeforces",
   "id": "cf191C",
   "title": "Fools and Roads",
   "difficulty": "1900",
@@ -4201,19 +3889,19 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf250D",
-  "title": "Building Bridge",
-  "difficulty": "1900",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/250/D"
- },
- {
-  "p": "Codeforces",
   "id": "cf472D",
   "title": "Design Tutorial: Inverse the Problem",
   "difficulty": "1900",
   "t": 6,
   "url": "https://codeforces.com/problemset/problem/472/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf757C",
+  "title": "Felicity is Coming!",
+  "difficulty": "1900",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/757/C"
  },
  {
   "p": "Codeforces",
@@ -4257,11 +3945,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1168B",
-  "title": "Good Triple",
+  "id": "cf1277D",
+  "title": "Let's Play the Words?",
   "difficulty": "1900",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1168/B"
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/1277/D"
  },
  {
   "p": "Codeforces",
@@ -4353,19 +4041,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf164B",
-  "title": "Ancient Berland Hieroglyphs",
+  "id": "cf113B",
+  "title": "Petr#",
   "difficulty": "2000",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/164/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf253D",
-  "title": "Table with Letters - 2",
-  "difficulty": "2000",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/253/D"
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/113/B"
  },
  {
   "p": "Codeforces",
@@ -4433,27 +4113,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1622D",
-  "title": "Shuffle",
-  "difficulty": "2000",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1622/D"
- },
- {
-  "p": "Codeforces",
   "id": "cf1682D",
   "title": "Circular Spanning Tree",
   "difficulty": "2000",
   "t": 6,
   "url": "https://codeforces.com/problemset/problem/1682/D"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1744F",
-  "title": "MEX vs MED",
-  "difficulty": "2000",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1744/F"
  },
  {
   "p": "Codeforces",
@@ -4473,14 +4137,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf2103D",
-  "title": "Local Construction",
-  "difficulty": "2000",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/2103/D"
- },
- {
-  "p": "Codeforces",
   "id": "cf128B",
   "title": "String",
   "difficulty": "2100",
@@ -4489,11 +4145,27 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf163C",
-  "title": "Conveyor",
+  "id": "cf631D",
+  "title": "Messenger",
   "difficulty": "2100",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/163/C"
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/631/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1056E",
+  "title": "Check Transcription",
+  "difficulty": "2100",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/1056/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1538E",
+  "title": "Funny Substrings",
+  "difficulty": "2100",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/1538/E"
  },
  {
   "p": "Codeforces",
@@ -4545,27 +4217,27 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1730D",
-  "title": "Prefixes and Suffixes",
-  "difficulty": "2200",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1730/D"
- },
- {
-  "p": "Codeforces",
-  "id": "cf43E",
-  "title": "Race",
-  "difficulty": "2300",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/43/E"
- },
- {
-  "p": "Codeforces",
   "id": "cf212B",
   "title": "Polycarpus is Looking for Good Substrings",
   "difficulty": "2300",
   "t": 2,
   "url": "https://codeforces.com/problemset/problem/212/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf727E",
+  "title": "Games on a CD",
+  "difficulty": "2300",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/727/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf877F",
+  "title": "Ann and Books",
+  "difficulty": "2300",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/877/F"
  },
  {
   "p": "Codeforces",
@@ -4585,19 +4257,27 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1188B",
-  "title": "Count Pairs",
-  "difficulty": "2300",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1188/B"
- },
- {
-  "p": "Codeforces",
   "id": "cf533F",
   "title": "Encoding",
   "difficulty": "2400",
   "t": 2,
   "url": "https://codeforces.com/problemset/problem/533/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf710F",
+  "title": "String Set Queries",
+  "difficulty": "2400",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/710/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf869E",
+  "title": "The Untended Antiquity",
+  "difficulty": "2400",
+  "t": 2,
+  "url": "https://codeforces.com/problemset/problem/869/E"
  },
  {
   "p": "Codeforces",
@@ -4625,30 +4305,6 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf1443E",
-  "title": "Long Permutation",
-  "difficulty": "2400",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1443/E"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1469E",
-  "title": "A Bit Similar",
-  "difficulty": "2400",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1469/E"
- },
- {
-  "p": "Codeforces",
-  "id": "cf55E",
-  "title": "Very simple problem",
-  "difficulty": "2500",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/55/E"
- },
- {
-  "p": "Codeforces",
   "id": "cf119D",
   "title": "String Transformation",
   "difficulty": "2500",
@@ -4657,123 +4313,11 @@
  },
  {
   "p": "Codeforces",
-  "id": "cf607C",
-  "title": "Marbles",
+  "id": "cf580E",
+  "title": "Kefa and Watch",
   "difficulty": "2500",
   "t": 2,
-  "url": "https://codeforces.com/problemset/problem/607/C"
- },
- {
-  "p": "Codeforces",
-  "id": "cf963D",
-  "title": "Frequency of String",
-  "difficulty": "2500",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/963/D"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1312F",
-  "title": "Attack on Red Kingdom",
-  "difficulty": "2500",
-  "t": 3,
-  "url": "https://codeforces.com/problemset/problem/1312/F"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1466G",
-  "title": "Song of the Sirens",
-  "difficulty": "2600",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1466/G"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1569E",
-  "title": "Playoff Restoration",
-  "difficulty": "2600",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1569/E"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1906B",
-  "title": "Button Pressing",
-  "difficulty": "2600",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1906/B"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2132G",
-  "title": "Famous Choreographer",
-  "difficulty": "2600",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/2132/G"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2172H",
-  "title": "Shuffling Cards with Problem Solver 68!",
-  "difficulty": "2600",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/2172/H"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1599F",
-  "title": "Mars",
-  "difficulty": "2700",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1599/F"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1286C2",
-  "title": "Madhouse (Hard version)",
-  "difficulty": "2800",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1286/C2"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1622F",
-  "title": "Quadratic Set",
-  "difficulty": "2900",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1622/F"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1909G",
-  "title": "Pumping Lemma",
-  "difficulty": "3000",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1909/G"
- },
- {
-  "p": "Codeforces",
-  "id": "cf1598G",
-  "title": "The Sum of Good Numbers",
-  "difficulty": "3200",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/1598/G"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2055F",
-  "title": "Cosmic Divide",
-  "difficulty": "3200",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/2055/F"
- },
- {
-  "p": "Codeforces",
-  "id": "cf2002G",
-  "title": "Lattice Optimizing",
-  "difficulty": "3400",
-  "t": 2,
-  "url": "https://codeforces.com/problemset/problem/2002/G"
+  "url": "https://codeforces.com/problemset/problem/580/E"
  },
  {
   "p": "LeetCode",
@@ -5513,6 +5057,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "reshape-the-matrix",
+  "title": "Reshape the Matrix",
+  "difficulty": "Easy",
+  "t": 1,
+  "url": "https://leetcode.com/problems/reshape-the-matrix/"
+ },
+ {
+  "p": "LeetCode",
   "id": "subtree-of-another-tree",
   "title": "Subtree of Another Tree",
   "difficulty": "Easy",
@@ -5726,6 +5278,14 @@
   "difficulty": "Easy",
   "t": 3,
   "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-the-town-judge",
+  "title": "Find the Town Judge",
+  "difficulty": "Easy",
+  "t": 7,
+  "url": "https://leetcode.com/problems/find-the-town-judge/"
  },
  {
   "p": "LeetCode",
@@ -6388,7 +5948,7 @@
   "id": "clone-graph",
   "title": "Clone Graph",
   "difficulty": "Medium",
-  "t": 2,
+  "t": 7,
   "url": "https://leetcode.com/problems/clone-graph/"
  },
  {
@@ -6609,6 +6169,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "course-schedule",
+  "title": "Course Schedule",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/course-schedule/"
+ },
+ {
+  "p": "LeetCode",
   "id": "implement-trie-prefix-tree",
   "title": "Implement Trie (Prefix Tree)",
   "difficulty": "Medium",
@@ -6622,6 +6190,14 @@
   "difficulty": "Medium",
   "t": 4,
   "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/course-schedule-ii/"
  },
  {
   "p": "LeetCode",
@@ -6838,6 +6414,14 @@
   "difficulty": "Medium",
   "t": 8,
   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-height-trees",
+  "title": "Minimum Height Trees",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/minimum-height-trees/"
  },
  {
   "p": "LeetCode",
@@ -7124,7 +6708,7 @@
   "id": "evaluate-division",
   "title": "Evaluate Division",
   "difficulty": "Medium",
-  "t": 1,
+  "t": 7,
   "url": "https://leetcode.com/problems/evaluate-division/"
  },
  {
@@ -7577,6 +7161,22 @@
  },
  {
   "p": "LeetCode",
+  "id": "number-of-provinces",
+  "title": "Number of Provinces",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/number-of-provinces/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "brick-wall",
+  "title": "Brick Wall",
+  "difficulty": "Medium",
+  "t": 2,
+  "url": "https://leetcode.com/problems/brick-wall/"
+ },
+ {
+  "p": "LeetCode",
   "id": "next-greater-element-iii",
   "title": "Next Greater Element III",
   "difficulty": "Medium",
@@ -7769,6 +7369,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "redundant-connection",
+  "title": "Redundant Connection",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/redundant-connection/"
+ },
+ {
+  "p": "LeetCode",
   "id": "subarray-product-less-than-k",
   "title": "Subarray Product Less Than K",
   "difficulty": "Medium",
@@ -7822,6 +7430,14 @@
   "difficulty": "Medium",
   "t": 5,
   "url": "https://leetcode.com/problems/daily-temperatures/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "network-delay-time",
+  "title": "Network Delay Time",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/network-delay-time/"
  },
  {
   "p": "LeetCode",
@@ -7881,6 +7497,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "is-graph-bipartite",
+  "title": "Is Graph Bipartite?",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/is-graph-bipartite/"
+ },
+ {
+  "p": "LeetCode",
   "id": "k-th-smallest-prime-fraction",
   "title": "K-th Smallest Prime Fraction",
   "difficulty": "Medium",
@@ -7894,6 +7518,22 @@
   "difficulty": "Medium",
   "t": 3,
   "url": "https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "all-paths-from-source-to-target",
+  "title": "All Paths From Source to Target",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/all-paths-from-source-to-target/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-eventual-safe-states",
+  "title": "Find Eventual Safe States",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/find-eventual-safe-states/"
  },
  {
   "p": "LeetCode",
@@ -7929,11 +7569,27 @@
  },
  {
   "p": "LeetCode",
+  "id": "keys-and-rooms",
+  "title": "Keys and Rooms",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/keys-and-rooms/"
+ },
+ {
+  "p": "LeetCode",
   "id": "hand-of-straights",
   "title": "Hand of Straights",
   "difficulty": "Medium",
   "t": 9,
   "url": "https://leetcode.com/problems/hand-of-straights/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "loud-and-rich",
+  "title": "Loud and Rich",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/loud-and-rich/"
  },
  {
   "p": "LeetCode",
@@ -8017,6 +7673,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "possible-bipartition",
+  "title": "Possible Bipartition",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/possible-bipartition/"
+ },
+ {
+  "p": "LeetCode",
   "id": "online-stock-span",
   "title": "Online Stock Span",
   "difficulty": "Medium",
@@ -8065,6 +7729,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "most-stones-removed-with-same-row-or-column",
+  "title": "Most Stones Removed with Same Row or Column",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/"
+ },
+ {
+  "p": "LeetCode",
   "id": "maximum-width-ramp",
   "title": "Maximum Width Ramp",
   "difficulty": "Medium",
@@ -8086,6 +7758,14 @@
   "difficulty": "Medium",
   "t": 3,
   "url": "https://leetcode.com/problems/interval-list-intersections/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "satisfiability-of-equality-equations",
+  "title": "Satisfiability of Equality Equations",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/satisfiability-of-equality-equations/"
  },
  {
   "p": "LeetCode",
@@ -8153,6 +7833,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "flower-planting-with-no-adjacent",
+  "title": "Flower Planting With No Adjacent",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/flower-planting-with-no-adjacent/"
+ },
+ {
+  "p": "LeetCode",
   "id": "maximum-nesting-depth-of-two-valid-parentheses-strings",
   "title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
   "difficulty": "Medium",
@@ -8166,6 +7854,14 @@
   "difficulty": "Medium",
   "t": 5,
   "url": "https://leetcode.com/problems/longest-well-performing-interval/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "shortest-path-with-alternating-colors",
+  "title": "Shortest Path with Alternating Colors",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/shortest-path-with-alternating-colors/"
  },
  {
   "p": "LeetCode",
@@ -8193,6 +7889,30 @@
  },
  {
   "p": "LeetCode",
+  "id": "get-watched-videos-by-your-friends",
+  "title": "Get Watched Videos by Your Friends",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/get-watched-videos-by-your-friends/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "number-of-operations-to-make-network-connected",
+  "title": "Number of Operations to Make Network Connected",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "validate-binary-tree-nodes",
+  "title": "Validate Binary Tree Nodes",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/validate-binary-tree-nodes/"
+ },
+ {
+  "p": "LeetCode",
   "id": "design-a-stack-with-increment-operation",
   "title": "Design a Stack With Increment Operation",
   "difficulty": "Medium",
@@ -8206,6 +7926,22 @@
   "difficulty": "Medium",
   "t": 5,
   "url": "https://leetcode.com/problems/build-an-array-with-stack-operations/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "course-schedule-iv",
+  "title": "Course Schedule IV",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/course-schedule-iv/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+  "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+  "difficulty": "Medium",
+  "t": 7,
+  "url": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/"
  },
  {
   "p": "LeetCode",
@@ -8572,7 +8308,7 @@
   "id": "reconstruct-itinerary",
   "title": "Reconstruct Itinerary",
   "difficulty": "Hard",
-  "t": 1,
+  "t": 7,
   "url": "https://leetcode.com/problems/reconstruct-itinerary/"
  },
  {
@@ -8753,6 +8489,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "erect-the-fence",
+  "title": "Erect the Fence",
+  "difficulty": "Hard",
+  "t": 1,
+  "url": "https://leetcode.com/problems/erect-the-fence/"
+ },
+ {
+  "p": "LeetCode",
   "id": "tag-validator",
   "title": "Tag Validator",
   "difficulty": "Hard",
@@ -8782,6 +8526,14 @@
   "difficulty": "Hard",
   "t": 4,
   "url": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "redundant-connection-ii",
+  "title": "Redundant Connection II",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/redundant-connection-ii/"
  },
  {
   "p": "LeetCode",
@@ -8822,6 +8574,14 @@
   "difficulty": "Hard",
   "t": 5,
   "url": "https://leetcode.com/problems/parse-lisp-expression/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "cracking-the-safe",
+  "title": "Cracking the Safe",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/cracking-the-safe/"
  },
  {
   "p": "LeetCode",
@@ -8921,6 +8681,14 @@
  },
  {
   "p": "LeetCode",
+  "id": "reachable-nodes-in-subdivided-graph",
+  "title": "Reachable Nodes In Subdivided Graph",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/"
+ },
+ {
+  "p": "LeetCode",
   "id": "maximum-frequency-stack",
   "title": "Maximum Frequency Stack",
   "difficulty": "Hard",
@@ -8942,6 +8710,22 @@
   "difficulty": "Hard",
   "t": 0,
   "url": "https://leetcode.com/problems/super-palindromes/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimize-malware-spread",
+  "title": "Minimize Malware Spread",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/minimize-malware-spread/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimize-malware-spread-ii",
+  "title": "Minimize Malware Spread II",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/minimize-malware-spread-ii/"
  },
  {
   "p": "LeetCode",
@@ -8990,5 +8774,53 @@
   "difficulty": "Hard",
   "t": 5,
   "url": "https://leetcode.com/problems/dinner-plate-stacks/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "critical-connections-in-a-network",
+  "title": "Critical Connections in a Network",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/critical-connections-in-a-network/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "sort-items-by-groups-respecting-dependencies",
+  "title": "Sort Items by Groups Respecting Dependencies",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "maximum-candies-you-can-get-from-boxes",
+  "title": "Maximum Candies You Can Get from Boxes",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+  "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "frog-position-after-t-seconds",
+  "title": "Frog Position After T Seconds",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/frog-position-after-t-seconds/"
+ },
+ {
+  "p": "LeetCode",
+  "id": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+  "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+  "difficulty": "Hard",
+  "t": 7,
+  "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/"
  }
 ]
