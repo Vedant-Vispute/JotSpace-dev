@@ -1,3 +1,4 @@
+import courses from "./playlists.json" with { type: "json" };
 import { topics, video } from "./topics.ts";
 export const languages = ["C++", "Java", "Python", "JavaScript"] as const;
 export const spoken = ["English", "Hindi", "Hinglish"] as const;
@@ -8,10 +9,10 @@ export const tracks = [
   "Learn from scratch",
 ] as const;
 export const trackOrder = [
-  [0, 1, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
-  [0, 1, 2, 3, 14, 4, 10, 11, 5, 13, 6, 7, 12, 8, 9],
-  [0, 1, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
-  [0, 1, 10, 3, 2, 4, 14, 11, 5, 13, 6, 7, 12, 8, 9],
+  [0, 1, 15, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
+  [0, 1, 15, 2, 3, 14, 4, 10, 11, 5, 13, 6, 7, 12, 8, 9],
+  [0, 1, 15, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
+  [0, 1, 15, 10, 3, 2, 4, 14, 11, 5, 13, 6, 7, 12, 8, 9],
 ];
 const cpp = [
   "int total = 0;\nfor (int x : {1, 2, 3}) {\n    total += x;\n}\ncout << total;",
@@ -63,6 +64,10 @@ const indent = (s, n) =>
     .split("\n")
     .map((line) => " ".repeat(n) + line)
     .join("\n");
+cpp.push("int steps = 0;\nfor (int i=0; i<8; ++i) ++steps;\ncout << steps;");
+java.push(
+  "int steps = 0;\nfor (int i=0; i<8; ++i) ++steps;\nSystem.out.println(steps);",
+);
 export function sample(i, lang) {
   if (lang === "C++")
     return (
@@ -84,6 +89,7 @@ export function sample(i, lang) {
             [0, 1, 5, 8],
             [0, 5],
             [0, 1],
+            [0],
           ][i].includes(j),
         )
         .map((h) => "#include <" + h + ">")
@@ -110,56 +116,22 @@ export const runHelp = {
     "Save as main.js and run node main.js. The accumulator starts at zero and grows to 6.",
 };
 
-const english = ["vLnPwxZdW4Y", "eIrMbAQSU34", "kqtD5dpn9C8", "W6NZfCO5SIk"];
-const intro = ["z9bZufPHFLU", "UmnCZ7-9yDY", "UrsmFxEIp5k", "hKB-YGF14SY"];
-const hindi = [
-  "",
-  "6e6yKtr2VGI",
-  "AV36hu5TFRQ",
-  "3-mXnTOw-Ys",
-  "TbbSJrY5GqQ",
-  "rjEASDmACVw",
-  "tnrXbHeuYiA",
-  "2oXUetonhUg",
-  "0BhhiQGDbEA",
-  "v0eQ4nXJjsk",
-];
-const mixed = [
-  "",
-  "8wmn7k1TTcI",
-  "KDZ_IXvpMG4",
-  "rjP83yyzwRY",
-  "TbbSJrY5GqQ",
-  "_6COl6V6mng",
-  "_jKa4gycZTw",
-  "EaK6aslcC5g",
-  "nqowUJzG-iM",
-  "sq_cXYjSglQ",
-];
-for (const list of [hindi, mixed])
-  list.push(
-    "UdO2NeHB46c",
-    "q8gdBn9RPeI",
-    "NKJnHewiGdc",
-    "V0IgCltYgg4",
-    "cQmopmHlchE",
-  );
-export function lesson(i, c) {
-  const k = languages.indexOf(c.lang);
-  const en = i ? video(i, c.lang) : english[k];
-  const hi = i ? hindi[i] : intro[k],
-    mix = i ? mixed[i] : intro[k];
-  const primary =
-    c.spoken === "Hindi" ? hi : c.spoken === "Hinglish" ? mix : en;
+export function lesson(i, c, subject = "DSA") {
+  const h = Number(c.spoken === "Hindi" || c.spoken === "Hinglish");
+  const course = courses[subject][h];
+  const series =
+    subject === "DSA"
+      ? h
+        ? "CodeHelp · Placement DSA"
+        : "Striver · A2Z DSA"
+      : (h ? "CodeWithHarry" : "Bro Code") + " · " + subject;
   return {
-    id: primary,
-    backup: primary === en ? mix : en,
-    backupLabel: primary === en ? "Hindi / English mix" : "English",
-    label:
-      primary === en
-        ? "English"
-        : c.spoken === "Hindi" && hi !== mix
-          ? "Hindi with technical English"
-          : "Hindi / English mix",
+    id: course.ids[i],
+    playlist: course.playlist,
+    position: course.positions[i],
+    series,
+    label: h ? "Hindi / English" : "English",
+    backup: courses[subject][1 - h].ids[i],
+    backupLabel: h ? "English" : "Hindi / English",
   };
 }

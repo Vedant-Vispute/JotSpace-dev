@@ -42,6 +42,7 @@ export function stats(s, p) {
   ]);
   return {
     ...profile,
+    rating: profile.rating ?? s.config?.ratings?.[p],
     count: Math.max(
       ids.size,
       (profile.count || 0) +
@@ -58,7 +59,7 @@ export function stats(s, p) {
     ),
   };
 }
-export const sessionFloor = [1, 5, 3, 4, 5, 3, 5, 6, 7, 4, 3, 3, 4, 5, 4];
+export const sessionFloor = [1, 5, 3, 4, 5, 3, 5, 6, 7, 4, 3, 3, 4, 5, 4, 1];
 export function learningOrder(c) {
   const raw = c.order.length
     ? c.order
@@ -76,7 +77,10 @@ export function learningOrder(c) {
     order.push(t);
   };
   if (c.focus >= 0) visit(c.focus);
-  for (let t of raw) visit(t);
+  for (let t of raw) {
+    visit(t);
+    if (t === 1 && !raw.includes(15)) visit(15);
+  }
   return order;
 }
 export function addMonths(d, n) {
@@ -207,10 +211,15 @@ export function plan(s, start, n = 14) {
   );
   const lessonId = (t) =>
     "lesson" + t + (c.focus === t ? "-" + (c.repeat || 0) : "");
+  const floor = (t) =>
+    Math.max(
+      1,
+      Math.ceil(sessionFloor[t] * [1, 1, 0.72, 0.46][c.stars?.[t] || 1]),
+    );
   const unfinished = (t) =>
     !done.has(lessonId(t)) ||
-    sessions[t] < sessionFloor[t] + extra[t] ||
-    (lists[t].length && solves[t] < Math.min(3, sessionFloor[t]));
+    sessions[t] < floor(t) + extra[t] ||
+    (lists[t].length && solves[t] < Math.min(3, floor(t)));
   let previousReviewOnly = s.days
     .findLast((d) => d.items.length)
     ?.items.every((x) => x.id.startsWith("review-"));

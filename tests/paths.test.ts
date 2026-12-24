@@ -31,7 +31,7 @@ test("skill selections change the first scheduled topic and respect the time lim
     },
   };
   const schedule = plan(s, "2027-04-01", 90);
-  assert.equal(schedule[0].items[0].t, 10);
+  assert.equal(schedule[0].items[0].t, 15);
   assert.ok(
     schedule.every(
       (d) =>

@@ -134,6 +134,15 @@ export const topics = [
     "a=[1,3,2]\ns=sum(a[:2]);print(s)\nfor i in range(2,len(a)):\n    s+=a[i]-a[i-2]\n    print(s)",
     "let a=[1,3,2],s=a[0]+a[1];\nconsole.log(s);\nfor(let i=2;i<a.length;i++){\n  s+=a[i]-a[i-2];console.log(s)\n}",
   ],
+  [
+    "Time & space complexity",
+    "Estimate how the work and extra memory grow when the input doubles.",
+    "For n = 8, a scan touches 8 items. Two full nested loops visit 64 pairs. Repeated halving takes 3 steps to reach 1.",
+    "O(n) time · O(1) extra space",
+    "FPu9Uld7W-E",
+    "n = 8\nsteps = 0\nfor i in range(n):\n    steps += 1\nprint(steps)",
+    "const n = 8;\nlet steps = 0;\nfor(let i=0;i<n;i++) steps++;\nconsole.log(steps);",
+  ],
 ];
 export const prerequisites = [
   [],
@@ -151,10 +160,11 @@ export const prerequisites = [
   [4, 6],
   [1],
   [3],
+  [0],
 ];
 export const templates = [
-  [0, 1, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
-  [0, 1, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
+  [0, 1, 15, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
+  [0, 1, 15, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
 ];
 export const video = (t, lang) =>
   t === 0 && lang === "JavaScript" ? "W6NZfCO5SIk" : topics[t][4];

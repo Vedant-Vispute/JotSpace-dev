@@ -5,7 +5,7 @@ import { read, write, key } from "./db.ts";
 import { topics, prerequisites } from "./topics.ts";
 import { problems, plan, add, stats } from "./engine.ts";
 const model = "gpt-5.4-mini";
-const topic = z.int().min(0).max(14),
+const topic = z.int().min(0).max(15),
   text = z.string().max(12000);
 const resource = z.object({
   title: text,
@@ -43,7 +43,7 @@ const reply = z.object({
       minutes: z.int().min(30).max(720).optional(),
       deadline: z.iso.date().optional(),
       focus: topic.optional(),
-      skip: z.array(topic).max(14).optional(),
+      skip: z.array(topic).max(15).optional(),
       breaks: z.array(z.iso.date()).max(365).optional(),
     })
     .optional(),

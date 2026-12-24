@@ -21,7 +21,7 @@ const fresh = () => ({
   practice: {},
   chat: [],
 });
-const topic = z.int().min(0).max(14),
+const topic = z.int().min(0).max(15),
   text = z.string().max(10000),
   platform = z.enum(["LeetCode", "Codeforces"]);
 const additionalGoal = z
@@ -45,11 +45,18 @@ const config = z.object({
   lang: z.enum(languages),
   spoken: z.enum(spoken).optional(),
   track: z.enum(tracks).optional(),
-  strengths: z.array(topic).max(15).optional(),
+  strengths: z.array(topic).max(16).optional(),
+  stars: z.array(z.int().min(1).max(3)).length(16).optional(),
+  ratings: z
+    .object({
+      LeetCode: z.int().min(0).max(10000).optional(),
+      Codeforces: z.int().min(0).max(10000).optional(),
+    })
+    .optional(),
   level: z.int().min(0).max(2),
   deadline: z.iso.date(),
-  skip: z.array(topic).max(14),
-  focus: z.int().min(-1).max(14),
+  skip: z.array(topic).max(15),
+  focus: z.int().min(-1).max(15),
   repeat: z.int().optional(),
   breaks: z.array(z.iso.date()),
   resources: z.array(materials),
@@ -323,4 +330,4 @@ http
       fail();
     }
   })
-  .listen(port, "127.0.0.1", () => console.log("Traverse at http://" + host));
+  .listen(port, "127.0.0.1", () => console.log("JotSpace at http://" + host));
