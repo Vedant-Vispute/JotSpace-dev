@@ -4,3 +4,9 @@
 - Use locally installed open Source Serif 4 for offline legibility and the requested book feel.
 - Use platform identifiers as canonical keys because automated HTML requests sometimes encounter browser checks.
 - Offer Python and JavaScript initially because both interpreters are available to execute every example.
+- Keep one versioned SQLite state document behind db.ts so a local update is atomic and portable.
+- Use a rate-limited public profile adapter because Codeforces limits the API to one request every two seconds.
+- Use the OpenAI Responses interface with GPT-5.4 mini for optional web discovery and a stricter three-call total search budget to bound charges.
+- Retain built-in initial planning and request personalization from Coach explicitly so onboarding never spends credits automatically.
+- Keep rating forecasts separate from consistency to avoid confusing activity with competition results.
+- Regenerate the final catalog with Graph Theory normalized and broad data-structure tags excluded from stacks to avoid misleading matches.
