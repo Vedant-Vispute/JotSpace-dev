@@ -28,3 +28,7 @@ Type checking, production build, 18 unit tests and eight Chromium tests passed. 
 ## Version 3.1
 
 Verified the build, TypeScript check, 18 unit tests and 10 Chromium browser tests. Visited the ten workspace sections at desktop and phone sizes. Regression coverage includes internal scrolling, completion from Learn, multiple goals, undo, code palettes and date navigation. Desktop layout checks used 1746 × 808 and 1280 × 720. The accessibility matrix also runs at 1440 and 375 pixels wide.
+
+## JotSpace 4.0
+
+Build, type checking, 20 unit tests and 12 Chromium tests passed. All ten pages were checked at 350, 390, 1024, 1280 and 1746 pixels wide for extra scroll regions. The accessibility scan covers the app and excludes third-party player contents. Tested restoration of the default curriculum with fixture data. No paid AI call was made. All 22 Python and JavaScript language examples produced their expected output. C++ and Java compilers were unavailable for this check.

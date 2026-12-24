@@ -1,4 +1,4 @@
-# Traverse 3 · deliberate practice
+# JotSpace 3 · deliberate practice
 
 [GeeksforGeeks](https://media.geeksforgeeks.org/courses/weekly-plan/DSA-Weekly-Plan-1.pdf) spends multiple sessions on arrays and searching. [CodeChef](https://www.codechef.com/faq/) separates learning journeys by outcome and mixes practice and contests. [takeUforward](https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/array-basics?source=strivers-a2z-dsa-sheet) connects arrays, traversal and sorted search. [AlgoZenith](https://maang.in/) includes pattern recognition and progressively more complex structures.
 

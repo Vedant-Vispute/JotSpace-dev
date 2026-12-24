@@ -1,4 +1,4 @@
-# Traverse 2 · the study calendar
+# JotSpace 2 · the study calendar
 
 ## The job
 A student preparing for campus placements, an internship or a contest should be able to answer three questions in seconds. What do I do today? Why am I starting here? How does this week fit into my deadline?

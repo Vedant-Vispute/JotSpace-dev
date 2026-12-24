@@ -1,2 +1,2 @@
-# Traverse 2
+# JotSpace 2
 A modern study calendar. Use DM Sans for controls and Manrope for headings, clear numerical hierarchy and generous space. Cobalt is the active colour. Use pastel indigo for learning, mint for practice, lilac for revision and orange for contests. Keep the goal and the next action visible. The central illustration is an isometric set of floating code tiles with a connected path. Carry it from plan setup to the daily study view. Give the calendar tactile spring feedback and a stable selected-day panel. Mobile shows compact topic hints and a full agenda below. Keep focus, keyboard and reduced motion equivalent.
