@@ -1,0 +1,72 @@
+name: Windows release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jotspace-windows
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - id: version
+        shell: pwsh
+        run: |
+          $base = [version](Get-Content package.json -Raw | ConvertFrom-Json).version
+          $version = "$($base.Major).$($base.Minor).$($base.Build + [int]$env:GITHUB_RUN_NUMBER)"
+          npm version $version --no-git-tag-version
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run installer
+      - run: node desktop/smoke.cjs
+      - shell: pwsh
+        run: |
+          $file = Get-Item release/JotSpace-Setup-*.exe
+          $hash = (Get-FileHash $file.FullName).Hash
+          "$hash  $($file.Name)" | Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            release/JotSpace-Setup-*.exe
+            release/latest.yml
+            release/SHA256SUMS.txt
+          retention-days: 2
+          compression-level: 0
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          sha256sum -c SHA256SUMS.txt
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --latest \
+            --title "JotSpace $VERSION for Windows" \
+            --notes "Windows x64. Unsigned installer. Windows may display an unknown publisher warning. Compare the file hash with SHA256SUMS.txt." \
+            "JotSpace-Setup-$VERSION.exe" latest.yml SHA256SUMS.txt
