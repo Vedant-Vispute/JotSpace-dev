@@ -31,7 +31,7 @@ function subscribe(f) {
     subs.delete(f);
   };
 }
-function useFocus() {
+export function useFocus() {
   const { until, seconds, duration } = useSyncExternalStore(
     subscribe,
     () => state,
@@ -48,6 +48,7 @@ function useFocus() {
   const left = until
     ? Math.max(0, Math.ceil((until - Date.now()) / 1000))
     : seconds;
+  const elapsed = Math.max(0, duration - left);
   const toggle = () =>
     update(
       until
@@ -57,7 +58,7 @@ function useFocus() {
   const time = [Math.floor(left / 60), left % 60]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
-  return { time, left, until, duration, toggle };
+  return { time, left, elapsed, until, duration, toggle };
 }
 export function Focus() {
   const { time, left, until, duration, toggle } = useFocus();

@@ -1,14 +1,16 @@
 import { DesktopUpdates } from "./DesktopUpdates";
 import { Focus, Tools } from "./Chrome";
 import { Lecture } from "./Lecture";
-import { Foundations } from "./Foundations";
+import { Foundations, unit as langUnit } from "./Foundations";
+import { offlineHint } from "./Patterns";
+import { languages } from "./languages.ts";
 import { LearnDesk, HistoryBars, Recall } from "./Workspace";
 import { CodePanel } from "./CodePanel";
 import { GoalEditor, GoalList, validGoals } from "./Goals";
 import { allGoals, horizon } from "./engine.ts";
 import { Lab } from "./Lab";
 import { addMonths } from "./engine.ts";
-import { Practice, LogPractice } from "./Practice";
+import { Practice, LogPractice, Upsolving } from "./Practice";
 import {
   Counter,
   Workload,
@@ -146,6 +148,7 @@ function App() {
   const [course, setCourse] = use(
     location.hash === "#languages" ? "Languages" : "DSA",
   );
+  const [langDrill, setLangDrill] = use<any>(null);
   const [hint, H] = use<any>({}),
     [request, R] = use(""),
     [draft, F] = use<any>(null);
@@ -682,11 +685,20 @@ function App() {
     </section>
   );
   function hints(x) {
+    const off = offlineHint(x.t, x.difficulty);
     return (
       <>
         <details>
           <summary>Pattern reminder</summary>
-          {topics[x.t][1]}
+          <p>{topics[x.t][1]}</p>
+          <p>
+            <b>Hint 1 · Recognition:</b> {off.pattern}
+          </p>
+        </details>
+        <details>
+          <summary>Key invariant &amp; pitfalls (offline)</summary>
+          <p>{off.checklist}</p>
+          {off.cpp && <CodePanel lang="C++">{off.cpp}</CodePanel>}
         </details>
         {s.hasKey ? (
           <>
@@ -713,8 +725,8 @@ function App() {
           </>
         ) : (
           <p>
-            Connect OpenAI in Settings for a nudge, approach, pseudocode or full
-            solution.
+            Built-in hints work offline. Connect OpenAI in Settings for
+            problem-specific nudges, pseudocode, or full solutions.
           </p>
         )}
       </>
@@ -1438,7 +1450,11 @@ function App() {
               <Target />
               <b>{c.track || "Current goal"}</b>
             </div>
-            <GoalList s={s} c={c} />
+            <GoalList
+              s={s}
+              c={c}
+              onManual={(index, manual) => api("goalManual", { index, manual })}
+            />
             <button onClick={() => go("Roadmap")}>
               Open calendar <ArrowRight />
             </button>
@@ -1535,7 +1551,11 @@ function App() {
             </details>
           )}
         </div>
-        {course === "DSA" ? learnPage : <Foundations c={c} s={s} api={api} />}
+        {course === "DSA" ? (
+          learnPage
+        ) : (
+          <Foundations c={c} s={s} api={api} initial={langDrill} />
+        )}
       </>
     ),
     Settings: settings,
@@ -1624,6 +1644,47 @@ function App() {
         </section>
         <div className="rail">
           <section>
+            <h2>Language revision</h2>
+            {(() => {
+              const saved = Object.entries(s.notes || {})
+                .filter(([k, v]) => k.startsWith("retry-language-") && v)
+                .map(([k, diff]) => {
+                  const parts = k.split("-");
+                  const lIdx = Number(parts[2]),
+                    uIdx = Number(parts[3]);
+                  const lang = languages[lIdx];
+                  return lang && uIdx >= 0 && uIdx < 11
+                    ? { key: k, lang, i: uIdx, diff: String(diff) }
+                    : null;
+                })
+                .filter(Boolean);
+              return saved.length ? (
+                saved.map((d: any) => (
+                  <button
+                    key={d.key}
+                    className="pathBtn"
+                    onClick={() => {
+                      setLangDrill({
+                        lang: d.lang,
+                        i: d.i,
+                        diff: d.diff,
+                        ts: Date.now(),
+                      });
+                      go("Languages");
+                    }}
+                  >
+                    {d.lang} · {langUnit(d.lang, d.i)[0]} · {d.diff}
+                  </button>
+                ))
+              ) : (
+                <p>
+                  Save a language drill under Learn → Languages to review it
+                  here.
+                </p>
+              );
+            })()}
+          </section>
+          <section>
             <h2>Retry with less help</h2>
             <p>Topics where you needed a hint or marked a problem hard.</p>
             {weak
@@ -1676,38 +1737,7 @@ function App() {
             true,
           )}
         </section>
-        <section>
-          <h2>Upsolving</h2>
-          <label>
-            Add an unsolved problem
-            <select
-              value=""
-              onChange={(e) =>
-                api("practice", { id: e.target.value, value: "queued" })
-              }
-            >
-              <option value="" disabled>
-                Choose from the catalog
-              </option>
-              {Array.from(problems.values()).map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.p} · {x.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          {Object.keys(s.practice).map(
-            (id) =>
-              problems.has(id) && (
-                <div key={id} className="row">
-                  {link(problems.get(id))}
-                  <button onClick={() => api("practice", { id, value: "" })}>
-                    Remove
-                  </button>
-                </div>
-              ),
-          )}
-        </section>
+        <Upsolving s={s} api={api} link={link} />
       </div>
     ),
     Progress: (
@@ -1717,7 +1747,11 @@ function App() {
           {c.goals?.length > 0 && (
             <section>
               <h2>My goals</h2>
-              <GoalList s={s} c={c} />
+              <GoalList
+              s={s}
+              c={c}
+              onManual={(index, manual) => api("goalManual", { index, manual })}
+            />
             </section>
           )}
           <section>

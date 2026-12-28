@@ -1,4 +1,5 @@
 import { Lab } from "./Lab";
+import { useFocus } from "./Chrome";
 import React, { useState, useEffect } from "react";
 import {
   motion,
@@ -432,10 +433,15 @@ export function Practice({ s, api, show, notify }) {
   );
 }
 export function LogPractice({ s, x, api, notify }) {
+  const review = s.days
+    .at(-1)
+    ?.items.find((i) => i.id === "review-" + x.id && !i.done);
+  const { elapsed } = useFocus();
+  const focusMins = Math.max(1, Math.round(elapsed / 60));
   const [feedback, set] = useState("Unaided"),
     [seconds, tick] = useState(0),
     [running, run] = useState(false),
-    [spent, minutes] = useState(cost(x));
+    [spent, minutes] = useState(review ? review.min : cost(x));
   useEffect(() => {
     if (!running) return;
     const origin = Date.now() - seconds * 1000;
@@ -449,9 +455,16 @@ export function LogPractice({ s, x, api, notify }) {
     s.independent?.[x.id] ||
     s.profiles[x.p]?.solves?.[x.id] ||
     s.days.some((d) => d.items.some((i) => i.id === x.id && i.done));
-  if (done) return <p className="callout">Solved · Recorded in your history</p>;
+  if (!review && done)
+    return <p className="callout">Solved · Recorded in your history</p>;
   return (
     <div className="logPractice">
+      {review && (
+        <p className="callout">
+          Scheduled review due today · Try recalling the approach unaided before
+          checking notes.
+        </p>
+      )}
       <div className="wrap">
         <b className="grow">
           <Clock3 /> {Math.floor(seconds / 60)}:
@@ -471,11 +484,16 @@ export function LogPractice({ s, x, api, notify }) {
           onClick={() => {
             run(false);
             tick(0);
-            minutes(cost(x));
+            minutes(review ? review.min : cost(x));
           }}
         >
           <RotateCcw />
         </button>
+        {elapsed >= 60 && !running && (
+          <button type="button" onClick={() => minutes(focusMins)}>
+            Use focus timer ({focusMins}m)
+          </button>
+        )}
       </div>
       <div className="wrap">
         <label>
@@ -504,9 +522,32 @@ export function LogPractice({ s, x, api, notify }) {
           !running && (!Number.isInteger(spent) || spent < 1 || spent > 1440)
         }
         onClick={async () => {
+          const mins = running ? Math.max(1, Math.ceil(seconds / 60)) : spent;
+          if (review) {
+            const v = await api("tick", {
+              id: review.id,
+              date: s.today,
+              done: true,
+              spent: mins,
+              feedback,
+            });
+            if (v) {
+              run(false);
+              notify("Review recorded", () =>
+                api("tick", {
+                  ...review,
+                  done: false,
+                  feedback: review.feedback || "",
+                  spent: review.spent ?? review.min,
+                  date: s.today,
+                }),
+              );
+            }
+            return;
+          }
           const v = await api("solve", {
             id: x.id,
-            spent: running ? Math.max(1, Math.ceil(seconds / 60)) : spent,
+            spent: mins,
             feedback,
           });
           if (v) {
@@ -527,8 +568,65 @@ export function LogPractice({ s, x, api, notify }) {
         }}
       >
         <Check />
-        Log solve
+        {review ? "Log review" : "Log solve"}
       </button>
     </div>
+  );
+}
+export function Upsolving({ s, api, link }) {
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const matches = needle
+    ? catalog
+        .filter(
+          (x) =>
+            !s.practice[x.id] &&
+            [x.title, x.id, x.p, topics[x.t][0]]
+              .join(" ")
+              .toLowerCase()
+              .includes(needle),
+        )
+        .slice(0, 8)
+    : [];
+  return (
+    <section>
+      <h2>Upsolving</h2>
+      <label>
+        Add an unsolved problem
+        <input
+          type="search"
+          value={q}
+          placeholder="Search catalog by title, topic or platform"
+          onChange={(e) => setQ(e.target.value)}
+        />
+      </label>
+      {matches.map((x) => (
+        <div key={x.id} className="row">
+          <span className="grow">
+            {x.p} · {x.title}
+          </span>
+          <button
+            onClick={() => {
+              api("practice", { id: x.id, value: "queued" });
+              setQ("");
+            }}
+          >
+            <Plus /> Add
+          </button>
+        </div>
+      ))}
+      {needle && !matches.length && <p>No matching problems found.</p>}
+      {Object.keys(s.practice).map(
+        (id) =>
+          problems.has(id) && (
+            <div key={id} className="row">
+              {link(problems.get(id))}
+              <button onClick={() => api("practice", { id, value: "" })}>
+                Remove
+              </button>
+            </div>
+          ),
+      )}
+    </section>
   );
 }

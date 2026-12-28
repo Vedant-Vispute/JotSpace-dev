@@ -33,6 +33,7 @@ const labels = [
   "Heaps",
   "Recursion",
   "Window",
+  "Complexity",
 ];
 const fmt = (day, options) =>
   new Date(day + "T12:00:00").toLocaleDateString("en-IN", options);

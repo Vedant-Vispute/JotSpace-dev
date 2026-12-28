@@ -154,6 +154,20 @@ export function plan(s, start, n = 14) {
     solves = topics.map(() => 0),
     extra = topics.map(() => 0);
   const reviews = new Map<string, any>();
+  const allowedPlatforms = new Set([
+    c.platform,
+    ...goals
+      .map((g) => g.platform)
+      .filter((p) => p === "LeetCode" || p === "Codeforces"),
+  ]);
+  const otherPlatform =
+    c.platform === "LeetCode"
+      ? allowedPlatforms.has("Codeforces")
+        ? "Codeforces"
+        : ""
+      : allowedPlatforms.has("LeetCode")
+        ? "LeetCode"
+        : "";
   const record = (d, items) => {
     let practiced = new Set<number>();
     for (const x of items) {
@@ -164,7 +178,7 @@ export function plan(s, start, n = 14) {
       }
       const key = x.id.replace("review-", ""),
         p = problems.get(key);
-      if (!p || p.p !== c.platform) continue;
+      if (!p || !allowedPlatforms.has(p.p)) continue;
       if (x.id === key) {
         practiced.add(x.t);
         solves[x.t]++;
@@ -209,6 +223,18 @@ export function plan(s, start, n = 14) {
             (c.preferred.indexOf(b.id) + 1 || 9999),
       ),
   );
+  const secondaryLists = otherPlatform
+    ? topics.map((_, t) =>
+        catalog
+          .filter((x) => x.t === t && x.p === otherPlatform && !done.has(x.id))
+          .sort(
+            (a, b) =>
+              rank(a) - rank(b) ||
+              (c.preferred.indexOf(a.id) + 1 || 9999) -
+                (c.preferred.indexOf(b.id) + 1 || 9999),
+          ),
+      )
+    : null;
   const lessonId = (t) =>
     "lesson" + t + (c.focus === t ? "-" + (c.repeat || 0) : "");
   const floor = (t) =>
@@ -293,13 +319,23 @@ export function plan(s, start, n = 14) {
                 4,
                 1 + Math.floor(sessions[t] / 2) + (c.minutes >= 120 ? 1 : 0),
               );
-        while (list.length && count < cap) {
-          const x = list[0];
+        const secondaryActive =
+          !!otherPlatform &&
+          goals.some((g) => g.platform === otherPlatform && g.deadline >= d);
+        const secondary = secondaryActive ? secondaryLists![t] : [];
+        while ((list.length || secondary.length) && count < cap) {
+          const useSecondary =
+            secondary.length > 0 &&
+            (!list.length ||
+              count === 1 ||
+              (count === 0 && practicedDays % 3 === 2));
+          const pool = useSecondary ? secondary : list;
+          const x = pool[0];
           const min = cost(x, c.minutes);
           if (left < min) break;
           items.push({ id: x.id, t, title: x.title, min });
           left -= min;
-          list.shift();
+          pool.shift();
           count++;
         }
       }

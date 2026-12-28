@@ -1,4 +1,5 @@
 import { Theory } from "./Theory";
+import { topicPatterns } from "./Patterns";
 import React, { useEffect, useState } from "react";
 import { topics, prerequisites } from "./topics.ts";
 import {
@@ -294,6 +295,7 @@ export function LearnDesk({
             "Lecture",
             "Theory",
             "Examples",
+            "Patterns",
             ...([4, 10].includes(topic) ? ["Lab"] : []),
           ].map((x) => (
             <button key={x} aria-pressed={tab === x} onClick={() => T(x)}>
@@ -302,6 +304,26 @@ export function LearnDesk({
           ))}
         </div>
         {tab === "Theory" && <Theory topic={topic} key={topic} />}
+        {tab === "Patterns" && (
+          <div className="patternsList">
+            <p>
+              Core problem-solving patterns for {t[0].toLowerCase()}. Recognize
+              the cue, protect the invariant, then practice.
+            </p>
+            {(topicPatterns[topic] || []).map((p) => (
+              <div key={p.name} className="callout">
+                <h3>{p.name}</h3>
+                <p>
+                  <b>When to spot it:</b> {p.cue}
+                </p>
+                <p>
+                  <b>Key invariant:</b> {p.invariant}
+                </p>
+                <CodePanel lang="C++">{p.cpp}</CodePanel>
+              </div>
+            ))}
+          </div>
+        )}
         {tab === "Examples" && (
           <>
             {topic === 0 && <p>{runHelp[c.lang]}</p>}
@@ -380,13 +402,16 @@ export function HistoryBars({ s }) {
   const [span, N] = useState(7);
   const rows = Array.from({ length: span }, (_, i) => {
     const d = add(s.today, i + 1 - span),
-      day = s.days.find((x) => x.date === d);
+      day = s.days.find((x) => x.date === d),
+      extra = Object.values(s.independent || {})
+        .filter((x: any) => x.date === d)
+        .reduce((n: number, x: any) => n + (x.spent || 0), 0);
     return {
       d,
       min:
-        day?.items
+        (day?.items
           .filter((x) => x.done)
-          .reduce((n, x) => n + (x.spent ?? x.min), 0) || 0,
+          .reduce((n, x) => n + (x.spent ?? x.min), 0) || 0) + extra,
     };
   });
   const peak = Math.max(1, ...rows.map((x) => x.min));
@@ -400,7 +425,7 @@ export function HistoryBars({ s }) {
           </button>
         ))}
       </div>
-      <p>{rows.reduce((n, x) => n + x.min, 0)} min on scheduled tasks</p>
+      <p>{rows.reduce((n, x) => n + x.min, 0)} min logged</p>
       <svg
         className="activityLine"
         viewBox="0 0 300 85"

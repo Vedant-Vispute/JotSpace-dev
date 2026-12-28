@@ -1,5 +1,6 @@
 import { challenges } from "./Challenges";
-import React, { useState } from "react";
+import { cppMastery } from "./Patterns";
+import React, { useState, useEffect } from "react";
 import { languages } from "./languages";
 import { Lecture } from "./Lecture";
 import { CodePanel } from "./CodePanel";
@@ -346,14 +347,34 @@ const harder = [
     "Keep two distinct maxima. Test duplicates, negative numbers and all-equal inputs.",
   ],
 ];
-export function Foundations({ c, s, api }) {
-  const [lang, L] = useState(c.lang),
-    [stop, B] = useState(+localStorage.getItem("stop" + lang) || 2),
-    [i, I] = useState(0),
-    [tab, T] = useState("Lecture"),
-    [diff, D] = useState("Easy"),
+export function Foundations({ c, s, api, initial = null }) {
+  const [lang, L] = useState(initial?.lang || c.lang),
+    [stop, B] = useState(
+      Math.max(
+        +localStorage.getItem("stop" + (initial?.lang || c.lang)) || 2,
+        initial ? end.findIndex((x) => x > initial.i) + 1 : 1,
+      ),
+    ),
+    [i, I] = useState(initial?.i ?? 0),
+    [tab, T] = useState(initial ? "Practice" : "Lecture"),
+    [diff, D] = useState(initial?.diff || "Easy"),
     [answer, A] = useState(""),
     [result, R] = useState("");
+  useEffect(() => {
+    if (!initial) return;
+    L(initial.lang);
+    B((prev) =>
+      Math.max(
+        +localStorage.getItem("stop" + initial.lang) || prev || 2,
+        end.findIndex((x) => x > initial.i) + 1,
+      ),
+    );
+    I(initial.i);
+    D(initial.diff || "Easy");
+    T("Practice");
+    A("");
+    R("");
+  }, [initial]);
   const [title, why, code, out, question, extra, solution] = unit(lang, i);
   const id = "language-" + languages.indexOf(lang) + "-" + i,
     done = s.notes[id] === "complete";
@@ -447,13 +468,36 @@ export function Foundations({ c, s, api }) {
           <h2>{title}</h2>
         </div>
         <div className="lessonTabs">
-          {["Lecture", "Theory", "Examples", "Practice"].map((x) => (
+          {[
+            "Lecture",
+            "Theory",
+            "Examples",
+            "Practice",
+            ...(lang === "C++" ? ["CP & STL"] : []),
+          ].map((x) => (
             <button key={x} aria-pressed={x === tab} onClick={() => T(x)}>
               {x}
             </button>
           ))}
         </div>
-        {tab === "Lecture" ? (
+        {tab === "CP & STL" ? (
+          <div className="patternsList">
+            <p>
+              Essential C++17 STL idioms and competitive programming pitfalls
+              for Codeforces and timed contests.
+            </p>
+            {cppMastery.map((m) => (
+              <div key={m.title} className="callout">
+                <h3>{m.title}</h3>
+                <p>{m.summary}</p>
+                <CodePanel lang="C++">{m.code}</CodePanel>
+                <p>
+                  <b>Watch out:</b> {m.pitfall}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : tab === "Lecture" ? (
           <Lecture i={i} c={c} subject={lang} />
         ) : tab === "Theory" ? (
           <>

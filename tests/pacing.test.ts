@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { defaults, plan, workload, addMonths, problems } from "../engine.ts";
+import { topicPatterns, offlineHint, cppMastery } from "../Patterns.ts";
+import { topics } from "../topics.ts";
 const today = "2027-01-01";
 const config = {
   ...defaults,
@@ -60,4 +62,41 @@ test("independent solves respect subsequent recall dates", () => {
     path.find((d) => d.items.some((i) => i.id === "review-" + id))?.date,
     "2027-01-05",
   );
+});
+test("secondary platform goals interleave problems from both platforms", () => {
+  const mixed = plan(
+    {
+      ...s,
+      config: {
+        ...config,
+        platform: "Codeforces",
+        goals: [
+          {
+            platform: "LeetCode",
+            kind: "Problems",
+            target: 50,
+            deadline: "2027-05-01",
+          },
+        ],
+      },
+    },
+    today,
+    21,
+  );
+  const platforms = new Set(
+    mixed
+      .flatMap((d) => d.items)
+      .map((x) => problems.get(x.id)?.p)
+      .filter(Boolean),
+  );
+  assert.ok(platforms.has("Codeforces") && platforms.has("LeetCode"));
+});
+test("every topic has sub-patterns, offline hints, and C++ CP mastery modules", () => {
+  assert.equal(topicPatterns.length, topics.length);
+  for (let i = 0; i < topics.length; i++) {
+    assert.ok(topicPatterns[i].length >= 2);
+    const hint = offlineHint(i, "1500");
+    assert.ok(hint.pattern.length > 10 && hint.checklist.length > 10);
+  }
+  assert.ok(cppMastery.length >= 6);
 });

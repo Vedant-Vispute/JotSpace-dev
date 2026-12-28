@@ -249,8 +249,9 @@ export function GoalEditor({ c, change, s, editing }) {
     </>
   );
 }
-export function GoalList({ s, c, contests = false }) {
+export function GoalList({ s, c, contests = false, onManual = null }) {
   const rows = allGoals(c)
+    .map((g, idx) => ({ ...g, goalIndex: idx - 1 }))
     .filter((g) => !contests || g.kind === "Contest")
     .sort((a, b) => a.deadline.localeCompare(b.deadline));
   return (
@@ -304,6 +305,29 @@ export function GoalList({ s, c, contests = false }) {
                   ? "Today"
                   : "Date passed"}
             </small>
+            {!synced && g.target > 0 && g.goalIndex >= 0 && onManual && (
+              <form
+                className="wrap"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const v = Number(new FormData(e.currentTarget).get("manual"));
+                  if (Number.isInteger(v) && v >= 0 && v <= 1000000)
+                    onManual(g.goalIndex, v);
+                }}
+              >
+                <input
+                  name="manual"
+                  type="number"
+                  min={0}
+                  max={1000000}
+                  defaultValue={g.manual ?? ""}
+                  aria-label={"Update " + g.platform + " progress"}
+                  placeholder="Current"
+                  style={{ width: "6.5rem" }}
+                />
+                <button type="submit">Update</button>
+              </form>
+            )}
           </div>
         );
       })}

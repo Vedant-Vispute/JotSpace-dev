@@ -218,6 +218,12 @@ async function action(b) {
       history: [...(old.history || []), [today, rating]],
     };
   }
+  if (b.op === "goalManual" && s.config?.goals) {
+    const index = z.int().min(0).max(30).parse(b.index);
+    const val = z.int().min(0).max(1000000).parse(b.manual);
+    if (!s.config.goals[index]) throw Error();
+    s.config.goals[index].manual = val;
+  }
   if (b.op === "zone") {
     const local = date(b.zone);
     if (local < today) throw Error();

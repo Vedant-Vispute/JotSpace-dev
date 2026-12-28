@@ -34,3 +34,4 @@ nsis:
   deleteAppDataOnUninstall: false
   runAfterFinish: true
   differentialPackage: false
+  include: desktop/installer.nsh
