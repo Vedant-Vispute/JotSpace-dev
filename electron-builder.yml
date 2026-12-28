@@ -1,0 +1,36 @@
+appId: dev.jotspace.app
+productName: JotSpace
+directories:
+  output: release
+asar: true
+npmRebuild: false
+files:
+  - dist/**/*
+  - desktop/main.cjs
+  - desktop/updates.cjs
+  - desktop/preload.cjs
+  - desktop/backend.cjs
+  - desktop/icon.ico
+  - prompts/plan-v1.txt
+  - LICENSE
+  - "!**/.local/**"
+publish:
+  provider: github
+  owner: Vedant-Vispute
+  repo: JotSpace-dev
+  releaseType: release
+win:
+  icon: desktop/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: JotSpace-Setup-${version}.exe
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: JotSpace
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  differentialPackage: false

@@ -1,0 +1,60 @@
+.topUpdate {
+  position: relative;
+  border: 0;
+  box-shadow: none;
+  padding: 6px;
+  min-width: 36px;
+}
+.topUpdate i {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: var(--blue);
+  height: 8px;
+  width: 8px;
+  border-radius: 100%;
+}
+dialog.updateBox {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(460px, 90vw);
+  padding: 24px;
+  box-shadow: 0 25px 75px #10142b29;
+  margin: auto;
+}
+dialog.updateBox::backdrop {
+  background: #10142b73;
+}
+.updateHeading,
+.updateState {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.updateHeading h2 {
+  margin: 0 0 5px;
+}
+.updateState {
+  margin: 20px 0;
+  font-size: 15px;
+}
+.updateBox .wrap {
+  flex-wrap: wrap;
+}
+.updateBox a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+.updateBox progress {
+  width: 100%;
+  accent-color: var(--cobalt);
+}
+@media (max-width: 1320px) {
+  header.signed .headStat {
+    display: none;
+  }
+}

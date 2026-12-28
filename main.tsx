@@ -1,3 +1,4 @@
+import { DesktopUpdates } from "./DesktopUpdates";
 import { Focus, Tools } from "./Chrome";
 import { Lecture } from "./Lecture";
 import { Foundations } from "./Foundations";
@@ -1306,6 +1307,7 @@ function App() {
         ))}
       </div>
       <div className="rail">
+        <DesktopUpdates inline />
         <section>
           <h2>Workspace</h2>
           <div className="wrap">
@@ -1844,6 +1846,7 @@ function App() {
     <>
       <header className={active ? "signed" : ""}>
         {brand}
+        <DesktopUpdates />
         <div className="grow" />
         {active && !editing && <Tools {...{ s, day, go, learn, pages }} />}
         {active && !editing && (

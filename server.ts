@@ -6,8 +6,11 @@ import fs from "node:fs";
 import { z } from "zod";
 import { read, write, key, clear } from "./db.ts";
 import { advance, date, defaults, add, problems } from "./engine.ts";
-const port = Number(process.env.PORT || 4317),
-  host = "127.0.0.1:" + port;
+import pathTools from "node:path";
+const port = Number(process.env.PORT || 4317);
+const root = process.env.JOT_APP_ROOT || process.cwd();
+const base = pathTools.join(root, "dist");
+let host = "127.0.0.1:" + port;
 const fresh = () => ({
   version: 1,
   zone: "Asia/Kolkata",
@@ -270,13 +273,18 @@ async function action(b) {
   write("user", s);
   return { ...s, today: date(s.zone), hasKey: !!key() };
 }
-http
+export const server = http
   .createServer(async (req, res) => {
     const fail = (n = 400) => {
       res.writeHead(n);
       res.end("Request failed");
     };
     if (req.headers.host !== host) return fail(403);
+    if (
+      process.env.JOT_DESKTOP_TOKEN &&
+      req.headers["x-jotspace"] !== process.env.JOT_DESKTOP_TOKEN
+    )
+      return fail(403);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader(
       "Content-Security-Policy",
@@ -312,7 +320,7 @@ http
       let path = req.url === "/" ? "/index.html" : req.url;
       if (
         !/^\/(assets\/)?[\w.-]+\.(js|css|html|woff2|svg)$/.test(path) ||
-        !fs.existsSync("dist" + path)
+        !fs.existsSync(base + path)
       )
         return fail(404);
       res.setHeader(
@@ -325,9 +333,14 @@ http
           svg: "image/svg+xml",
         }[path.split(".").pop()],
       );
-      fs.createReadStream("dist" + path).pipe(res);
+      fs.createReadStream(base + path).pipe(res);
     } catch {
       fail();
     }
   })
-  .listen(port, "127.0.0.1", () => console.log("JotSpace at http://" + host));
+  .listen(port, "127.0.0.1", () => {
+    const address = server.address();
+    if (address && typeof address !== "string")
+      host = "127.0.0.1:" + address.port;
+    console.log("JotSpace at http://" + host);
+  });

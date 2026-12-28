@@ -1,5 +1,11 @@
 node_modules/
 dist/
+release/
+desktop/backend.cjs
+JotSpace-Setup-*.exe
+*.blockmap
+*.pfx
+*.p12
 .agents/
 .impeccable/
 .local/
