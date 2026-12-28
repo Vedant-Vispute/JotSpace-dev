@@ -8,7 +8,25 @@ Hover or focus a date under Roadmap to expand its topics. Tap a day to pin its a
 
 See [the teaching and design choices for version 3](PRODUCT-V3.md).
 
-## Run locally
+## Install on Windows
+
+Download **JotSpace-Setup-…exe** from the [latest Windows release](https://github.com/Vedant-Vispute/JotSpace-dev/releases/latest). Run it to install for your Windows account and create Start menu and desktop shortcuts. The x64 installer includes the runtime. Windows may show an unknown publisher warning because the installer is unsigned. Compare the SHA-256 value from PowerShell with SHA256SUMS.txt on the same release.
+
+```powershell
+Get-FileHash .\JotSpace-Setup-*.exe -Algorithm SHA256
+```
+
+Open **App updates** in the header or go to **Settings**. Choose **Check for updates**. When a new version is available, save your edits and select **Update and install**. JotSpace checks the download against the release manifest and restarts after installation. Checking alone never installs an update.
+
+Desktop data lives in `%APPDATA%\JotSpace\data` and survives updates and uninstall. The web version uses a separate database. Use a study backup to transfer progress between them. Keep private keys out of backups.
+
+### Publishing desktop updates
+
+Push application changes to main. The Windows release workflow runs type checks and tests, builds the installer, and launches a fresh packaged profile before publishing. Documentation-only pushes are skipped. The patch version is the package.json baseline patch plus the workflow run number. Bump the minor version and reset the baseline patch to zero for a new minor series. Keep the workflow and app ID stable. The app reads the public GitHub Releases feed without a user token.
+
+On Windows with Node.js 24, run `npm ci` and `npm run installer` for a local build in `release/`. Run `node desktop/smoke.cjs` with other JotSpace windows closed to verify startup.
+
+## Run the web version locally
 
 Install Node.js 24. Run these commands in a terminal.
 
@@ -60,7 +78,7 @@ Built-in lessons need no API key. To request alternate resources with a connecte
 
 ## What stays local
 
-The server only listens on 127.0.0.1. The database, response cache, and optional plaintext OpenAI key are under `.local/`. Protect access to this folder. A backup contains personal study data and chat history. Keep it private. It excludes the provider key and cache. Reset clears both. Do not expose the server through a proxy or port forward.
+The server only listens on 127.0.0.1. The database, response cache, and optional plaintext OpenAI key are under `.local/` for the web version and in the desktop data folder for Windows. Protect access to this folder. A backup contains personal study data and chat history. Keep it private. It excludes the provider key and cache. Reset clears both. Do not expose the server through a proxy or port forward.
 
 The client uses the system theme by default. Cycle the monitor, moon and sun control to override it. Study dates start in Asia/Kolkata. Settings changes the time zone. Moving into a previous calendar date is blocked to protect the day lock.
 
