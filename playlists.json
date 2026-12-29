@@ -37,6 +37,350 @@
         "yVdKa8dnKiE",
         "9kdHxplyl5I",
         "FPu9Uld7W-E"
+      ],
+      "chapters": [
+        [
+          [
+            3,
+            "EAR7De6Goz4",
+            "C++ Basics in One Shot"
+          ],
+          [
+            6,
+            "RRVYpIET_RU",
+            "Complete C++ STL"
+          ],
+          [
+            7,
+            "1xNbjMdbjug",
+            "Basic Maths & GCD"
+          ],
+          [
+            265,
+            "Ae_Ag_saG9s",
+            "Divisors & Primes"
+          ],
+          [
+            269,
+            "g5Fuxn_AvSk",
+            "Sieve of Eratosthenes"
+          ]
+        ],
+        [
+          [
+            17,
+            "37E9ckMDdTk",
+            "Arrays Fundamentals"
+          ],
+          [
+            18,
+            "wvcQg43_V8U",
+            "Rotate & Union Arrays"
+          ],
+          [
+            20,
+            "frf7qxiN2qU",
+            "Longest Subarray Sum K"
+          ],
+          [
+            24,
+            "AHZpyENo7k4",
+            "Kadane's Max Subarray"
+          ]
+        ],
+        [
+          [
+            13,
+            "KEs5UyBJ39g",
+            "Hashing & Maps"
+          ],
+          [
+            33,
+            "xvNwoz-ufXA",
+            "Count Subarrays with Sum K"
+          ],
+          [
+            38,
+            "eZr-6p0B7ME",
+            "Subarrays with XOR K"
+          ]
+        ],
+        [
+          [
+            21,
+            "UXDSeD9mN-k",
+            "Two Sum & Pair Pointers"
+          ],
+          [
+            22,
+            "tp8JIuCXBaU",
+            "Sort 0s, 1s & 2s"
+          ],
+          [
+            36,
+            "DhFh8Kw7ymk",
+            "3Sum Optimal"
+          ]
+        ],
+        [
+          [
+            45,
+            "MHf6awe89xw",
+            "Binary Search Intro"
+          ],
+          [
+            46,
+            "6zhGS79oQ4k",
+            "Lower & Upper Bound"
+          ],
+          [
+            48,
+            "5qGrJbHhqFs",
+            "Rotated Sorted Array"
+          ],
+          [
+            56,
+            "qyfekrNni90",
+            "Binary Search on Answer"
+          ],
+          [
+            61,
+            "R_Mfw4ew-Vo",
+            "Aggressive Cows (Min-Max)"
+          ]
+        ],
+        [
+          [
+            297,
+            "tqQ5fTamIN4",
+            "Stacks & Queues Intro"
+          ],
+          [
+            298,
+            "xwjS0iZhw4I",
+            "Balanced Parentheses"
+          ],
+          [
+            301,
+            "e7XQLtOQM3I",
+            "Next Greater (Monotonic Stack)"
+          ],
+          [
+            308,
+            "Bzat9vgD0fs",
+            "Largest Rectangle in Histogram"
+          ]
+        ],
+        [
+          [
+            73,
+            "_ANrF3FJm7I",
+            "Binary Trees Intro"
+          ],
+          [
+            80,
+            "EoAsWbO7sqg",
+            "Level-Order BFS"
+          ],
+          [
+            87,
+            "Yt50Jfbd8Po",
+            "Height & Balanced Tree"
+          ],
+          [
+            99,
+            "_-QHfMDde90",
+            "Lowest Common Ancestor (LCA)"
+          ]
+        ],
+        [
+          [
+            126,
+            "M3_pLsDdeuU",
+            "Graph Representation"
+          ],
+          [
+            130,
+            "-tgVpUgsQ5k",
+            "BFS Traversal"
+          ],
+          [
+            131,
+            "Qzf1a--rhp8",
+            "DFS Traversal"
+          ],
+          [
+            146,
+            "5lZ0iJMrUMk",
+            "Topological Sort"
+          ],
+          [
+            157,
+            "V6H1qAeB-l4",
+            "Dijkstra Shortest Path"
+          ],
+          [
+            171,
+            "aBxjDBC4M1U",
+            "Disjoint Set (DSU)"
+          ]
+        ],
+        [
+          [
+            182,
+            "tyB0ztf0DNY",
+            "Memoization & Tabulation"
+          ],
+          [
+            184,
+            "EgG3jsGoPvQ",
+            "1D DP Recurrences"
+          ],
+          [
+            189,
+            "sdE0A2Oxofw",
+            "2D Grid DP"
+          ],
+          [
+            200,
+            "GqOmJHQZivw",
+            "0/1 Knapsack"
+          ],
+          [
+            206,
+            "NPZn9jBrX8U",
+            "DP on Strings (LCS)"
+          ],
+          [
+            221,
+            "ekcwMsSIzVc",
+            "Longest Increasing Subsequence"
+          ]
+        ],
+        [
+          [
+            284,
+            "DIX2p7vb9co",
+            "Greedy Fundamentals"
+          ],
+          [
+            287,
+            "tZAa_jJ3SwQ",
+            "Jump Game Reachability"
+          ],
+          [
+            290,
+            "mKfhTotEguk",
+            "Interval Scheduling (N Meetings)"
+          ],
+          [
+            291,
+            "HDHQ8lAWakY",
+            "Non-Overlapping Intervals"
+          ]
+        ],
+        [
+          [
+            14,
+            "HGk_ypEuS24",
+            "Selection, Bubble & Insertion Sort"
+          ],
+          [
+            15,
+            "ogjf7ORKfd8",
+            "Merge Sort"
+          ],
+          [
+            16,
+            "WIrA4YexLRQ",
+            "Quick Sort"
+          ]
+        ],
+        [
+          [
+            237,
+            "Nq7ok-OyEpg",
+            "Linked List Traversal"
+          ],
+          [
+            245,
+            "D2vI2DNJGd8",
+            "Reverse a Linked List"
+          ],
+          [
+            249,
+            "7LjQ57RqgEc",
+            "Middle & Fast/Slow Pointers"
+          ],
+          [
+            250,
+            "wiOo4DC5GGA",
+            "Cycle Detection"
+          ]
+        ],
+        [
+          [
+            6,
+            "RRVYpIET_RU",
+            "Priority Queue in C++ STL"
+          ],
+          [
+            64,
+            "kMSBvlZ-_HA",
+            "Heap + Binary Search (Gas Stations)"
+          ],
+          [
+            261,
+            "1zktEppsdig",
+            "Merge K Sorted Lists (Min-Heap)"
+          ]
+        ],
+        [
+          [
+            8,
+            "yVdKa8dnKiE",
+            "Recursion Tree & Stack"
+          ],
+          [
+            10,
+            "69ZCDFy-OUo",
+            "Parameterized & Functional Recursion"
+          ],
+          [
+            12,
+            "kvRjNm4rVBE",
+            "Multiple Recursion Calls & Subsets"
+          ]
+        ],
+        [
+          [
+            272,
+            "9kdHxplyl5I",
+            "Sliding Window Templates"
+          ],
+          [
+            274,
+            "-zSxTJkcdAo",
+            "Longest Unique Substring"
+          ],
+          [
+            277,
+            "teM9ZsVRQyc",
+            "At Most K Distinct"
+          ],
+          [
+            312,
+            "NwBvene4Imo",
+            "Sliding Window Maximum (Deque)"
+          ]
+        ],
+        [
+          [
+            4,
+            "FPu9Uld7W-E",
+            "Time & Space Complexity (Avoid TLE)"
+          ]
+        ]
       ]
     },
     {
@@ -76,6 +420,295 @@
         "_-2u4EPHD88",
         "_gJ3to4RyeQ",
         "QovOdd80A4s"
+      ],
+      "chapters": [
+        [
+          [
+            2,
+            "t6zLJOCVqD0",
+            "First C++ Program & Types"
+          ],
+          [
+            3,
+            "WR31ByTzAVQ",
+            "Conditionals & While Loops"
+          ],
+          [
+            5,
+            "yjdQHb2elqI",
+            "Bitwise Operators & For Loops"
+          ],
+          [
+            8,
+            "8nNqk2NPbRA",
+            "Switch & Functions"
+          ]
+        ],
+        [
+          [
+            9,
+            "sNrLlmOIn-c",
+            "Arrays in C++"
+          ],
+          [
+            10,
+            "oVa8DfUDKTw",
+            "Array Problem Solving"
+          ],
+          [
+            24,
+            "Wdjr6uoZ0e0",
+            "Char Arrays & Strings"
+          ],
+          [
+            26,
+            "KdePjukNs98",
+            "Maths: Sieve, GCD & Modulo"
+          ]
+        ],
+        [
+          [
+            85,
+            "7mUKGHznpfg",
+            "Hashmaps, Buckets & Complexity"
+          ]
+        ],
+        [
+          [
+            21,
+            "MPvr-LmaZmA",
+            "Two-Pointer Array Merging"
+          ],
+          [
+            22,
+            "Z7_nMTHROZo",
+            "Rotate & Array Sum Pointers"
+          ]
+        ],
+        [
+          [
+            12,
+            "YJeoQBevNVo",
+            "Binary Search Theory & Code"
+          ],
+          [
+            13,
+            "zD2Jg3alZV8",
+            "First/Last Occurrence & Peak"
+          ],
+          [
+            14,
+            "6z2HK4o8qcU",
+            "Pivot & Rotated Search"
+          ],
+          [
+            15,
+            "YTTdLgyqOLY",
+            "Book Allocation & Aggressive Cows"
+          ]
+        ],
+        [
+          [
+            59,
+            "_6COl6V6mng",
+            "Stacks Theory & STL"
+          ],
+          [
+            60,
+            "BmZnJehDzyU",
+            "Stack Problem Solving"
+          ],
+          [
+            61,
+            "lJLcqDsmYfg",
+            "Largest Histogram (Monotonic Stack)"
+          ],
+          [
+            65,
+            "W7uB9-TKfTg",
+            "Queues & Deque STL"
+          ]
+        ],
+        [
+          [
+            67,
+            "5NiXlPrLslg",
+            "Binary Trees & Traversals"
+          ],
+          [
+            69,
+            "nHMQ33LZ6oA",
+            "Height & Diameter"
+          ],
+          [
+            70,
+            "s1d8UGDCCN8",
+            "LCA & Boundary Views"
+          ],
+          [
+            75,
+            "UeRUKRJvPa4",
+            "Binary Search Trees"
+          ]
+        ],
+        [
+          [
+            93,
+            "EaK6aslcC5g",
+            "Graph Adjacency Lists"
+          ],
+          [
+            94,
+            "b5kij1Akf9I",
+            "BFS Traversal"
+          ],
+          [
+            95,
+            "aJa3U-hydXc",
+            "DFS Traversal"
+          ],
+          [
+            98,
+            "T_boOrr0rvk",
+            "Topological Sort"
+          ],
+          [
+            104,
+            "dVUR3Rm6biE",
+            "Dijkstra Shortest Path"
+          ],
+          [
+            106,
+            "KxLtIrCyXwE",
+            "DSU & Kruskal MST"
+          ]
+        ],
+        [
+          [
+            111,
+            "PGsgv6nXhLw",
+            "DP Memoization & Tabulation"
+          ],
+          [
+            113,
+            "A3FHNCAkhxE",
+            "1D DP: Minimum Coins"
+          ],
+          [
+            119,
+            "xdPv2SZJLVI",
+            "2D DP: 0/1 Knapsack"
+          ],
+          [
+            128,
+            "MYHajVcnXSA",
+            "LIS in O(n log n)"
+          ],
+          [
+            144,
+            "y1b8pObvndA",
+            "DP on Strings: LCS"
+          ]
+        ],
+        [
+          [
+            149,
+            "HZOUwKCKF5o",
+            "Greedy Algorithms & Interval Scheduling"
+          ]
+        ],
+        [
+          [
+            16,
+            "UdO2NeHB46c",
+            "Selection Sort"
+          ],
+          [
+            18,
+            "zOhUavxlzw4",
+            "Bubble Sort"
+          ],
+          [
+            19,
+            "7kIVfVY6Axk",
+            "Insertion Sort"
+          ],
+          [
+            20,
+            "WgMPrLX-zsA",
+            "C++ STL Overview"
+          ]
+        ],
+        [
+          [
+            48,
+            "q8gdBn9RPeI",
+            "Singly & Doubly Linked Lists"
+          ],
+          [
+            49,
+            "vqS1nVQdCJM",
+            "Reverse & Middle of List"
+          ],
+          [
+            52,
+            "VxOFflTXlXo",
+            "Floyd Cycle Detection"
+          ]
+        ],
+        [
+          [
+            80,
+            "NKJnHewiGdc",
+            "Heaps & Priority Queue STL"
+          ],
+          [
+            81,
+            "_9F2VgZcvdw",
+            "K-th Smallest & Heap Patterns"
+          ],
+          [
+            83,
+            "eccAKrmffh8",
+            "Merge K Sorted Structures"
+          ]
+        ],
+        [
+          [
+            34,
+            "_-2u4EPHD88",
+            "Recursion Fundamentals"
+          ],
+          [
+            38,
+            "cdHEpbBVjRM",
+            "Merge Sort via Recursion"
+          ],
+          [
+            41,
+            "V0IgCltYgg4",
+            "Subsets & Subsequences"
+          ],
+          [
+            91,
+            "9wEwqNdOAVQ",
+            "N-Queens Backtracking"
+          ]
+        ],
+        [
+          [
+            66,
+            "_gJ3to4RyeQ",
+            "Fixed & Deque Sliding Windows"
+          ]
+        ],
+        [
+          [
+            11,
+            "QovOdd80A4s",
+            "Time & Space Complexity (Avoid TLE)"
+          ]
+        ]
       ]
     }
   ],
@@ -86,27 +719,228 @@
         1,
         2,
         11,
-        20,
+        18,
         26,
         32,
-        44,
+        43,
         47,
-        56,
-        60,
-        52
+        53,
+        59,
+        51
       ],
       "ids": [
         "S3nx34WFXjI",
         "4psGUiKacPQ",
         "kO3eEn_hgQc",
-        "gP22X_ykkxI",
+        "XCxHhfJq1LU",
         "6SnxFx9aRps",
         "QFrJQq6Iox8",
-        "ao0I1ViVV6U",
+        "sHD7r6HWFc4",
         "slzcWKWCMBg",
-        "_8H2n0nDfd4",
-        "5HYIFFuGcvk",
-        "spZd2rNtze8"
+        "ObUUe9ujYoY",
+        "5_GQw06deQg",
+        "udiq6hVvZ1Y"
+      ],
+      "chapters": [
+        [
+          [
+            1,
+            "S3nx34WFXjI",
+            "C++ Setup & First Program"
+          ],
+          [
+            8,
+            "imiIhu9u670",
+            "Console Input & Output"
+          ]
+        ],
+        [
+          [
+            2,
+            "4psGUiKacPQ",
+            "Variables & Data Types"
+          ],
+          [
+            6,
+            "6am27D60i84",
+            "Arithmetic Operators"
+          ],
+          [
+            7,
+            "Fj9HjbqHto8",
+            "Type Conversion"
+          ]
+        ],
+        [
+          [
+            11,
+            "kO3eEn_hgQc",
+            "If Statements"
+          ],
+          [
+            12,
+            "Bx9b12FCF5o",
+            "Switch"
+          ],
+          [
+            14,
+            "dWsjatPhWHQ",
+            "Ternary & Logical Operators"
+          ]
+        ],
+        [
+          [
+            18,
+            "XCxHhfJq1LU",
+            "While Loops"
+          ],
+          [
+            20,
+            "gP22X_ykkxI",
+            "For Loops"
+          ],
+          [
+            21,
+            "D2aQITtBhMM",
+            "Break, Continue & Nested Loops"
+          ]
+        ],
+        [
+          [
+            26,
+            "6SnxFx9aRps",
+            "Functions"
+          ],
+          [
+            27,
+            "d89IvsCh__E",
+            "Return Values"
+          ],
+          [
+            29,
+            "Q7ZFHAO-oxI",
+            "Variable Scope"
+          ]
+        ],
+        [
+          [
+            32,
+            "QFrJQq6Iox8",
+            "Arrays"
+          ],
+          [
+            35,
+            "qnEUB25TRaY",
+            "Range-Based For Loops"
+          ],
+          [
+            38,
+            "kOEOqehNCQg",
+            "Sorting Arrays"
+          ],
+          [
+            41,
+            "fINt-nzR-o8",
+            "2D Arrays"
+          ]
+        ],
+        [
+          [
+            43,
+            "sHD7r6HWFc4",
+            "Memory Addresses"
+          ],
+          [
+            44,
+            "ao0I1ViVV6U",
+            "Pass by Value vs Reference"
+          ],
+          [
+            45,
+            "5wDXnZ2vOGY",
+            "Const Parameters"
+          ]
+        ],
+        [
+          [
+            47,
+            "slzcWKWCMBg",
+            "Pointers"
+          ],
+          [
+            48,
+            "yKT_Rwx4lsQ",
+            "Null Pointers"
+          ],
+          [
+            50,
+            "fc19HhHKtrA",
+            "Dynamic Memory"
+          ]
+        ],
+        [
+          [
+            53,
+            "ObUUe9ujYoY",
+            "Structs"
+          ],
+          [
+            56,
+            "_8H2n0nDfd4",
+            "Classes & Objects"
+          ],
+          [
+            57,
+            "5z3KEX9AZEQ",
+            "Constructors"
+          ]
+        ],
+        [
+          [
+            59,
+            "5_GQw06deQg",
+            "Encapsulation"
+          ],
+          [
+            60,
+            "5HYIFFuGcvk",
+            "Inheritance & Polymorphism"
+          ]
+        ],
+        [
+          [
+            51,
+            "udiq6hVvZ1Y",
+            "Recursion"
+          ],
+          [
+            52,
+            "spZd2rNtze8",
+            "Function Templates"
+          ]
+        ]
+      ],
+      "stl": [
+        [
+          38,
+          "kOEOqehNCQg",
+          "Sorting Arrays"
+        ],
+        [
+          41,
+          "fINt-nzR-o8",
+          "2D Grids"
+        ],
+        [
+          50,
+          "fc19HhHKtrA",
+          "Dynamic Memory"
+        ],
+        [
+          52,
+          "spZd2rNtze8",
+          "Function Templates"
+        ]
       ]
     },
     {
@@ -121,8 +955,8 @@
         16,
         12,
         21,
-        36,
-        64
+        54,
+        63
       ],
       "ids": [
         "j8nAHeVKL08",
@@ -134,8 +968,194 @@
         "oQbyN-vDghA",
         "EvYmTCx9BFs",
         "tL8vnfFFzVQ",
-        "RO1ZYW9NAzg",
-        "SuiGXMqGKak"
+        "B-WWdC-H0zw",
+        "kKJeekDKU30"
+      ],
+      "chapters": [
+        [
+          [
+            1,
+            "j8nAHeVKL08",
+            "C++ Setup & g++"
+          ],
+          [
+            2,
+            "oW2r0r_i5Ps",
+            "Program Structure"
+          ],
+          [
+            5,
+            "J05uoTbGOvQ",
+            "Basic Input & Output"
+          ]
+        ],
+        [
+          [
+            3,
+            "jigb6W35zHc",
+            "Variables & Comments"
+          ],
+          [
+            4,
+            "JrnQ-915czY",
+            "Scope & Data Types"
+          ],
+          [
+            6,
+            "7D5A5ZMKRWw",
+            "Headers & Operators"
+          ]
+        ],
+        [
+          [
+            9,
+            "AY96XFqb934",
+            "If-Else & Switch Control Flow"
+          ]
+        ],
+        [
+          [
+            10,
+            "a7dfSBrTZtE",
+            "For, While & Do-While Loops"
+          ],
+          [
+            11,
+            "DJh5NfK7h-U",
+            "Break & Continue"
+          ]
+        ],
+        [
+          [
+            15,
+            "RFLFX1boGwo",
+            "Functions & Prototypes"
+          ],
+          [
+            18,
+            "JRKs3s15Kjc",
+            "Recursion"
+          ],
+          [
+            19,
+            "8qZb09suSHY",
+            "Function Overloading"
+          ]
+        ],
+        [
+          [
+            13,
+            "ePJxpxsnkGw",
+            "Arrays & Pointer Math"
+          ],
+          [
+            71,
+            "wKDvMcJiEPM",
+            "std::vector in C++ STL"
+          ]
+        ],
+        [
+          [
+            16,
+            "oQbyN-vDghA",
+            "Call by Value vs Reference"
+          ],
+          [
+            17,
+            "oVvvwEx-gBw",
+            "Default & Const Reference Args"
+          ]
+        ],
+        [
+          [
+            12,
+            "EvYmTCx9BFs",
+            "Pointers"
+          ],
+          [
+            50,
+            "2Y0b9nFA9s8",
+            "new & delete Lifetime"
+          ],
+          [
+            51,
+            "ANpUQgyRPKk",
+            "Pointers to Objects"
+          ]
+        ],
+        [
+          [
+            21,
+            "tL8vnfFFzVQ",
+            "Classes & Access Modifiers"
+          ],
+          [
+            29,
+            "EEJUPXFKe8Q",
+            "Constructors"
+          ],
+          [
+            35,
+            "rm4tGxWBkqs",
+            "Destructors"
+          ]
+        ],
+        [
+          [
+            54,
+            "B-WWdC-H0zw",
+            "Polymorphism"
+          ],
+          [
+            56,
+            "fB3JHNnlRfI",
+            "Virtual Functions"
+          ],
+          [
+            58,
+            "RBAWWutf0fY",
+            "Pure Virtual & Abstract Classes"
+          ]
+        ],
+        [
+          [
+            63,
+            "kKJeekDKU30",
+            "Templates for Competitive Programming"
+          ],
+          [
+            64,
+            "SuiGXMqGKak",
+            "Writing C++ Templates"
+          ],
+          [
+            67,
+            "YTS0ShpFsrM",
+            "Function Templates"
+          ]
+        ]
+      ],
+      "stl": [
+        [
+          69,
+          "c9iREsYpayk",
+          "STL Overview"
+        ],
+        [
+          71,
+          "wKDvMcJiEPM",
+          "Vector in STL"
+        ],
+        [
+          73,
+          "KwS-Vbsha1k",
+          "Map in STL"
+        ],
+        [
+          74,
+          "g4AQiptpcI8",
+          "Functors & Comparators"
+        ]
       ]
     }
   ],

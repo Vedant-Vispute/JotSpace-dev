@@ -83,6 +83,7 @@ const backup = z.object({
           id: text,
           title: text,
           t: topic,
+          part: z.int().nonnegative().optional(),
           min: z.int().positive(),
           timed: z.boolean().optional(),
           blind: z.boolean().optional(),

@@ -163,8 +163,8 @@ export const prerequisites = [
   [0],
 ];
 export const templates = [
-  [0, 1, 15, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
-  [0, 1, 15, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
+  [0, 1, 15, 10, 2, 4, 3, 13, 11, 5, 14, 6, 12, 7, 8, 9],
+  [0, 1, 15, 10, 4, 3, 13, 11, 5, 14, 6, 12, 2, 7, 8, 9],
 ];
 export const video = (t, lang) =>
   t === 0 && lang === "JavaScript" ? "W6NZfCO5SIk" : topics[t][4];

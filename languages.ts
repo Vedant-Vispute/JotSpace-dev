@@ -9,10 +9,10 @@ export const tracks = [
   "Learn from scratch",
 ] as const;
 export const trackOrder = [
-  [0, 1, 15, 10, 2, 3, 14, 4, 11, 5, 13, 6, 12, 7, 9, 8],
-  [0, 1, 15, 2, 3, 14, 4, 10, 11, 5, 13, 6, 7, 12, 8, 9],
-  [0, 1, 15, 10, 4, 3, 9, 2, 14, 5, 13, 6, 12, 7, 8, 11],
-  [0, 1, 15, 10, 3, 2, 4, 14, 11, 5, 13, 6, 7, 12, 8, 9],
+  [0, 1, 15, 10, 2, 4, 3, 13, 11, 5, 14, 6, 12, 7, 8, 9],
+  [0, 1, 15, 10, 2, 4, 3, 13, 11, 5, 14, 6, 12, 7, 8, 9],
+  [0, 1, 15, 10, 4, 3, 13, 11, 5, 14, 6, 12, 2, 7, 8, 9],
+  [0, 1, 15, 10, 2, 4, 3, 13, 11, 5, 14, 6, 12, 7, 8, 9],
 ];
 const cpp = [
   "int total = 0;\nfor (int x : {1, 2, 3}) {\n    total += x;\n}\ncout << total;",
@@ -125,6 +125,27 @@ export function lesson(i, c, subject = "DSA") {
         ? "CodeHelp · Placement DSA"
         : "Striver · A2Z DSA"
       : (h ? "CodeWithHarry" : "Bro Code") + " · " + subject;
+  const rawChapters = course.chapters?.[i];
+  const chapters = rawChapters
+    ? rawChapters.map(([position, id, title]: [number, string, string]) => ({
+        position,
+        id,
+        title,
+      }))
+    : [
+        {
+          position: course.positions[i],
+          id: course.ids[i],
+          title: "Core lecture",
+        },
+      ];
+  const stlChapters = course.stl
+    ? course.stl.map(([position, id, title]: [number, string, string]) => ({
+        position,
+        id,
+        title,
+      }))
+    : [];
   return {
     id: course.ids[i],
     playlist: course.playlist,
@@ -133,5 +154,7 @@ export function lesson(i, c, subject = "DSA") {
     label: h ? "Hindi / English" : "English",
     backup: courses[subject][1 - h].ids[i],
     backupLabel: h ? "English" : "Hindi / English",
+    chapters,
+    stlChapters,
   };
 }

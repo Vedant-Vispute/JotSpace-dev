@@ -1,4 +1,5 @@
 import catalog from "./catalog.json" with { type: "json" };
+import courses from "./playlists.json" with { type: "json" };
 import { topics, templates, prerequisites } from "./topics.ts";
 export const problems = new Map(catalog.map((x) => [x.id, x]));
 export const add = (d, n) =>
@@ -228,7 +229,13 @@ export function phaseInfo(s) {
   const doneLessons = new Set(
     s.days.flatMap((d) =>
       d.items
-        .filter((x) => x.done && x.id.startsWith("lesson"))
+        .filter(
+          (x) =>
+            x.done &&
+            x.id.startsWith("lesson") &&
+            !/^lesson\d+-p\d+$/.test(x.id) &&
+            !x.id.startsWith("lesson-trace-"),
+        )
         .map((x) => x.t),
     ),
   );
@@ -586,11 +593,35 @@ export function plan(s, start, n = 14) {
         break;
       }
       if (t !== undefined) {
+        const dsaChapters =
+          courses.DSA[Number(c.spoken === "Hindi" || c.spoken === "Hinglish")]
+            ?.chapters?.[t] || [];
         if (fresh) {
           items.push({ id: lessonId(t), t, title: topics[t][0], min: 20 });
           left -= 20;
         }
         const minProblem = lists[t]?.[0] ? cost(lists[t][0], c.minutes) : 30;
+        if (!fresh && !inLadder && dsaChapters.length > 1) {
+          const nextPart = Array.from(
+            { length: dsaChapters.length - 1 },
+            (_, k) => k + 1,
+          ).find((k) => !done.has("lesson" + t + "-p" + k));
+          if (nextPart !== undefined && left >= 15 + minProblem) {
+            items.push({
+              id: "lesson" + t + "-p" + nextPart,
+              t,
+              part: nextPart,
+              title:
+                topics[t][0] +
+                " · Part " +
+                (nextPart + 1) +
+                ": " +
+                dsaChapters[nextPart][2],
+              min: 15,
+            });
+            left -= 15;
+          }
+        }
         if (nextLang !== undefined && left >= 15 + minProblem) {
           items.push({
             id: nextLang === 11 ? "lang-stl" : "lang-" + nextLang,

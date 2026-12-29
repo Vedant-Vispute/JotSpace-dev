@@ -151,6 +151,7 @@ function App() {
   );
   const [langDrill, setLangDrill] = use<any>(null);
   const [revealProblem, setRevealProblem] = use("");
+  const [lecturePart, setLecturePart] = use(0);
   const [hint, H] = use<any>({}),
     [request, R] = use(""),
     [draft, F] = use<any>(null);
@@ -438,6 +439,8 @@ function App() {
       return;
     }
     setCourse("DSA");
+    const pm = /^lesson\d+-p(\d+)$/.exec(x.id);
+    setLecturePart(pm ? Number(pm[1]) : x.part || 0);
     U(x.t);
     I(x);
     go(x.id.startsWith("lesson") ? "Learn" : "Problem");
@@ -872,6 +875,7 @@ function App() {
   );
   const learn = (i) => {
     setCourse("DSA");
+    setLecturePart(0);
     U(i);
     I(null);
     go("Learn");
@@ -1422,7 +1426,9 @@ function App() {
         go,
         tick,
       }}
-      video={<Lecture i={topic} c={c} material={material} />}
+      video={
+        <Lecture i={topic} c={c} part={lecturePart} material={material} />
+      }
     />
   );
 

@@ -1,7 +1,7 @@
 import { challenges } from "./Challenges";
 import { cppMastery } from "./Patterns";
 import React, { useState, useEffect } from "react";
-import { languages } from "./languages";
+import { languages, lesson } from "./languages";
 import { Lecture } from "./Lecture";
 import { CodePanel } from "./CodePanel";
 import { Check, ArrowRight } from "lucide-react";
@@ -493,6 +493,12 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
         </div>
         {tab === "CP & STL" ? (
           <div className="patternsList">
+            <Lecture
+              i={10}
+              c={c}
+              subject="C++"
+              chaptersOverride={lesson(0, c, "C++").stlChapters}
+            />
             <p>
               Master C++17 STL idioms and competitive programming pitfalls, then
               complete the Easy, Medium, and Hard drills for each module.
