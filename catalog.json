@@ -10646,5 +10646,1589 @@
   "difficulty": "Hard",
   "t": 14,
   "url": "https://leetcode.com/problems/max-value-of-equation/"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1475A",
+  "title": "Odd Divisor",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1475/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1374B",
+  "title": "Multiply by 2, divide by 6",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1374/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1850D",
+  "title": "Balanced Round",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1850/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1883B",
+  "title": "Chemistry",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1883/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1878C",
+  "title": "Vasilije in Cacak",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1878/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1807D",
+  "title": "Odd Queries",
+  "difficulty": "900",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1807/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1624B",
+  "title": "Make AP",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1624/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1837B",
+  "title": "Comparison String",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1837/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1875A",
+  "title": "Jellyfish and Undertale",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1875/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1343A",
+  "title": "Candies",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1343/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1855B",
+  "title": "Longest Divisors Interval",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1855/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1559A",
+  "title": "Mocha and Math",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1559/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1675B",
+  "title": "Make It Increasing",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1675/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1904A",
+  "title": "Forked!",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1904/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1537B",
+  "title": "Bad Boy",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1537/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1869A",
+  "title": "Make It Zero",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1869/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1794B",
+  "title": "Not Dividing",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1794/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1679A",
+  "title": "AvtoBus",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1679/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1543A",
+  "title": "Exciting Bets",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1543/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1593B",
+  "title": "Make it Divisible by 25",
+  "difficulty": "900",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1593/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1380A",
+  "title": "Three Indices",
+  "difficulty": "900",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1380/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1828B",
+  "title": "Permutation Swap",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1828/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1607B",
+  "title": "Odd Grasshopper",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1607/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1971C",
+  "title": "Clock and Strings",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1971/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1335B",
+  "title": "Construct the String",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1335/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1471A",
+  "title": "Strange Partition",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1471/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1606A",
+  "title": "AB Balance",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1606/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1726A",
+  "title": "Mainak and Array",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1726/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1985D",
+  "title": "Manhattan Circle",
+  "difficulty": "900",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1985/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1696B",
+  "title": "NIT Destroys the Universe",
+  "difficulty": "900",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1696/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1742C",
+  "title": "Stripes",
+  "difficulty": "900",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1742/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1941C",
+  "title": "Rudolf and the Ugly String",
+  "difficulty": "900",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1941/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1665B",
+  "title": "Array Cloning Technique",
+  "difficulty": "900",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1665/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1462C",
+  "title": "Unique Number",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1462/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1535B",
+  "title": "Array Reodering",
+  "difficulty": "900",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1535/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf2060C",
+  "title": "Game of Mathletes",
+  "difficulty": "900",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/2060/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1374C",
+  "title": "Move Brackets",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1374/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1913B",
+  "title": "Swap and Delete",
+  "difficulty": "1000",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1913/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1791D",
+  "title": "Distinct Split",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1791/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1849B",
+  "title": "Monsters",
+  "difficulty": "1000",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1849/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1859B",
+  "title": "Olya and Game with Arrays",
+  "difficulty": "1000",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1859/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1342A",
+  "title": "Road To Zero",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1342/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1476A",
+  "title": "K-divisible Sum",
+  "difficulty": "1000",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1476/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1474B",
+  "title": "Different Divisors",
+  "difficulty": "1000",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1474/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1312B",
+  "title": "Bogosort",
+  "difficulty": "1000",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1312/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1999B",
+  "title": "Card Game",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1999/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1521A",
+  "title": "Nastia and Nearly Good Numbers",
+  "difficulty": "1000",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1521/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1876A",
+  "title": "Helmets in Night Light",
+  "difficulty": "1000",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1876/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1985C",
+  "title": "Good Prefixes",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1985/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1831B",
+  "title": "Array merging",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1831/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1691B",
+  "title": "Shoe Shuffling",
+  "difficulty": "1000",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1691/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1506C",
+  "title": "Double-ended Strings",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1506/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1353C",
+  "title": "Board Moves",
+  "difficulty": "1000",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1353/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1418A",
+  "title": "Buying Torches",
+  "difficulty": "1000",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1418/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1362A",
+  "title": "Johnny and Ancient Computer",
+  "difficulty": "1000",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1362/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1765M",
+  "title": "Minimum LCM",
+  "difficulty": "1000",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1765/M"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1715B",
+  "title": "Beautiful Array",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1715/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1485A",
+  "title": "Add and Divide",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1485/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1567B",
+  "title": "MEXor Mixup",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1567/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1473B",
+  "title": "String LCM",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1473/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1659A",
+  "title": "Red Versus Blue",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1659/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1941B",
+  "title": "Rudolf and 121",
+  "difficulty": "1000",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1941/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1620B",
+  "title": "Triangles on a Rectangle",
+  "difficulty": "1000",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1620/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1520C",
+  "title": "Not Adjacent Matrix",
+  "difficulty": "1000",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1520/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1632B",
+  "title": "Roof Construction",
+  "difficulty": "1000",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1632/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1411B",
+  "title": "Fair Numbers",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1411/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1704B",
+  "title": "Luke is a Foodie",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1704/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1931C",
+  "title": "Make Equal Again",
+  "difficulty": "1000",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1931/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1725B",
+  "title": "Basketball Together",
+  "difficulty": "1000",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1725/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1916B",
+  "title": "Two Divisors",
+  "difficulty": "1000",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1916/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1327A",
+  "title": "Sum of Odd Integers",
+  "difficulty": "1100",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1327/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1791E",
+  "title": "Negatives and Positives",
+  "difficulty": "1100",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1791/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1669F",
+  "title": "Eating Candies",
+  "difficulty": "1100",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1669/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1914C",
+  "title": "Quests",
+  "difficulty": "1100",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1914/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1899C",
+  "title": "Yarik and Array",
+  "difficulty": "1100",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1899/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1335C",
+  "title": "Two Teams Composing",
+  "difficulty": "1100",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1335/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1360D",
+  "title": "Buying Shovels",
+  "difficulty": "1300",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1360/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1372B",
+  "title": "Omkar and Last Class of Math",
+  "difficulty": "1300",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1372/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1915E",
+  "title": "Romantic Glasses",
+  "difficulty": "1300",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1915/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1538C",
+  "title": "Number of Pairs",
+  "difficulty": "1300",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1538/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1927D",
+  "title": "Find the Different Ones!",
+  "difficulty": "1300",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1927/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1931D",
+  "title": "Divisible Pairs",
+  "difficulty": "1300",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1931/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1703F",
+  "title": "Yet Another Problem About Pairs Satisfying an Inequality",
+  "difficulty": "1300",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1703/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1669H",
+  "title": "Maximal AND",
+  "difficulty": "1300",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1669/H"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1328B",
+  "title": "K-th Beautiful String",
+  "difficulty": "1300",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1328/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1526B",
+  "title": "I Hate 1111",
+  "difficulty": "1400",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1526/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1324D",
+  "title": "Pair of Topics",
+  "difficulty": "1400",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1324/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1350B",
+  "title": "Orac and Models",
+  "difficulty": "1400",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1350/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1919C",
+  "title": "Grouping Increases",
+  "difficulty": "1400",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1919/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1520E",
+  "title": "Arranging The Sheep",
+  "difficulty": "1400",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1520/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1692G",
+  "title": "2^Sort",
+  "difficulty": "1400",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1692/G"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1931E",
+  "title": "Anna and the Valentine's Day Gift",
+  "difficulty": "1400",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1931/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1348B",
+  "title": "Phoenix and Beauty",
+  "difficulty": "1400",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1348/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1370C",
+  "title": "Number Game",
+  "difficulty": "1400",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1370/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1363B",
+  "title": "Subsequence Hate",
+  "difficulty": "1400",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1363/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1907D",
+  "title": "Jumping Through Segments",
+  "difficulty": "1400",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1907/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1904C",
+  "title": "Array Game",
+  "difficulty": "1400",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1904/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1701C",
+  "title": "Schedule Management",
+  "difficulty": "1400",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1701/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1506D",
+  "title": "Epic Transformation",
+  "difficulty": "1400",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1506/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1714E",
+  "title": "Add Modulo 10",
+  "difficulty": "1400",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1714/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1362C",
+  "title": "Johnny and Another Rating Drop",
+  "difficulty": "1400",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1362/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1365C",
+  "title": "Rotation Matching",
+  "difficulty": "1400",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1365/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1837D",
+  "title": "Bracket Coloring",
+  "difficulty": "1400",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1837/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1519C",
+  "title": "Berland Regional",
+  "difficulty": "1400",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1519/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1634B",
+  "title": "Fortune Telling",
+  "difficulty": "1400",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1634/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1878E",
+  "title": "Iva & Pav",
+  "difficulty": "1400",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1878/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1338A",
+  "title": "Powered Addition",
+  "difficulty": "1500",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1338/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1418C",
+  "title": "Mortal Kombat Tower",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1418/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1526C1",
+  "title": "Potions (Easy Version)",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1526/C1"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1516B",
+  "title": "AGAGA XOOORRR",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1516/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1881E",
+  "title": "Block Sequence",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1881/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1542B",
+  "title": "Plus and Multiply",
+  "difficulty": "1500",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1542/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1915F",
+  "title": "Greetings",
+  "difficulty": "1500",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1915/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1872E",
+  "title": "Data Structures Fan",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1872/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1385D",
+  "title": "a-Good String",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1385/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1891C",
+  "title": "Smilo and Monsters",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1891/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1538F",
+  "title": "Interesting Function",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1538/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1332C",
+  "title": "K-Complete Word",
+  "difficulty": "1500",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1332/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1486B",
+  "title": "Eastern Exhibition",
+  "difficulty": "1500",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1486/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1368B",
+  "title": "Codeforces Subsequences",
+  "difficulty": "1500",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1368/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1409D",
+  "title": "Decrease the Sum of Digits",
+  "difficulty": "1500",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1409/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1646C",
+  "title": "Factorials and Powers of Two",
+  "difficulty": "1500",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1646/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1985F",
+  "title": "Final Boss",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1985/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1487D",
+  "title": "Pythagorean Triples",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1487/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1404A",
+  "title": "Balanced Bitstring",
+  "difficulty": "1500",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1404/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1996D",
+  "title": "Fun",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1996/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1399D",
+  "title": "Binary String To Subsequences",
+  "difficulty": "1500",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1399/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1795C",
+  "title": "Tea Tasting",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1795/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1352F",
+  "title": "Binary String Reconstruction",
+  "difficulty": "1500",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1352/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1372C",
+  "title": "Omkar and Baseball",
+  "difficulty": "1500",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1372/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1971E",
+  "title": "Find the Car",
+  "difficulty": "1500",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1971/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1398C",
+  "title": "Good Subarrays",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1398/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1526C2",
+  "title": "Potions (Hard Version)",
+  "difficulty": "1600",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1526/C2"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1458A",
+  "title": "Row GCD",
+  "difficulty": "1600",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1458/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1336A",
+  "title": "Linova and Kingdom",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1336/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1352G",
+  "title": "Special Permutation",
+  "difficulty": "1600",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1352/G"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1349A",
+  "title": "Orac and LCM",
+  "difficulty": "1600",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1349/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1920C",
+  "title": "Partitioning the Array",
+  "difficulty": "1600",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1920/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1389B",
+  "title": "Array Walk",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1389/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1353D",
+  "title": "Constructing the Array",
+  "difficulty": "1600",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1353/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1528A",
+  "title": "Parsa's Humongous Tree",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1528/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1305C",
+  "title": "Kuroni and Impossible Calculation",
+  "difficulty": "1600",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1305/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1833E",
+  "title": "Round Dance",
+  "difficulty": "1600",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1833/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1633D",
+  "title": "Make Them Equal",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1633/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1856C",
+  "title": "To Become Max",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1856/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1843E",
+  "title": "Tracking Segments",
+  "difficulty": "1600",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1843/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1497C2",
+  "title": "k-LCM (hard version)",
+  "difficulty": "1600",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1497/C2"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1702E",
+  "title": "Split Into Two Sets",
+  "difficulty": "1600",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1702/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1741E",
+  "title": "Sending a Sequence Over the Network",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1741/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1514C",
+  "title": "Product 1 Modulo N",
+  "difficulty": "1600",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1514/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1475E",
+  "title": "Advertising Agency",
+  "difficulty": "1600",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1475/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1730B",
+  "title": "Meeting on the Line",
+  "difficulty": "1600",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1730/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1358C",
+  "title": "Celex Update",
+  "difficulty": "1600",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1358/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1373D",
+  "title": "Maximum Sum on Even Positions",
+  "difficulty": "1600",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1373/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1334C",
+  "title": "Circle of Monsters",
+  "difficulty": "1600",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1334/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1886C",
+  "title": "Decreasing String",
+  "difficulty": "1600",
+  "t": 1,
+  "url": "https://codeforces.com/problemset/problem/1886/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1907E",
+  "title": "Good Triples",
+  "difficulty": "1600",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1907/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1610C",
+  "title": "Keshi Is Throwing a Party",
+  "difficulty": "1600",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1610/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1396A",
+  "title": "Multiples of Length",
+  "difficulty": "1600",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1396/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1542C",
+  "title": "Strange Function",
+  "difficulty": "1600",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1542/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1344A",
+  "title": "Hilbert's Hotel",
+  "difficulty": "1600",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1344/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1622C",
+  "title": "Set or Decrease",
+  "difficulty": "1600",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1622/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1707A",
+  "title": "Doremy's IQ",
+  "difficulty": "1600",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1707/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1348C",
+  "title": "Phoenix and Distribution",
+  "difficulty": "1600",
+  "t": 10,
+  "url": "https://codeforces.com/problemset/problem/1348/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1775C",
+  "title": "Interesting Sequence",
+  "difficulty": "1600",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1775/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1798D",
+  "title": "Shocking Arrangement",
+  "difficulty": "1600",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1798/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1593E",
+  "title": "Gardener and Tree",
+  "difficulty": "1600",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1593/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1365D",
+  "title": "Solve The Maze",
+  "difficulty": "1700",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1365/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1324E",
+  "title": "Sleeping Schedule",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1324/E"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1826D",
+  "title": "Running Miles",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1826/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1538D",
+  "title": "Another Problem About Dividing Numbers",
+  "difficulty": "1700",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1538/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1359C",
+  "title": "Mixing Water",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1359/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1695C",
+  "title": "Zero Path",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1695/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1516C",
+  "title": "Baby Ehab Partitions Again",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1516/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1368D",
+  "title": "AND, OR and square sum",
+  "difficulty": "1700",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1368/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1474C",
+  "title": "Array Destruction",
+  "difficulty": "1700",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1474/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1625C",
+  "title": "Road Optimization",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1625/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1325D",
+  "title": "Ehab the Xorcist",
+  "difficulty": "1700",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1325/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1537D",
+  "title": "Deleting Divisors",
+  "difficulty": "1700",
+  "t": 0,
+  "url": "https://codeforces.com/problemset/problem/1537/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1554B",
+  "title": "Cobb",
+  "difficulty": "1700",
+  "t": 13,
+  "url": "https://codeforces.com/problemset/problem/1554/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1360F",
+  "title": "Spy-string",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1360/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1333C",
+  "title": "Eugene and an array",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1333/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1343D",
+  "title": "Constant Palindrome Sum",
+  "difficulty": "1700",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1343/D"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1777C",
+  "title": "Quiz Master",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1777/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1479A",
+  "title": "Searching Local Minimum",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1479/A"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1931F",
+  "title": "Chat Screenshots",
+  "difficulty": "1700",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1931/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1628B",
+  "title": "Peculiar Movie Preferences",
+  "difficulty": "1700",
+  "t": 9,
+  "url": "https://codeforces.com/problemset/problem/1628/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1700C",
+  "title": "Helping the Nature",
+  "difficulty": "1700",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1700/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1406C",
+  "title": "Link Cut Centroids",
+  "difficulty": "1700",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1406/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1336B",
+  "title": "Xenia and Colorful Gems",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1336/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1969C",
+  "title": "Minimizing the Sum",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1969/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1893B",
+  "title": "Neutral Tonality",
+  "difficulty": "1700",
+  "t": 3,
+  "url": "https://codeforces.com/problemset/problem/1893/B"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf2050F",
+  "title": "Maximum modulo equality",
+  "difficulty": "1700",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/2050/F"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1971G",
+  "title": "XOUR",
+  "difficulty": "1700",
+  "t": 7,
+  "url": "https://codeforces.com/problemset/problem/1971/G"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1462E2",
+  "title": "Close Tuples (hard version)",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1462/E2"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1626C",
+  "title": "Monsters And Spells",
+  "difficulty": "1700",
+  "t": 8,
+  "url": "https://codeforces.com/problemset/problem/1626/C"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1999G2",
+  "title": "Ruler (hard version)",
+  "difficulty": "1700",
+  "t": 4,
+  "url": "https://codeforces.com/problemset/problem/1999/G2"
+ },
+ {
+  "p": "Codeforces",
+  "id": "cf1983D",
+  "title": "Swap Dilemma",
+  "difficulty": "1700",
+  "t": 5,
+  "url": "https://codeforces.com/problemset/problem/1983/D"
  }
 ]

@@ -140,6 +140,93 @@ export function workload(s, c) {
     first: items.find((x) => !x.id.startsWith("review-"))?.t,
   };
 }
+const langTitles = [
+  "First program",
+  "Variables & types",
+  "Decisions",
+  "Loops",
+  "Functions",
+  "Arrays & lists",
+  "Core idioms",
+  "Memory & objects",
+  "Classes & state",
+  "Polymorphism & errors",
+  "Templates & generics",
+  "CP & STL mastery",
+];
+export function langLessonCount(lang: string) {
+  return lang === "C++" ? 12 : 11;
+}
+export function needsLanguageTrack(c) {
+  return (
+    c?.track === "Learn from scratch" ||
+    (Array.isArray(c?.stars) && c.stars.every((n) => n === 1))
+  );
+}
+export function phaseInfo(s) {
+  const c = s.config;
+  if (!c) return { phase: 1, label: "Setup", detail: "" };
+  const order = learningOrder(c);
+  const doneLessons = new Set(
+    s.days.flatMap((d) =>
+      d.items
+        .filter((x) => x.done && x.id.startsWith("lesson"))
+        .map((x) => x.t),
+    ),
+  );
+  const langIdx = ["C++", "Java", "Python", "JavaScript"].indexOf(c.lang);
+  const totalLang = langLessonCount(c.lang);
+  const doneLang = new Set<number>();
+  for (let d of s.days)
+    for (let x of d.items)
+      if (x.done && x.id.startsWith("lang-"))
+        doneLang.add(x.id === "lang-stl" ? 11 : Number(x.id.slice(5)));
+  for (let k of Object.keys(s.notes || {}))
+    if (
+      langIdx >= 0 &&
+      k.startsWith("language-" + langIdx + "-") &&
+      s.notes[k] === "complete"
+    )
+      doneLang.add(Number(k.split("-").at(-1)));
+  if (needsLanguageTrack(c) && doneLang.size < totalLang)
+    return {
+      phase: 1,
+      label: "Phase 1 · Language & Foundations",
+      detail: `${c.lang} ${doneLang.size}/${totalLang} · Building syntax, STL & core basics`,
+    };
+  const remaining = order.filter((t) => !doneLessons.has(t));
+  if (remaining.length)
+    return {
+      phase: 2,
+      label: "Phase 2 · Core DSA Topics",
+      detail: `${order.length - remaining.length}/${order.length} topics introduced · Next: ${topics[remaining[0]][0]}`,
+    };
+  const solvedCount = new Set([
+    ...Object.keys(s.independent || {}),
+    ...s.days.flatMap((d) =>
+      d.items.filter((x) => x.done && problems.has(x.id)).map((x) => x.id),
+    ),
+  ]).size;
+  const base = Math.max(
+    800,
+    Math.floor(
+      ((s.profiles[c.platform]?.rating ?? c.ratings?.[c.platform] ?? 800) /
+        100),
+    ) * 100,
+  );
+  const band = Math.min(
+    1600,
+    Math.max(1000, base + 200) + Math.floor(Math.max(0, solvedCount - 40) / 12) * 100,
+  );
+  return {
+    phase: 3,
+    label: "Phase 3 · Mixed Rating Ladder",
+    detail:
+      c.platform === "Codeforces"
+        ? `Target band ~${band} · Tag-blind mixed problems + weekly virtuals`
+        : "Mixed topic rotation + spaced recall & timed rounds",
+  };
+}
 export function plan(s, start, n = 14) {
   const c = s.config,
     order = learningOrder(c),
@@ -154,6 +241,26 @@ export function plan(s, start, n = 14) {
     solves = topics.map(() => 0),
     extra = topics.map(() => 0);
   const reviews = new Map<string, any>();
+  const langIdx = ["C++", "Java", "Python", "JavaScript"].indexOf(c.lang);
+  const totalLang = langLessonCount(c.lang);
+  const langDone = new Set<number>();
+  for (let k of Object.keys(s.notes || {}))
+    if (
+      langIdx >= 0 &&
+      k.startsWith("language-" + langIdx + "-") &&
+      s.notes[k] === "complete"
+    )
+      langDone.add(Number(k.split("-").at(-1)));
+  const useLangTrack = needsLanguageTrack(c);
+  const baseRating = Math.max(
+    800,
+    Math.floor(
+      ((s.profiles[c.platform]?.rating ?? c.ratings?.[c.platform] ?? 800) /
+        100),
+    ) * 100,
+  );
+  let ladderSolves = 0;
+  let phase3Days = 0;
   const allowedPlatforms = new Set([
     c.platform,
     ...goals
@@ -172,6 +279,11 @@ export function plan(s, start, n = 14) {
     let practiced = new Set<number>();
     for (const x of items) {
       done.add(x.id);
+      if (x.id.startsWith("lang-")) {
+        langDone.add(x.id === "lang-stl" ? 11 : Number(x.id.slice(5)));
+        continue;
+      }
+      if (x.id.startsWith("virtual-")) continue;
       if (x.id.startsWith("lesson")) {
         practiced.add(x.t);
         continue;
@@ -265,7 +377,8 @@ export function plan(s, start, n = 14) {
     ) {
       let left = c.minutes;
       let t = order.find(unfinished);
-      if (t === undefined) {
+      const inLadder = t === undefined;
+      if (inLadder) {
         const available = order.filter((k) => lists[k].length);
         if (available.length) t = available[rotation++ % available.length];
       }
@@ -286,6 +399,28 @@ export function plan(s, start, n = 14) {
           break;
         items.push(r);
         left -= 10;
+      }
+      const nextLang = useLangTrack
+        ? Array.from({ length: totalLang }, (_, j) => j).find(
+            (j) => !langDone.has(j),
+          )
+        : undefined;
+      if (
+        inLadder &&
+        left >= 90 &&
+        goals.some(
+          (g) => ["Contest", "Rating"].includes(g.kind) && g.deadline >= d,
+        ) &&
+        ++phase3Days % 7 === 0
+      ) {
+        items.push({
+          id: "virtual-" + d,
+          t: order[0] ?? 0,
+          title: "Virtual contest + upsolve · " + c.platform,
+          min: 90,
+          timed: true,
+        });
+        left -= 90;
       }
       if (t !== undefined) {
         if (fresh) {
@@ -313,7 +448,7 @@ export function plan(s, start, n = 14) {
         }
         let count = 0;
         const cap =
-          t === 0
+          t === 0 && !inLadder
             ? 1
             : Math.min(
                 4,
@@ -323,6 +458,18 @@ export function plan(s, start, n = 14) {
           !!otherPlatform &&
           goals.some((g) => g.platform === otherPlatform && g.deadline >= d);
         const secondary = secondaryActive ? secondaryLists![t] : [];
+        const pickProblem = (pool) => {
+          if (c.platform !== "Codeforces" || pool === secondary) return 0;
+          const desired = inLadder
+            ? Math.min(
+                1600,
+                Math.max(1000, baseRating + 200) +
+                  Math.floor(ladderSolves / 12) * 100,
+              )
+            : Math.min(1300, baseRating + sessions[t] * 100);
+          const idx = pool.findIndex((x) => Number(x.difficulty) >= desired);
+          return idx >= 0 ? idx : 0;
+        };
         while ((list.length || secondary.length) && count < cap) {
           const useSecondary =
             secondary.length > 0 &&
@@ -330,14 +477,25 @@ export function plan(s, start, n = 14) {
               count === 1 ||
               (count === 0 && practicedDays % 3 === 2));
           const pool = useSecondary ? secondary : list;
-          const x = pool[0];
+          const pickIdx = pickProblem(pool);
+          const x = pool[pickIdx];
           const min = cost(x, c.minutes);
           if (left < min) break;
           items.push({ id: x.id, t, title: x.title, min });
           left -= min;
-          pool.shift();
+          pool.splice(pickIdx, 1);
           count++;
+          if (inLadder) ladderSolves++;
         }
+      }
+      if (nextLang !== undefined && left >= 15) {
+        items.push({
+          id: nextLang === 11 ? "lang-stl" : "lang-" + nextLang,
+          t: 0,
+          title: c.lang + " · " + langTitles[nextLang],
+          min: 15,
+        });
+        left -= 15;
       }
       if (!items.length && dueNow.length) items.push(dueNow[0]);
       const practice = items.find((x) => problems.has(x.id));

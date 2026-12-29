@@ -38,7 +38,13 @@ const labels = [
 const fmt = (day, options) =>
   new Date(day + "T12:00:00").toLocaleDateString("en-IN", options);
 const type = (x) =>
-  x.id.startsWith("lesson") ? 0 : x.id.startsWith("review-") ? 2 : 1;
+  x.id.startsWith("lesson") || x.id.startsWith("lang-")
+    ? 0
+    : x.id.startsWith("review-")
+      ? 2
+      : x.id.startsWith("virtual-")
+        ? 3
+        : 1;
 const kinds = ["Lesson", "Practice", "Revision", "Contest"];
 const glyphs = [BookOpen, Code2, RefreshCw, Trophy];
 export function monthCells(first) {

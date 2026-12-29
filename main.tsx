@@ -79,6 +79,7 @@ import {
   stats,
   problems,
   streak,
+  phaseInfo,
 } from "./engine.ts";
 const platforms = ["LeetCode", "Codeforces"],
   days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -420,6 +421,21 @@ function App() {
   );
   function open(x) {
     backTo(page);
+    if (x.id.startsWith("lang-")) {
+      const stl = x.id === "lang-stl";
+      setLangDrill({
+        lang: c.lang,
+        i: stl ? 10 : Number(x.id.slice(5)),
+        tab: stl ? "CP & STL" : "Lecture",
+        ts: Date.now(),
+      });
+      go("Languages");
+      return;
+    }
+    if (x.id.startsWith("virtual-")) {
+      go("Contests");
+      return;
+    }
     setCourse("DSA");
     U(x.t);
     I(x);
@@ -490,11 +506,15 @@ function App() {
             <small>
               {x.id.startsWith("lesson")
                 ? "Lesson"
-                : x.id.startsWith("review")
-                  ? "Revision"
-                  : x.timed
-                    ? "Timed practice"
-                    : c.platform}{" "}
+                : x.id.startsWith("lang-")
+                  ? "Language"
+                  : x.id.startsWith("virtual-")
+                    ? "Virtual contest"
+                    : x.id.startsWith("review")
+                      ? "Revision"
+                      : x.timed
+                        ? "Timed practice"
+                        : c.platform}{" "}
               · {x.min} min
             </small>
             <b>{x.title}</b>
@@ -542,11 +562,13 @@ function App() {
           </p>
           {next && (
             <button className="primary" onClick={() => open(next)}>
-              {next.id.startsWith("lesson")
+              {next.id.startsWith("lesson") || next.id.startsWith("lang-")
                 ? "Start lesson"
-                : next.id.startsWith("review")
-                  ? "Review problem"
-                  : "Open problem"}{" "}
+                : next.id.startsWith("virtual-")
+                  ? "Open virtual contest"
+                  : next.id.startsWith("review")
+                    ? "Review problem"
+                    : "Open problem"}{" "}
               <ArrowRight />
             </button>
           )}
@@ -1450,6 +1472,11 @@ function App() {
               <Target />
               <b>{c.track || "Current goal"}</b>
             </div>
+            <p className="callout">
+              <b>{phaseInfo(s).label}</b>
+              <br />
+              <small>{phaseInfo(s).detail}</small>
+            </p>
             <GoalList
               s={s}
               c={c}
@@ -1554,7 +1581,7 @@ function App() {
         {course === "DSA" ? (
           learnPage
         ) : (
-          <Foundations c={c} s={s} api={api} initial={langDrill} />
+          <Foundations c={c} s={s} api={api} initial={langDrill} tick={tick} />
         )}
       </>
     ),
@@ -1724,6 +1751,17 @@ function App() {
         </div>
         <section>
           <h2>Virtual practice</h2>
+          {(() => {
+            const vTask = day.find((x) => x.id.startsWith("virtual-"));
+            return vTask ? (
+              <p className="callout">
+                <b>Today’s scheduled virtual contest · {vTask.min} min</b>{" "}
+                <button onClick={() => tick(vTask, { done: !vTask.done })}>
+                  {vTask.done ? "Completed ✓" : "Mark complete"}
+                </button>
+              </p>
+            ) : null;
+          })()}
           <p>
             Open a previous round and select virtual participation on
             Codeforces.

@@ -347,16 +347,16 @@ const harder = [
     "Keep two distinct maxima. Test duplicates, negative numbers and all-equal inputs.",
   ],
 ];
-export function Foundations({ c, s, api, initial = null }) {
+export function Foundations({ c, s, api, initial = null, tick = null }) {
   const [lang, L] = useState(initial?.lang || c.lang),
     [stop, B] = useState(
       Math.max(
         +localStorage.getItem("stop" + (initial?.lang || c.lang)) || 2,
-        initial ? end.findIndex((x) => x > initial.i) + 1 : 1,
+        initial ? end.findIndex((x) => x > (initial.i ?? 0)) + 1 : 1,
       ),
     ),
     [i, I] = useState(initial?.i ?? 0),
-    [tab, T] = useState(initial ? "Practice" : "Lecture"),
+    [tab, T] = useState(initial?.tab || (initial ? "Practice" : "Lecture")),
     [diff, D] = useState(initial?.diff || "Easy"),
     [answer, A] = useState(""),
     [result, R] = useState("");
@@ -366,15 +366,22 @@ export function Foundations({ c, s, api, initial = null }) {
     B((prev) =>
       Math.max(
         +localStorage.getItem("stop" + initial.lang) || prev || 2,
-        end.findIndex((x) => x > initial.i) + 1,
+        end.findIndex((x) => x > (initial.i ?? 0)) + 1,
       ),
     );
-    I(initial.i);
-    D(initial.diff || "Easy");
-    T("Practice");
+    if (initial.i != null) I(initial.i);
+    if (initial.diff) D(initial.diff);
+    T(initial.tab || "Practice");
     A("");
     R("");
   }, [initial]);
+  const todayLangTask = s.days
+    .at(-1)
+    ?.items.find(
+      (x) =>
+        x.id === (tab === "CP & STL" ? "lang-stl" : "lang-" + i) &&
+        lang === c.lang,
+    );
   const [title, why, code, out, question, extra, solution] = unit(lang, i);
   const id = "language-" + languages.indexOf(lang) + "-" + i,
     done = s.notes[id] === "complete";
@@ -615,6 +622,29 @@ export function Foundations({ c, s, api, initial = null }) {
         </div>
       </section>
       <div className="rail">
+        {todayLangTask && tick && (
+          <section className="lessonDone">
+            <div className="wrap">
+              <b className="grow">
+                Today’s language lesson · {todayLangTask.min} min
+              </b>
+              <button
+                onClick={() =>
+                  tick(todayLangTask, { done: !todayLangTask.done })
+                }
+              >
+                {todayLangTask.done ? (
+                  <>
+                    <Check />
+                    Completed
+                  </>
+                ) : (
+                  "Mark complete"
+                )}
+              </button>
+            </div>
+          </section>
+        )}
         <section>
           <h2>Language practice</h2>
           <p>

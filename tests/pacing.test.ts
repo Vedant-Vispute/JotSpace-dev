@@ -100,3 +100,43 @@ test("every topic has sub-patterns, offline hints, and C++ CP mastery modules", 
   }
   assert.ok(cppMastery.length >= 6);
 });
+test("6-month beginner Codeforces 1500 plan covers C++ 0-to-STL, all 16 DSA topics, rating climb to 1500+, and virtual contests", () => {
+  const full = plan(
+    {
+      today,
+      days: [],
+      profiles: {},
+      notes: {},
+      config: {
+        ...defaults,
+        platform: "Codeforces",
+        kind: "Rating",
+        target: 1500,
+        lang: "C++",
+        stars: topics.map(() => 1),
+        minutes: 180,
+        off: [0],
+        deadline: "2027-07-01",
+      },
+    },
+    today,
+    180,
+  );
+  const items = full.flatMap((d) => d.items);
+  // 1. All 12 C++ lessons including CP & STL mastery scheduled
+  for (let i = 0; i < 11; i++)
+    assert.ok(items.some((x) => x.id === "lang-" + i), "missing lang-" + i);
+  assert.ok(items.some((x) => x.id === "lang-stl"), "missing lang-stl");
+  // 2. All 16 DSA lessons scheduled
+  for (let t = 0; t < topics.length; t++)
+    assert.ok(items.some((x) => x.id === "lesson" + t), "missing lesson" + t);
+  // 3. Climbs rating brackets up to 1500+
+  const ratings = items
+    .map((x) => Number(problems.get(x.id)?.difficulty || 0))
+    .filter((r) => r >= 800);
+  assert.ok(ratings.some((r) => r === 800));
+  assert.ok(ratings.some((r) => r >= 1200 && r <= 1300));
+  assert.ok(ratings.some((r) => r >= 1500));
+  // 4. Weekly virtual contests scheduled in Phase 3
+  assert.ok(items.filter((x) => x.id.startsWith("virtual-")).length >= 4);
+});
