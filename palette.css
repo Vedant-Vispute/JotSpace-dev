@@ -990,3 +990,8 @@ body .findShade section > button:hover {
     padding-inline: 14px;
   }
 }
+:root[data-palette="Ember"]
+  .shell
+  button:is([aria-current], [aria-pressed="true"]) {
+  --blue: color-mix(in srgb, var(--accent) 80%, var(--ink));
+}
