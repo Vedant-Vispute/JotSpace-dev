@@ -80,7 +80,7 @@ Built-in lessons need no API key. To request alternate resources with a connecte
 
 The server only listens on 127.0.0.1. The database, response cache, and optional plaintext OpenAI key are under `.local/` for the web version and in the desktop data folder for Windows. Protect access to this folder. A backup contains personal study data and chat history. Keep it private. It excludes the provider key and cache. Reset clears both. Do not expose the server through a proxy or port forward.
 
-The client uses the system theme by default. Cycle the monitor, moon and sun control to override it. Study dates start in Asia/Kolkata. Settings changes the time zone. Moving into a previous calendar date is blocked to protect the day lock.
+Graphite is the default palette. Choose Iris, Juniper, Bordeaux, Sapphire or Ember in the header for a lighter workspace. The palette is saved on this device. In Learn on wide screens, Reading mode hides the lesson list and notes until you select Show panels. Today includes a compact focus timer, an expandable next study day and a theory preview on DSA lesson days. Study dates start in Asia/Kolkata. Settings changes the time zone. Moving into a previous calendar date is blocked to protect the day lock.
 
 ## Sources and limitations
 

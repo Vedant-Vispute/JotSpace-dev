@@ -416,7 +416,7 @@ export function HistoryBars({ s }) {
   });
   const peak = Math.max(1, ...rows.map((x) => x.min));
   return (
-    <section>
+    <section className="historyPanel">
       <div className="wrap">
         <h2 className="grow">Study time</h2>
         {[7, 14, 30].map((n) => (
@@ -426,49 +426,36 @@ export function HistoryBars({ s }) {
         ))}
       </div>
       <p>{rows.reduce((n, x) => n + x.min, 0)} min logged</p>
-      <svg
-        className="activityLine"
-        viewBox="0 0 300 85"
-        role="img"
-        aria-label={rows.map((x) => x.d + " " + x.min + " min").join(", ")}
-      >
-        {[12, 44, 76].map((y) => (
-          <path
-            key={y}
-            d={"M4 " + y + "H296"}
-            stroke="var(--line)"
-            strokeDasharray="3 5"
-          />
-        ))}
-        <polyline
-          fill="none"
-          stroke="var(--blue)"
-          strokeWidth="3"
-          strokeLinejoin="round"
-          points={rows
-            .map((x, i) =>
-              [6 + (i * 288) / (span - 1), 76 - (x.min / peak) * 64].join(","),
-            )
-            .join(" ")}
-        />
-        {rows.map((x, i) => (
-          <circle
-            key={i}
-            cx={6 + (i * 288) / (span - 1)}
-            cy={76 - (x.min / peak) * 64}
-            r={span === 30 ? 2 : 4}
-            fill={i === span - 1 ? "var(--neon)" : "var(--paper)"}
-            stroke="var(--blue)"
-            strokeWidth="2"
-          >
-            <title>{x.d + " · " + x.min + " min"}</title>
-          </circle>
-        ))}
-      </svg>
-      <div className="miniDay">
-        <small>{rows[0].d}</small>
-        <small>Today</small>
-      </div>
+      {rows.some((x) => x.min > 0) ? (
+        <div
+          className="activityLine"
+          role="img"
+          aria-label={rows.map((x) => x.d + " " + x.min + " min").join(", ")}
+        >
+          {rows.map(({ d, min }, i) => (
+            <span key={d} title={d + " · " + min + " min"}>
+              {span === 7 && min > 0 ? min + "m" : null}
+              <i
+                className={min ? "" : "emptyBar"}
+                style={{ height: (min / peak) * 68 + "%" }}
+              />
+              {span === 7
+                ? new Date(d + "T12:00:00").toLocaleDateString("en", {
+                    weekday: "short",
+                  })
+                : null}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <small>Log time on a task to see your study history here.</small>
+      )}
+      {span !== 7 && (
+        <div className="miniDay">
+          <small>{rows[0].d}</small>
+          <small>Today</small>
+        </div>
+      )}
     </section>
   );
 }

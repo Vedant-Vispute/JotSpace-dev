@@ -9,10 +9,22 @@ for (const [name, lang] of Object.entries({ cpp, java, python, javascript }))
   hljs.registerLanguage(name, lang);
 const key = "traverse-code-theme";
 export function CodePanel({ lang = "", children }) {
-  const [theme, T] = useState(() => localStorage.getItem(key) || "Paper"),
+  const [theme, T] = useState(
+      () =>
+        localStorage.getItem(key) ||
+        (document.documentElement.dataset.theme === "Dark"
+          ? "Graphite"
+          : "Paper"),
+    ),
     [message, M] = useState("");
   useEffect(() => {
-    const update = () => T(localStorage.getItem(key) || "Paper");
+    const update = () =>
+      T(
+        localStorage.getItem(key) ||
+          (document.documentElement.dataset.theme === "Dark"
+            ? "Graphite"
+            : "Paper"),
+      );
     window.addEventListener(key, update);
     return () => window.removeEventListener(key, update);
   }, []);

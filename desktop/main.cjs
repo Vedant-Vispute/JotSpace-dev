@@ -70,7 +70,7 @@ async function start() {
     minHeight: 580,
     show: false,
     title: "JotSpace",
-    backgroundColor: "#f4f6fc",
+    backgroundColor: "#1d1d1f",
     icon: path.join(root, "desktop/icon.ico"),
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),

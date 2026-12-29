@@ -64,11 +64,8 @@ export function Focus() {
   const { time, left, until, duration, toggle } = useFocus();
   return (
     <section className="focusCard">
-      <h2>Focus timer</h2>
-      <div
-        className="dial"
-        style={{ "--sweep": 100 * (1 - left / duration) + "%" } as any}
-      >
+      <div className="wrap">
+        <h2 className="grow">Focus timer</h2>
         <strong className="clockFace">{time}</strong>
       </div>
       <div className="wrap">
@@ -102,11 +99,7 @@ export function Focus() {
           <RotateCcw />
         </button>
       </div>
-      <small>
-        {left
-          ? "The timer follows you across pages."
-          : "Session complete. Log your time on a task."}
-      </small>
+      {!left && <small>Session complete. Log your time on a task.</small>}
     </section>
   );
 }

@@ -27,8 +27,8 @@ import React, { useState as use, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   MountainSnow,
-  Sun,
-  Moon,
+  Maximize2,
+  Minimize2,
   Star,
   ArrowRight,
   Check,
@@ -46,7 +46,6 @@ import {
   MessagesSquare,
   ArrowUpRight,
   Clock3,
-  Monitor,
   KeyRound,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
@@ -57,8 +56,18 @@ import "./v3.css";
 import "./next.css";
 import "./desk.css";
 import "./jot.css";
+import "./palette.css";
+import { Theory } from "./Theory";
+const palettes = [
+  "Graphite",
+  "Iris",
+  "Juniper",
+  "Bordeaux",
+  "Sapphire",
+  "Ember",
+];
 import { StudyCalendar } from "./Calendar";
-import { Journey, Preferences, StackArt, routeFor } from "./Journey";
+import { Journey, Preferences, routeFor } from "./Journey";
 import { lesson, sample, runHelp, tracks, trackOrder } from "./languages.ts";
 import {
   Layers,
@@ -171,7 +180,14 @@ function App() {
             (p) => p.toLowerCase() === location.hash.slice(1),
           ) || "Home",
     ),
-    [theme, T] = use(localStorage.theme || "System"),
+    [reading, setReading] = use(false),
+    [theme, T] = use(
+      palettes.includes(localStorage.theme)
+        ? localStorage.theme
+        : localStorage.theme === "Light"
+          ? "Iris"
+          : "Graphite",
+    ),
     [err, E] = use(""),
     [busy, B] = use(""),
     [names, N] = use({ LeetCode: "", Codeforces: "" }),
@@ -286,8 +302,11 @@ function App() {
     return () => clearInterval(t);
   }, [s?.today]);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme =
+      theme === "Graphite" ? "Dark" : "Light";
+    document.documentElement.dataset.palette = theme;
     localStorage.theme = theme;
+    window.dispatchEvent(new Event("traverse-code-theme"));
   }, [theme]);
   if (!s)
     return (
@@ -548,10 +567,10 @@ function App() {
       ))}
     </>
   );
+  const dailyLesson = day.find((x) => x.id.startsWith("lesson"));
   const session = (
     <>
-      <section className="hero spotlight">
-        <StackArt symbol={c.lang === "C++" ? "++" : "</>"} />
+      <section className="hero">
         <div>
           <small>{next ? "Up next · " + c.lang : "Today"}</small>
           <h2>
@@ -1426,12 +1445,11 @@ function App() {
         go,
         tick,
       }}
-      video={
-        <Lecture i={topic} c={c} part={lecturePart} material={material} />
-      }
+      video={<Lecture i={topic} c={c} part={lecturePart} material={material} />}
     />
   );
 
+  const tomorrow = future.find((d) => d.items.length);
   const upNext = (
     <section>
       <h2>Next study day</h2>
@@ -1459,20 +1477,53 @@ function App() {
   Object.assign(screens, {
     Today: (
       <div className="desk todayDesk">
-        <div className="rail">{session}</div>
+        <div className="rail">
+          {session}
+          {dailyLesson && (
+            <section className="previewLesson">
+              <div className="wrap">
+                <h2 className="grow">{topics[dailyLesson.t][0]}</h2>
+                <button onClick={() => learn(dailyLesson.t)}>
+                  Open lesson <ArrowRight />
+                </button>
+              </div>
+              <Theory key={dailyLesson.t} topic={dailyLesson.t} />
+            </section>
+          )}
+        </div>
         <div className="rail">
           <Focus />
           <section>{note("note", "day" + today, "Daily notes")}</section>
-        </div>
-        <div className="rail">
-          {upNext}
+          <section className="nextCompact">
+            <details>
+              <summary>
+                Next study day{" "}
+                <small>
+                  {tomorrow
+                    ? fmt(tomorrow.date) + " · " + sum(tomorrow.items) + " min"
+                    : "Unscheduled"}
+                </small>
+              </summary>
+              {tomorrow?.items.map((x) => (
+                <div className="miniDay" key={x.id}>
+                  <b>{x.title}</b>
+                  <small>{x.min}m</small>
+                </div>
+              ))}
+              <button onClick={() => go("Roadmap")}>View roadmap</button>
+            </details>
+          </section>
           <HistoryBars s={s} />
         </div>
       </div>
     ),
     Home: (
       <div className="desk homeDesk">
-        <div className="rail">{session}</div>
+        <div className="rail">
+          {session}
+          <HistoryBars s={s} />
+          {profiles}
+        </div>
         <div className="rail">
           <section className="goal">
             <div className="wrap">
@@ -1508,16 +1559,12 @@ function App() {
               </div>
             ))}
           </section>
-        </div>
-        <div className="rail">
-          <HistoryBars s={s} />
-          <Expand title={<b>How much should I practice?</b>} initial>
+          <Expand title={<b>How much should I practice?</b>}>
             <Workload s={s} c={c} />
             <button onClick={() => go("Practice")}>
               Browse practice <ArrowRight />
             </button>
           </Expand>
-          {profiles}
           <section>
             <h2>Upcoming contests</h2>
             {eventsList(events.slice(0, 3))}
@@ -1613,7 +1660,9 @@ function App() {
               {screens.Problem}
               <p>
                 {problem.difficulty} ·{" "}
-                {tagBlind ? "Topic hidden (contest mode)" : topics[problem.t][0]}
+                {tagBlind
+                  ? "Topic hidden (contest mode)"
+                  : topics[problem.t][0]}
               </p>
               {item?.timed && (
                 <p className="callout">
@@ -1822,10 +1871,12 @@ function App() {
             <section>
               <h2>My goals</h2>
               <GoalList
-              s={s}
-              c={c}
-              onManual={(index, manual) => api("goalManual", { index, manual })}
-            />
+                s={s}
+                c={c}
+                onManual={(index, manual) =>
+                  api("goalManual", { index, manual })
+                }
+              />
             </section>
           )}
           <section>
@@ -1963,28 +2014,16 @@ function App() {
             {s.config.lang} <span>· {s.config.spoken || "English"}</span>
           </button>
         )}
-        <button
-          title={"Theme · " + theme}
-          className="bare"
-          aria-label={"Theme · " + theme}
-          onClick={() =>
-            T(
-              theme === "System"
-                ? "Dark"
-                : theme === "Dark"
-                  ? "Light"
-                  : "System",
-            )
-          }
+        <select
+          aria-label="Color palette"
+          className="palettePick"
+          value={theme}
+          onChange={(e) => T(e.target.value)}
         >
-          {theme === "System" ? (
-            <Monitor />
-          ) : theme === "Dark" ? (
-            <Moon />
-          ) : (
-            <Sun />
-          )}
-        </button>
+          {palettes.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
         <button
           className="rating"
           aria-label={"Consistency · " + mean(scores) + " out of 5"}
@@ -2069,6 +2108,7 @@ function App() {
           </nav>
           <main
             data-screen={page}
+            data-reading={page === "Learn" && reading}
             className={
               page === "Roadmap" || page === "Home" || page === "Practice"
                 ? "full"
@@ -2114,6 +2154,16 @@ function App() {
                 >
                   <SlidersHorizontal />
                   Adjust plan
+                </button>
+              )}
+              {page === "Learn" && (
+                <button
+                  className="readingToggle"
+                  aria-pressed={reading}
+                  onClick={() => setReading(!reading)}
+                >
+                  {reading ? <Minimize2 /> : <Maximize2 />}
+                  {reading ? "Show panels" : "Reading mode"}
                 </button>
               )}
               {page === "Home" && (

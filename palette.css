@@ -1,0 +1,992 @@
+:root[data-palette="Iris"] {
+  --accent: #673bb5;
+  --sidebar: #f5f3fb;
+  --tint: #e7dffa;
+  --ink: #241e38;
+  --muted: #6b657c;
+  --line: #e5e1ed;
+  --soft: #f8f6fc;
+  --action: #3c2862;
+  --canvas: #ffffff;
+}
+:root[data-palette="Juniper"] {
+  --accent: #006d63;
+  --sidebar: #eff6f2;
+  --tint: #d2eae1;
+  --ink: #142e2d;
+  --muted: #576e6a;
+  --line: #dae6e0;
+  --soft: #f1f8f5;
+  --action: #0a544f;
+  --canvas: #ffffff;
+}
+:root[data-palette="Bordeaux"] {
+  --accent: #972c53;
+  --sidebar: #f8f2f0;
+  --tint: #f4dde3;
+  --ink: #331f2a;
+  --muted: #77646a;
+  --line: #eadfdf;
+  --soft: #fcf5f4;
+  --action: #68283e;
+  --canvas: #fffefb;
+}
+:root[data-palette="Sapphire"] {
+  --accent: #2559c5;
+  --sidebar: #f0f4fb;
+  --tint: #dce7fd;
+  --ink: #122748;
+  --muted: #586985;
+  --line: #dbe3f0;
+  --soft: #f3f7fe;
+  --action: #163c82;
+  --canvas: #ffffff;
+}
+:root[data-palette="Ember"] {
+  --accent: #b54a1a;
+  --sidebar: #f7f4ee;
+  --tint: #fce6d5;
+  --ink: #242936;
+  --muted: #686a71;
+  --line: #e7e3df;
+  --soft: #fbf6f0;
+  --action: #b64919;
+  --canvas: #fffefa;
+}
+:root[data-palette="Graphite"] {
+  --accent: #ededed;
+  --sidebar: #171719;
+  --tint: #303030;
+  --ink: #f0f0f0;
+  --muted: #b0b0b0;
+  --line: #393939;
+  --soft: #292929;
+  --action: #ededed;
+  --canvas: #1d1d1f;
+}
+:root[data-palette] {
+  --bg: var(--canvas);
+  --paper: var(--canvas);
+  --blue: var(--accent);
+  --cobalt: var(--action);
+  --neon: var(--tint);
+  --night: var(--ink);
+  --border: var(--line);
+  --edge: color-mix(in srgb, var(--ink) 28%, var(--paper));
+  --shadow: none;
+  --glow: var(--soft);
+  --ring: var(--line);
+  --sun: var(--blue);
+  --on: white;
+  --ok: var(--blue);
+  --control: color-mix(in srgb, var(--ink) 15%, var(--paper));
+}
+:root[data-palette="Graphite"] {
+  --on: #181818;
+}
+body {
+  font:
+    14px/1.52 "DM Sans Variable",
+    sans-serif;
+}
+body :is(h1, h2, h3, h4, b, strong, button) {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+body :is(h1, h2, h3) {
+  letter-spacing: -0.025em;
+}
+body :is(button, select, input, textarea, a.primary) {
+  border-radius: 7px;
+  border-width: 1px;
+  box-shadow: none;
+  border-color: var(--control);
+  font-size: 14px;
+}
+body
+  :is(button, select, input):not(
+    .dateTile,
+    .check,
+    .bare,
+    .pathBtn,
+    .saveBtn,
+    .starsGrid button
+  ) {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+body :is(button, a).primary,
+body :is(button, a).primary:hover:not(:disabled),
+body .hero button.primary,
+body .practiceHero button.primary {
+  background: var(--action);
+  color: var(--on);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+body .primary:hover {
+  opacity: 0.89;
+}
+body :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+body :is(section, .panel, .expand, dialog, .journey),
+body .viewBody .desk section,
+body .viewBody .desk .hero,
+body .viewBody .practiceHero {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+body .viewBody .desk section {
+  padding: 20px;
+}
+body .shell .viewBody .desk .lessonCore {
+  padding: 0 22px 20px;
+}
+body .viewBody h2 {
+  font-size: 18px;
+}
+body .viewBody h3 {
+  font-size: 16px;
+}
+body .shell h1 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+body header.signed {
+  margin: 0;
+  top: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  box-shadow: none;
+  border-radius: 0;
+  height: 58px;
+  padding: 0 20px;
+  gap: 8px;
+}
+body header.signed .brand {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+body header .brand > span {
+  background: var(--action);
+  color: var(--on);
+  border: none;
+  border-radius: 8px;
+  transform: none;
+  width: 30px;
+  height: 30px;
+}
+body header .brand > span svg {
+  color: var(--on);
+}
+body
+  header
+  :is(.quickFind, .headStat, .topClock, .languageBar, .rating, .palettePick) {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: 7px;
+}
+body header :is(.headStat, .languageBar, .rating) {
+  border-color: transparent;
+  background: none;
+}
+body header .topClock {
+  background: var(--tint);
+  color: var(--ink);
+  border: none;
+  font-variant-numeric: tabular-nums;
+}
+body header .palettePick {
+  width: auto;
+  background-color: var(--paper);
+  max-width: 116px;
+}
+body .shell nav {
+  background: var(--sidebar);
+  box-shadow: none;
+}
+body .shell nav button {
+  color: var(--muted);
+  background: none;
+  border: none;
+  font-weight: 500;
+  min-height: 38px;
+  box-shadow: none;
+  border-radius: 7px;
+}
+body .shell nav button:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+body .shell nav button[aria-current] {
+  background: var(--tint);
+  color: var(--blue);
+  font-weight: 600;
+  border: none;
+  box-shadow: none;
+}
+body .shell nav button[aria-current] svg {
+  color: inherit;
+}
+body .shell nav small {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+}
+body .shell nav button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+@media (min-width: 901px) {
+  body .shell {
+    grid-template-columns: 198px minmax(0, 1fr);
+  }
+  body .shell nav {
+    top: 58px;
+    height: calc(100dvh - 58px);
+    max-height: none;
+    border: 0;
+    border-right: 1px solid var(--line);
+    margin: 0;
+    border-radius: 0;
+    padding: 22px 12px;
+  }
+  body .shell main {
+    padding: 24px clamp(20px, 2.3vw, 44px) 48px;
+    max-width: 1680px;
+    margin: auto;
+    width: 100%;
+  }
+  body .shell .viewBody {
+    padding: 0;
+  }
+  body .shell .titleRow {
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  body .shell .titleRow p {
+    margin: 3px 0 0;
+  }
+  body .shell .desk:is(.homeDesk, .todayDesk) {
+    grid-template-columns: minmax(0, 1.75fr) minmax(310px, 1fr);
+    gap: 22px;
+  }
+  body .shell .desk.browseDesk {
+    grid-template-columns: minmax(288px, 28%) minmax(0, 1fr);
+  }
+}
+body .viewBody .desk .hero,
+body .viewBody .practiceHero,
+body .viewBody .lessonBand,
+body .blueprint {
+  background: var(--soft);
+  color: var(--ink);
+  box-shadow: none;
+}
+body :is(.hero, .lessonBand, .practiceHero, .blueprint) :is(p, small, span) {
+  color: var(--muted);
+  font-weight: 500;
+}
+body .viewBody .hero h2,
+body .viewBody .lessonBand h2 {
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin: 4px 0;
+}
+body .viewBody .hero {
+  padding: 20px 24px;
+  min-height: 0;
+}
+body .viewBody .hero p {
+  margin: 0 0 14px;
+}
+body .viewBody .hero .ring {
+  background: conic-gradient(var(--blue) var(--amount), var(--line) 0);
+  box-shadow: none;
+  width: 76px;
+  height: 76px;
+}
+body .viewBody .hero .ring b {
+  background: var(--soft);
+  border: 0;
+  width: 66px;
+  height: 66px;
+  font-size: 18px;
+}
+body .hero .ring span {
+  color: var(--ink);
+  font-weight: 600;
+}
+body .spotlight:after {
+  display: none;
+}
+body .viewBody :is(.callout, .diagram) {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+body .viewBody .miniDay {
+  padding: 10px 0;
+  gap: 12px;
+}
+body .viewBody .miniDay b {
+  font-weight: 500;
+}
+body .viewBody .focusCard .wrap {
+  display: flex;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+body .viewBody .focusCard .wrap:last-of-type {
+  margin: 0;
+}
+body .focusCard .wrap h2 {
+  margin: 0;
+}
+body .focusCard .clockFace {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+body .focusCard .wrap button {
+  font-size: 13px;
+  padding: 5px 8px;
+  min-height: 32px;
+  flex: 1;
+  white-space: nowrap;
+}
+body .focusCard .wrap button[aria-label] {
+  flex: none;
+}
+body .nextCompact summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+body .nextCompact summary small {
+  float: right;
+  font-weight: 400;
+}
+body .nextCompact details[open] summary {
+  margin-bottom: 10px;
+}
+body .viewBody .lessonBand {
+  padding: 16px 22px;
+  margin: 0 -22px 14px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+}
+body .viewBody .lessonBand p {
+  margin: 4px 0;
+  font-weight: 400;
+}
+body .viewBody .desk .lessonBand button:not([aria-pressed="true"]) {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--control);
+}
+body .viewBody .lessonBand small {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+body .viewBody :is(.lessonTabs, .courseBar > .wrap, .practiceHead > div) {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: none;
+  gap: 3px;
+  padding: 3px;
+}
+body
+  .shell
+  .viewBody
+  :is(.practiceHead, .courseBar, .lessonTabs, .pathPanel, .focusCard, .wrap)
+  button[aria-pressed="true"]:not(.check, .saveBtn, .dateTile),
+body .shell .pathBtn[aria-pressed="true"] span {
+  background: var(--tint);
+  color: var(--blue);
+  border-color: transparent;
+  box-shadow: none;
+}
+body .viewBody .pathBtn {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 7px 8px;
+  font-weight: 500;
+}
+body .viewBody .desk .pathPanel {
+  padding: 14px;
+}
+body .viewBody .theory {
+  font-size: 16px;
+  line-height: 1.65;
+}
+body .viewBody .theory p {
+  color: var(--ink);
+}
+body .viewBody .blocks b {
+  background: var(--tint);
+  color: var(--blue);
+  border: none;
+  box-shadow: none;
+}
+body .shell .lessonTabs button {
+  padding: 6px 10px;
+  color: var(--muted);
+  border: none;
+  box-shadow: none;
+  border-radius: 6px;
+}
+body .shell .titleRow button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--control);
+  box-shadow: none;
+}
+body .viewBody .practiceHero {
+  padding: 18px;
+}
+body .viewBody .practiceHero h2 {
+  font-size: 20px;
+  color: var(--ink);
+}
+body .shell .libraryResults .pRow {
+  padding: 10px 4px;
+  border-color: var(--line);
+}
+body .shell .libraryResults .pRow:hover {
+  background: var(--soft);
+}
+body .pRow .bare {
+  font-size: 15px;
+}
+body .shell .pRow .saveBtn {
+  min-height: 30px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--control);
+  box-shadow: none;
+}
+body .shell .pRow .saveBtn[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--blue);
+}
+@media (min-width: 1101px) {
+  body .shell .viewBody .studyDesk {
+    grid-template-columns: minmax(190px, 19%) minmax(0, 1fr) minmax(218px, 22%);
+    gap: 16px;
+  }
+  body .shell [data-reading="true"] .studyDesk {
+    display: block;
+    max-width: 1100px;
+    margin: auto;
+  }
+  body .shell [data-reading="true"] .studyDesk > :not(.lessonCore) {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .readingToggle {
+    display: none;
+  }
+  body header.signed .headStat {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  body .shell nav.shown {
+    top: 58px;
+  }
+  body header.signed {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  body header.signed .languageBar {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  body header.signed .palettePick {
+    max-width: 80px;
+    font-size: 12px;
+    padding: 4px;
+  }
+  body header.signed .brand {
+    font-size: 16px;
+  }
+  body .viewBody .desk section {
+    padding: 14px;
+  }
+  body .shell .titleRow {
+    flex-wrap: wrap;
+  }
+  body .viewBody .nextCompact small {
+    float: none;
+    display: block;
+  }
+}
+:root[data-palette="Graphite"] {
+  --cobalt: #444;
+  --edge: #737373;
+}
+body .shell .goal button,
+body .shell .goal button:hover:not(:disabled) {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--control);
+  box-shadow: none;
+}
+body .shell .goal button:hover:not(:disabled) {
+  background: var(--tint);
+}
+body .indicator {
+  border: none;
+  border-radius: 6px;
+}
+body .searchline label input:not(.check) {
+  padding-left: 40px;
+}
+body .shell .lessonTabs button[aria-pressed="false"] {
+  background: transparent;
+}
+body .shell .viewBody .lessonTabs button:hover {
+  background: var(--tint);
+}
+body .shell .desk .lessonDone {
+  padding: 14px;
+}
+body .shell .desk .lessonDone .wrap {
+  align-items: flex-start;
+  flex-direction: column;
+}
+body .shell .lessonDone button {
+  width: 100%;
+}
+body .shell .studyDesk .lessonSide .miniDay {
+  padding: 8px 0;
+}
+body .shell .studyDesk .lessonSide .bare {
+  padding-left: 0;
+  padding-right: 0;
+}
+body .shell .viewBody .desk .nextCompact {
+  padding: 14px 18px;
+}
+body .shell .viewBody .desk .focusCard {
+  padding: 14px 18px;
+}
+body .shell .focusCard .wrap button:not(.check) {
+  min-height: 30px;
+  padding: 4px 7px;
+}
+body .shell .viewBody .focusCard .wrap {
+  margin-bottom: 8px;
+}
+body .shell .viewBody .focusCard .wrap:last-of-type {
+  margin: 0;
+}
+body .shell .viewBody .hero {
+  padding: 18px 22px;
+}
+body .shell .viewBody .taskcard {
+  padding: 16px 20px;
+}
+body .shell .viewBody .taskcard .task {
+  padding: 10px 0;
+}
+body .shell .viewBody .taskcard .check {
+  border: 1px solid var(--edge);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+body :is(.k0, .k1, .k2, .k3, .k4) {
+  --paint: var(--tint);
+  --tone: var(--ink);
+  --dot: var(--accent);
+}
+body .shell .pRow .tag {
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+body .shell .pRow .tag.k2 {
+  color: var(--blue);
+  font-weight: 600;
+}
+body .shell .pRow .bare {
+  padding-left: 0;
+}
+body .shell .viewBody .desk .libraryResults {
+  padding: 10px 20px;
+}
+body .shell .viewBody .desk .libraryResults > .wrap {
+  min-height: 46px;
+}
+body .shell .viewBody .desk .libraryResults .pRow {
+  padding: 7px 0;
+}
+body .shell .viewBody .desk .libraryResults .pRow .bare {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+body .shell .viewBody .desk .libraryResults .pRow .bare small {
+  font-size: 13px;
+}
+body .viewBody .desk .hero .ring span {
+  color: var(--ink);
+}
+body .viewBody .desk .hero .ring b {
+  background: var(--soft);
+}
+body .shell .viewBody .previewLesson .theory h3 {
+  margin: 10px 0 4px;
+}
+body .previewLesson .theory p {
+  margin: 6px 0 12px;
+}
+body .viewBody .previewLesson .theory {
+  font-size: 15px;
+}
+body .theory .diagram {
+  padding: 14px 16px;
+}
+body .theory .blocks {
+  min-height: 66px;
+}
+body .viewBody .activityLine {
+  display: flex;
+  width: 100%;
+  height: 120px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 5px;
+}
+.activityLine > span {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.activityLine i {
+  background: var(--accent);
+  width: 65%;
+  max-width: 36px;
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+.activityLine .emptyBar {
+  background: var(--line);
+}
+body .viewBody .desk .historyPanel .wrap h2 {
+  margin: 0;
+}
+body .viewBody .desk .historyPanel p {
+  margin: 8px 0;
+}
+body .viewBody .desk .historyPanel .wrap button {
+  min-height: 30px;
+  font-size: 13px;
+}
+body .shell .nav button {
+  font-weight: 500;
+}
+body .shell nav button:nth-last-child(2) {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin-top: 16px;
+}
+body .shell nav button[aria-current] {
+  border-radius: 7px;
+}
+body .wrap .tag,
+body .viewBody .tag {
+  color: var(--ink);
+}
+body .shell .studyDesk .lessonCore .lessonBand button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--tint);
+}
+body .shell .courseBar {
+  margin-bottom: 12px;
+  align-items: center;
+}
+body .shell .courseAI:not([open]) {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 4px;
+}
+body .shell .courseAI summary {
+  font-weight: 500;
+}
+body .shell .viewBody .pathPanel .wrap h2 {
+  margin: 0;
+}
+body .shell .viewBody .pathPanel .wrap {
+  align-items: center;
+}
+body .shell .lessonBand .wrap button {
+  min-height: 30px;
+  padding: 4px;
+}
+body .shell .titleRow button:hover {
+  background: var(--soft);
+}
+body .shell .viewBody .desk .hero small {
+  font-size: 13px;
+}
+body .shell .viewBody .desk .lessonCore .lessonBand .wrap {
+  min-height: 0;
+}
+body .shell .desk .goal .callout {
+  text-align: left;
+}
+body .shell .desk .goal .callout small {
+  font-size: 13px;
+}
+body .shell .desk .goal .callout {
+  padding: 12px;
+}
+body .shell .desk .goal .callout b {
+  font-size: 14px;
+}
+body .shell .desk .goal .wrap {
+  font-size: 16px;
+}
+body .shell .viewBody .goal .goalOrbit {
+  background: conic-gradient(var(--blue) var(--achieved), var(--line) 0);
+}
+body .shell .viewBody .goal .goalOrbit span {
+  color: var(--ink);
+}
+body .shell .lessonBand small {
+  font-size: 12px;
+}
+body .shell .viewBody .lessonCore .lessonBand h2 {
+  margin: 0 0 4px;
+}
+body .shell .studyDesk .lessonTabs {
+  margin: 0 0 16px;
+}
+body .shell .lessonCore .theory h3 {
+  margin: 16px 0 6px;
+}
+body .shell .lessonCore .theory p {
+  margin: 0 0 16px;
+}
+body .shell .lessonCore .theory h3 {
+  font-size: 18px;
+}
+body .shell .lessonCore .theory .diagram {
+  margin: 12px 0;
+}
+body .shell .viewBody .lessonCore .lessonBand p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+body .shell .lessonCore .theory small {
+  font-size: 13px;
+}
+body .shell .viewBody .desk .lessonCore .lessonBand {
+  padding: 12px 22px;
+}
+body .shell .theory .blocks b {
+  font-family: Consolas, monospace;
+}
+body .shell .theory .growth i {
+  background: var(--blue);
+}
+body .shell .theory .growth div {
+  background: var(--line);
+}
+body .shell .viewBody .expand {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body .shell .viewBody .expand .reveal {
+  border: none;
+}
+body .shell button.bare:hover {
+  color: var(--blue);
+}
+@media (max-width: 600px) {
+  body header.signed .palettePick {
+    max-width: 68px;
+    padding: 3px 1px;
+  }
+  body header.signed .brand > span {
+    width: 26px;
+    height: 26px;
+  }
+}
+body .blueprint .plateTitle span {
+  color: var(--blue);
+  font-weight: 600;
+}
+body .blueprint {
+  border-color: var(--line);
+}
+body .blueprint .summaryLines {
+  border-color: var(--line);
+}
+body .blueprint .summaryLines svg {
+  color: var(--muted);
+}
+body .blueprint .art g path {
+  stroke: var(--edge);
+}
+body .blueprint .art g path:first-child {
+  fill: var(--control);
+}
+body .blueprint .art g path:last-child {
+  fill: var(--tint);
+}
+body .blueprint .art g:first-of-type path {
+  fill: none;
+  stroke: var(--edge);
+}
+body .blueprint .art pattern path {
+  stroke: var(--edge);
+}
+body .shell .lab .tiles .mid {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+body .shell .lab .tiles div:not(.out, .mid) {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--line);
+}
+body .shell .lab .tiles div small {
+  color: inherit;
+}
+
+body .shell main {
+  margin: 0 auto;
+}
+body .shell .viewBody .taskcard .task .check {
+  border: none;
+  background: none;
+  min-width: 40px;
+  min-height: 40px;
+}
+body .shell .taskcard .task .check:before {
+  border: 1px solid var(--edge);
+  inset: 9px;
+  border-radius: 5px;
+}
+body .shell .taskcard .task .check[aria-pressed="true"]:before {
+  background: var(--action);
+  border-color: var(--action);
+}
+body .shell .taskcard .task .check[aria-pressed="true"] svg {
+  color: var(--on);
+}
+body .shell .viewBody .hero .ring {
+  padding: 5px;
+  display: grid;
+  place-items: center;
+}
+body .shell .viewBody .hero .ring b {
+  width: 100%;
+  height: 100%;
+}
+body .shell .desk.todayDesk .hero .ring {
+  display: none;
+}
+body .shell .viewBody .desk.todayDesk .hero > div:first-child {
+  max-width: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+body .shell .viewBody .desk.todayDesk .hero h2 {
+  font-size: 19px;
+  grid-column: 1;
+  margin: 0;
+}
+body .shell .viewBody .desk.todayDesk .hero button {
+  grid-column: 2;
+  grid-row: 1/4;
+}
+body .shell .viewBody .desk.todayDesk .hero p {
+  grid-column: 1;
+  margin: 0;
+  font-size: 13px;
+}
+body .shell .viewBody .desk.todayDesk .hero {
+  padding: 14px 20px;
+}
+body .shell .viewBody .desk.todayDesk .hero small {
+  font-size: 13px;
+}
+body .shell .titleRow p {
+  color: var(--muted);
+}
+body .shell .lessonTabs button[aria-pressed="false"] {
+  font-weight: 500;
+}
+body .shell .studyDesk .lessonCore .lessonTabs {
+  flex-wrap: wrap;
+}
+body .shell .practice .tiles div.out {
+  background: var(--paper);
+  color: var(--muted);
+  border-color: var(--line);
+}
+body .shell .practice .tiles div.out small {
+  color: var(--muted);
+}
+body .findShade {
+  background: color-mix(in srgb, #000 52%, transparent);
+}
+body .findShade section {
+  background: var(--paper);
+  box-shadow: 0 12px 60px #0003;
+}
+body .findShade section > input {
+  margin-bottom: 10px;
+}
+body .findShade section > button:hover {
+  background: var(--tint);
+}
+@media (max-width: 500px) {
+  body .shell .viewBody .desk.todayDesk .hero > div:first-child {
+    display: block;
+  }
+  body .shell .viewBody .desk.todayDesk .hero button {
+    margin-top: 8px;
+  }
+  body .shell .viewBody .desk .lessonCore {
+    padding-inline: 14px;
+  }
+  body .shell .viewBody .desk .lessonCore .lessonBand {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+}
