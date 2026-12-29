@@ -1,0 +1,488 @@
+[
+  {
+    "title": "Writing a program",
+    "foundation": "A program transforms input into output. Start by writing one input and its exact expected output. For the sum of 1, 2 and 3 that output is 6. A variable gives a name to the value you want to keep between instructions. An integer stores whole numbers. Assignment evaluates the right side first, so total = total + x replaces the old total instead of expressing a mathematical equality.",
+    "method": "A loop repeats the same rule for each element. A condition lets you skip some elements. For example, x % 2 == 0 asks if the remainder on division by two is zero. To sum only the even values, put the addition inside that condition. Keep printing outside the loop when you want just one final answer.",
+    "proof": "Before the first pass the sum of no values is zero. If total already equals the sum of the values processed, adding exactly the next value keeps that statement true. At the end all values have contributed once. This kind of fact that stays true is called an invariant.",
+    "name": "Running sum",
+    "explain": "Read the initial zero as an empty answer. The loop binds x to each value in turn. += adds to the saved answer. A built-in sum or reduce performs the same accumulation.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "cost": "One addition per input, with a single running total. We exclude the input itself and assume fixed-width arithmetic.",
+    "edge": "If 100,000 values can each be a billion, their sum can reach 10¹⁴. Use a 64-bit accumulator in C++ from the first addition.",
+    "contest": "For multiple test cases, reset the total inside the test-case loop. Test two cases in a row, including a single negative number.",
+    "extension": {
+      "label": "Count even numbers",
+      "prompt": "Count the even entries of [3, 6, −2, 5]. Zero remainder works for negative even numbers too.",
+      "code": "int count = 0;\nfor (int x : {3, 6, -2, 5}) {\n    if (x % 2 == 0) ++count;\n}\ncout << count;",
+      "run": "O(n)",
+      "memory": "O(1)",
+      "reason": "The loop reads each value once. The count changes only on a match. At every step it equals the number of even values already read.",
+      "output": "2",
+      "steps": [
+        "count = 0|No input has been tested.",
+        "3  →  0|3 leaves a remainder, so skip the increment.",
+        "6  →  1|6 divides evenly. Increase the counter.",
+        "−2  →  2|The sign does not change a zero remainder.",
+        "5  →  2|Skip 5. Print the count after the loop."
+      ],
+      "lines": [1, 3, 3, 3, 5]
+    }
+  },
+  {
+    "title": "Positions, values and prefixes",
+    "foundation": "An array is an ordered sequence. In a zero-based array the index tells you how many elements precede the value. For [4,2,7], index 1 holds 2. A string is also a sequence, but a user-visible character may occupy several code units. These examples use plain ASCII.",
+    "method": "An index gives direct access to an array cell. Finding an unknown value may still require a scan. To find the maximum, initialize best from the first element and compare the remaining values one by one. For a string scan, use the same idea with a count or the length of the current run.",
+    "proof": "After each comparison, best is the largest value in the prefix you have read. A new element either replaces best or cannot improve it. An unseen last value could still be the largest, so inspecting the entire unsorted sequence is necessary.",
+    "name": "Largest value",
+    "explain": "max_element returns an iterator to the largest item. Dereferencing it reads the value. A maximum reduction in other languages maintains the same candidate.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "cost": "A manual scan makes n−1 comparisons and holds one candidate. Spreading an entire array as function arguments can allocate extra memory in JavaScript.",
+    "edge": "An empty sequence has no maximum. Return an explicit empty result or reject the input. Zero is a bad initial value when every number is negative.",
+    "contest": "If many queries ask for sums of slices, pay once for a prefix array. Define endpoints precisely before subtracting.",
+    "extension": {
+      "label": "Prefix sums",
+      "prompt": "Find the sum from index 1 through 3 in [3, −1, 4, 2]. Store the sum of the first i values in p[i].",
+      "code": "vector<int> a{3, -1, 4, 2};\nvector<long long> p(a.size()+1, 0);\nfor (int i=0; i<4; ++i)\n    p[i+1] = p[i] + a[i];\ncout << p[4] - p[1];",
+      "run": "O(n) build, O(1) query",
+      "memory": "O(n)",
+      "reason": "p has one extra cell so that a range starting at zero needs no exception. For inclusive [l,r] subtract p[l] from p[r+1]. Both prefixes include the earlier values, so they cancel.",
+      "output": "5",
+      "steps": [
+        "0|The sum before the first element is zero.",
+        "0 3|Add the first value to create p[1].",
+        "0 3 2|Adding −1 reduces the prefix.",
+        "0 3 2 6|Include the value at index 2.",
+        "0 3 2 6 8|p[4] includes all four elements.",
+        "8 − 3 = 5|Remove the prefix before index 1."
+      ],
+      "lines": [2, 4, 4, 4, 4, 5]
+    }
+  },
+  {
+    "title": "Remembering earlier values",
+    "foundation": "A map associates keys with values. A set records only membership. A frequency table maps each distinct key to its count. Hashing chooses a storage bucket from a key, and equality distinguishes keys that share the bucket.",
+    "method": "Scanning a prefix for an earlier match on every step takes quadratic work. Instead, process one value at a time and keep the earlier values in a table. A missing count is interpreted as zero. For a pair with target t, look up t − x before inserting x.",
+    "proof": "After the first i characters, every stored count equals its frequency in those i characters. Incrementing only the current key preserves all other counts and extends the invariant by one. Looking up before insertion also prevents pairing a position with itself.",
+    "name": "Character counts",
+    "explain": "The keys are letters, not positions. Increment the count for each character. Repeated a updates its existing entry, so three reads create two keys.",
+    "time": "O(n) expected",
+    "space": "O(k)",
+    "cost": "For k distinct keys, each hash operation takes expected constant time. Heavy collisions can degrade the total to O(n²). An ordered tree map instead gives O(n log k) time.",
+    "edge": "A membership test that inserts a default value can silently grow the table. In C++ use find for a read-only test.",
+    "contest": "Count pairs with sum t by adding the number of earlier complements instead of just checking existence. Equal values can form several pairs.",
+    "extension": {
+      "label": "Count matching pairs",
+      "prompt": "How many pairs of different positions sum to 6 in [2, 4, 2, 4]? Equal values can represent different positions.",
+      "code": "unordered_map<int,int> freq;\nlong long pairs = 0;\nfor (int x : {2, 4, 2, 4}) {\n    pairs += freq[6-x];\n    ++freq[x];\n}\ncout << pairs;",
+      "run": "O(n) expected",
+      "memory": "O(n)",
+      "reason": "Read the complement count before inserting x. Each pair is counted once, at its later position. The 64-bit answer can grow quadratically even when the scan is linear on average.",
+      "output": "4",
+      "steps": [
+        "pairs = 0|Start with no earlier positions.",
+        "2:1 pairs:0|No previous 4 can match the first 2.",
+        "2:1 4:1 pairs:1|The first 4 finds one earlier 2.",
+        "2:2 4:1 pairs:2|The second 2 finds one earlier 4.",
+        "2:2 4:2 pairs:4|The last 4 forms two new pairs."
+      ],
+      "lines": [2, 5, 4, 4, 4]
+    }
+  },
+  {
+    "title": "Eliminating pairs",
+    "foundation": "Trying every pair of n values means checking n(n−1)/2 combinations. Sorted order lets you remove a whole row or column of candidates in one comparison. Keep two indices at opposite ends of the array.",
+    "method": "When the sum is too small, the left value is already paired with the largest available value. No smaller partner can help it. Advance left. When the sum is too large, even the smallest available partner cannot rescue the right value. Decrement right.",
+    "proof": "Any valid pair that has not yet been found stays within the two boundaries. Each move discards only impossible pairs. The distance shrinks every time. Once the indices meet there are fewer than two distinct positions.",
+    "name": "Pair with sum nine",
+    "explain": "Read the endpoints, compare their sum with 9 and move only the side ruled out by sorted order. The answer is a pair of indices. Check left < right before reporting success.",
+    "time": "O(n) sorted",
+    "space": "O(1)",
+    "cost": "At most n−1 moves. Sorting unsorted data first adds O(n log n) time and may require storing original indices.",
+    "edge": "For [4] and target 8, using left ≤ right would reuse one item. For [4,4], the two distinct positions are legal.",
+    "contest": "A second form moves both pointers forward. To remove sorted duplicates, let one read the input while the other marks the next output slot.",
+    "extension": {
+      "label": "Compact duplicates",
+      "prompt": "Keep one copy of each value in the sorted array [1,1,2,2,4]. Return the length of the valid prefix.",
+      "code": "vector<int> a{1,1,2,2,4};\nint write = 0;\nfor (int x : a) {\n    if (!write || a[write-1] != x)\n        a[write++] = x;\n}\ncout << write;",
+      "run": "O(n)",
+      "memory": "O(1)",
+      "reason": "The read cursor never trails write. A write can only replace a processed position. Short-circuit evaluation avoids reading index −1 on the first step. Ignore the unused tail.",
+      "output": "3",
+      "steps": [
+        "write = 0|No values have been kept.",
+        "1|Copy the first 1 and advance write.",
+        "1|Skip the second 1 because the last kept value matches.",
+        "1 2|Copy the first 2 into position 1.",
+        "1 2|Reject the duplicate 2.",
+        "1 2 4|Write 4 into position 2. Three positions are valid."
+      ],
+      "lines": [2, 5, 4, 5, 4, 7]
+    }
+  },
+  {
+    "title": "Searching for a boundary",
+    "foundation": "Binary search works when answers change in one direction. In [2,4,7] the question x ≥ 5 produces false, false, true. A lower bound is the first true index, or n if none qualify. Exact membership needs a separate equality check.",
+    "method": "Maintain a half-open interval [lo, hi). Positions before lo fail and positions from hi onward qualify. Start with lo = 0 and hi = n. Choose mid = lo + (hi − lo) / 2 using integer division. Never inspect a[n].",
+    "proof": "If a[mid] is too small, every earlier value also fails. Set lo to mid + 1. Otherwise mid might be the first valid answer, so keep it as hi. These updates shrink even a one-element interval. When lo equals hi there is only one possible boundary.",
+    "name": "First value at least five",
+    "explain": "Compute the insertion position rather than a yes/no answer. In C++, subtract begin from the iterator to get an index. Only read the element if the index is smaller than n.",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "cost": "Each iteration discards about half the remaining positions. Three integers suffice for the iterative search on a random-access array.",
+    "edge": "On [2,5,5,8], equality at index 2 is not enough. Continue left to return index 1. Test an empty array and a target above the maximum.",
+    "contest": "You can search a numeric answer too. Show that if a capacity works, every larger capacity works. Then binary search the first feasible capacity.",
+    "extension": {
+      "label": "Search the answer",
+      "prompt": "Pack [3,2,2,4] in order over at most two days. What is the smallest daily capacity? Each package must fit intact.",
+      "code": "vector<int> a{3,2,2,4};\nint lo=4, hi=11;\nwhile (lo < hi) {\n    int cap=lo+(hi-lo)/2;\n    int days=1, load=0;\n    for (int x : a) {\n        if (load+x > cap) {\n            ++days;\n            load=0;\n        }\n        load += x;\n    }\n    if (days<=2) hi=cap;\n    else lo=cap+1;\n}\ncout << lo;",
+      "run": "O(n log(S + 1))",
+      "memory": "O(1)",
+      "reason": "The lower bound is the heaviest package, the upper bound the total S. Filling each day as far as possible leaves the shortest remaining suffix. Every larger capacity also works, so binary search is valid. Use wide integers for large sums.",
+      "output": "6",
+      "steps": [
+        "lo:4 hi:11|One day at capacity 11 always works.",
+        "cap:7 7 4|Loads [3,2,2] and [4] need two days. Keep 7 as the upper bound.",
+        "cap:5 5 2 4|Three days would be needed. Raise lo to 6.",
+        "cap:6 5 6|Loads [3,2] and [2,4] fit. Lower hi to 6.",
+        "lo:6 hi:6|Capacity 6 works and every smaller value fails."
+      ],
+      "lines": [2, 13, 14, 13, 16]
+    }
+  },
+  {
+    "title": "Pending work and nesting",
+    "foundation": "A stack is a collection where the last item added is the first one removed. Push adds a new top, peek reads it, and pop removes it. A queue would instead serve the oldest entry first.",
+    "method": "Imagine reading ([ ]). The square opening bracket must close before the round one. Store unmatched openings in order. Each closing character must agree with the top. A matching pair can then disappear without changing the order of the remaining openings.",
+    "proof": "The stack holds precisely the still-unmatched openings of the prefix, with the most recent on top. Reject a closing bracket when the stack is empty or the type differs. At the end even one opening left over makes the string invalid.",
+    "name": "Push, inspect and pop",
+    "explain": "Push 2 then 5. The latest entry is 5. In C++ top reads it and pop discards it. In languages where pop returns a value, the two operations can be combined.",
+    "time": "O(n) for n operations",
+    "space": "O(n)",
+    "cost": "A dynamic array supports amortized constant time per push or pop at the back. If nothing closes, all n entries stay pending.",
+    "edge": "Equal counts are insufficient. The string )( has one of each but fails on its first character.",
+    "contest": "For the next larger value, store unresolved indices. A larger incoming value resolves several smaller entries. Each index is pushed once and popped at most once.",
+    "extension": {
+      "label": "Check parentheses",
+      "prompt": "Validate the string (()). Every closing parenthesis must close an earlier opening one.",
+      "code": "stack<char> pending;\nbool ok = true;\nfor (char c : string(\"(())\")) {\n    if (c=='(') pending.push(c);\n    else if (pending.empty()) {\n        ok=false;\n        break;\n    } else pending.pop();\n}\ncout << (ok && pending.empty());",
+      "run": "O(n)",
+      "memory": "O(n)",
+      "reason": "Each character pushes or removes at most one entry. The empty check protects pop. The last check rejects leftover openings. For a single bracket type, a depth counter can replace the stack.",
+      "output": "1",
+      "steps": [
+        "empty|No unmatched openings.",
+        "(|Push the first opening.",
+        "( (|The second opening is the new top.",
+        "(|The first close consumes the latest opening.",
+        "empty|The second closes the outer pair. Print 1 for true."
+      ],
+      "lines": [1, 4, 4, 8, 10]
+    }
+  },
+  {
+    "title": "Trees as smaller trees",
+    "foundation": "A rooted tree has one designated root. Every other node has one parent and a unique path to the root. Children of a node define separate subtrees. A leaf has no children. Depth counts distance from the root, while height looks downwards.",
+    "method": "Choose units before coding. Here an empty subtree has height zero and a leaf has height one. Ask each child for its height, choose the maximum, then add one for the current node. Computing the parent after its children is postorder traversal.",
+    "proof": "Every path down starts at the node and either ends there or continues through one child. The longest child path plus the current node is therefore exactly the answer. Subtrees do not overlap, so each node is processed once.",
+    "name": "Height in nodes",
+    "explain": "Each call keeps a local maximum that starts at zero. A leaf returns one. The parent waits for both child results, then returns one plus the larger value.",
+    "time": "O(n)",
+    "space": "O(h)",
+    "cost": "There are n nodes and n−1 child links. At most h calls are active at once. A chain can have height n.",
+    "edge": "If the input lists both directions of an edge, exclude the parent. A rooted children list already does this. For a very long chain use an explicit stack.",
+    "contest": "For subtree sizes, replace max with addition and include the node itself. A preprocessing pass then answers a size query in constant time.",
+    "extension": {
+      "label": "Subtree sizes",
+      "prompt": "Node 0 has children 1 and 2. Node 1 has child 3. Count all descendants including the node itself.",
+      "code": "vector<vector<int>> child{{1,2},{3},{},{}};\nvector<int> sizeAt(4);\nfunction<int(int)> dfs = [&](int v) {\n    int size=1;\n    for (int w : child[v])\n        size += dfs(w);\n    return sizeAt[v]=size;\n};\ndfs(0);\ncout << sizeAt[1];",
+      "run": "O(n)",
+      "memory": "O(n + h)",
+      "reason": "Start every subtree at one for its root. Add exactly one result per child, then cache the total for future queries. The array has n entries, and h is the maximum active recursion depth.",
+      "output": "2",
+      "steps": [
+        "0 → 1 → 3|Descend before combining answers.",
+        "3:1|Node 3 is a leaf.",
+        "3:1 1:2|Node 1 counts itself and node 3.",
+        "3:1 1:2 2:1|The second child of 0 is a leaf.",
+        "0:4 1:2 2:1 3:1|The root covers all four nodes. Read the stored result for node 1."
+      ],
+      "lines": [9, 7, 6, 7, 10]
+    }
+  },
+  {
+    "title": "Vertices, edges and reachability",
+    "foundation": "A graph is a collection of vertices connected by edges. Edges can be directed or undirected. An adjacency list stores the neighbours of each vertex. An undirected edge normally appears in both lists.",
+    "method": "Depth-first search follows a path until it cannot extend, then backtracks. Breadth-first search uses a queue and processes vertices in increasing numbers of edges from the source. Use BFS for shortest paths when every edge costs one.",
+    "proof": "A discovered vertex has a path from the source because it was reached along an edge from a discovered neighbour. Conversely, if a reachable vertex were missed, the first missed vertex on its path would have a processed predecessor. Scanning that predecessor would discover it.",
+    "name": "Reachability in a cycle",
+    "explain": "Begin at 0 and visit 1. The edge back to 0 leads to a known vertex, so do not explore it again. Count unique vertices rather than edges.",
+    "time": "O(V + E)",
+    "space": "O(V)",
+    "cost": "With a visited array and marking on discovery, scan each adjacency list once. V counts vertices and E counts edges. The input lists themselves occupy O(V + E).",
+    "edge": "One search need not visit disconnected components. Start a new search from every remaining unvisited vertex to count components.",
+    "contest": "For a grid, treat passable cells as vertices. Generate neighbours from the four directions instead of allocating an edge list. Check bounds before indexing.",
+    "extension": {
+      "label": "Shortest unweighted path",
+      "prompt": "Find the fewest edges from 0 to 3 when 0 points to 1 and 2, and both of them point to 3.",
+      "code": "vector<vector<int>> g{{1,2},{3},{3},{}};\nvector<int> d(4,-1);\nqueue<int> q;\nq.push(0);\nd[0]=0;\nwhile (!q.empty()) {\n    int v=q.front(); q.pop();\n    for (int w:g[v]) if (d[w]==-1) {\n        d[w]=d[v]+1;\n        q.push(w);\n    }\n}\ncout << d[3];",
+      "run": "O(V + E)",
+      "memory": "O(V)",
+      "reason": "The queue processes shorter paths first. Setting the distance before enqueueing prevents repeated work. A distance of −1 after the loop means unreachable. Weighted edges need a different rule.",
+      "output": "2",
+      "steps": [
+        "0 −1 −1 −1|Distances start unknown except for the source. Queue contains 0.",
+        "0 1 1 −1|Process 0 and enqueue 1 and 2.",
+        "0 1 1 2|Process 1. Vertex 3 is first reached at distance two.",
+        "0 1 1 2|Process 2. Skip 3 because its distance is already set.",
+        "0 1 1 2|Process 3. The queue is empty. Read d[3]."
+      ],
+      "lines": [5, 10, 9, 8, 13]
+    }
+  },
+  {
+    "title": "Solving overlapping subproblems",
+    "foundation": "Recursion can ask the same question many times. Dynamic programming gives each distinct question a state, stores its answer and reuses it. A state must include everything about the past that changes which future moves are legal.",
+    "method": "Let ways[i] count paths to step i with moves of one or two. There is one way to stay at step zero, the empty path. There is one way to reach step one. For larger i group paths by the final move. The previous step must be i−1 or i−2.",
+    "proof": "The two groups cannot overlap because their last moves differ. Removing that move gives a path counted by a smaller state. Thus ways[i] = ways[i−1] + ways[i−2]. Evaluate smaller indices first. Memoization instead computes missing states on demand.",
+    "name": "Climb three steps",
+    "explain": "Keep the last two answers in a and b. Compute the new answer before overwriting either. Shift b into a and the new value into b. Return b for positive n.",
+    "time": "O(n)",
+    "space": "O(1) words",
+    "cost": "Each step takes a constant number of operations. Only the two previous answers are needed. Large exact counts may exceed fixed-width integers.",
+    "edge": "Starting ways[0] at zero loses the direct jump to step two. For modular counts reduce after every addition. For minimum costs use min, not sum.",
+    "contest": "Write a small table first. Compare the result with exhaustive enumeration on tiny inputs before compressing it to a rolling state.",
+    "extension": {
+      "label": "Minimum coins",
+      "prompt": "Make 6 using as few coins of value 1, 3 or 4 as possible. Each denomination can be used repeatedly.",
+      "code": "int target=6;\nvector<int> dp(target+1,target+1);\ndp[0]=0;\nfor (int s=1; s<=target; ++s)\n    for (int c : {1,3,4})\n        if (c<=s)\n            dp[s]=min(dp[s],1+dp[s-c]);\ncout << dp[target];",
+      "run": "O(target × denominations)",
+      "memory": "O(target)",
+      "reason": "Choose the last coin and minimize the cost of the remainder plus one. Initializing to target+1 represents an impossible count for positive integer coins. Here coin 1 makes every amount reachable.",
+      "output": "2",
+      "steps": [
+        "0|Zero coins make zero.",
+        "0 1|Use one coin of value 1.",
+        "0 1 2|Only two ones work.",
+        "0 1 2 1|One 3 improves on three ones.",
+        "0 1 2 1 1|One 4 is optimal.",
+        "0 1 2 1 1 2|Use 4 and 1.",
+        "0 1 2 1 1 2 2|Two 3s beat 4 and two 1s."
+      ],
+      "lines": [3, 7, 7, 7, 7, 7, 7]
+    }
+  },
+  {
+    "title": "Making an irreversible choice",
+    "foundation": "Greedy algorithms commit to a local choice without exploring alternatives. Start by specifying the objective and which choices are legal. Buying exactly two items at minimum total price differs from maximizing the value of a shopping basket.",
+    "method": "For equal-benefit items with independent nonnegative prices, take the cheapest remaining item. Sort first, then scan. If maximizing the number bought under a budget, stop when even the cheapest remaining item is unaffordable.",
+    "proof": "Suppose an optimal selection omits a cheaper available item. Swap out any more expensive chosen item for the cheaper one. The selection remains legal and its cost cannot increase. Repeating the exchange produces the cheapest prefix.",
+    "name": "Buy two items",
+    "explain": "Sort 5, 1, 3 into 1, 3, 5. Select positions zero and one. The example assumes at least two prices. Returning their sum gives the minimum total.",
+    "time": "O(n log n)",
+    "space": "O(n) upper bound",
+    "cost": "Comparison sorting dominates the scan. A sorted copy costs linear memory. Typical in-place C++ sort uses logarithmic stack space. For just two items, tracking two minima takes linear time.",
+    "edge": "With coins 1, 3, 4 and target 6, taking 4 first needs three coins. Two 3s are better. A plausible greedy rule still needs a proof.",
+    "contest": "For non-overlapping intervals, choosing earliest finish leaves as much time as possible. Sort by the end and explicitly decide whether touching endpoints are allowed.",
+    "extension": {
+      "label": "Schedule more meetings",
+      "prompt": "Select the maximum number of meetings from [1,4), [2,3), [3,5), [5,7). Touching endpoints are allowed.",
+      "code": "vector<pair<int,int>> jobs{\n    {4,1},{3,2},{5,3},{7,5}\n};\nsort(jobs.begin(),jobs.end());\nint endTime=0, count=0;\nfor (auto [finish,start] : jobs)\n    if (start>=endTime) {\n        ++count;\n        endTime=finish;\n    }\ncout << count;",
+      "run": "O(n log n)",
+      "memory": "O(log n) typical sort stack",
+      "reason": "Store finish first so pair ordering sorts by it. Replacing the first chosen meeting by the earliest finisher can only free time for later meetings. This example assumes nonnegative start times and equal benefits.",
+      "output": "3",
+      "steps": [
+        "[2,3) [1,4) [3,5) [5,7)|Sort by finishing time.",
+        "end:3 count:1|Accept the first available meeting.",
+        "end:3 count:1|Reject [1,4) because 1 is before 3.",
+        "end:5 count:2|A start at 3 is allowed.",
+        "end:7 count:3|Start at 5, just as the previous meeting ends."
+      ],
+      "lines": [4, 9, 7, 9, 9]
+    }
+  },
+  {
+    "title": "Putting items in order",
+    "foundation": "Sorting rearranges values under a comparison rule. A nondecreasing sequence allows equality. A stable sort also preserves the original order of equal keys. This matters when rows carry labels or earlier sorting decisions.",
+    "method": "To understand the mechanics, grow a sorted prefix. In insertion sort, save the next value, move larger neighbours right, then fill the gap. In selection sort, find the minimum of the unsorted suffix and swap it into the next slot.",
+    "proof": "In insertion sort the prefix starts with one sorted item. Shifting only strictly larger values preserves order among equal keys and creates exactly the correct gap. After inserting the last item, the sorted prefix is the entire sequence.",
+    "name": "Order three values",
+    "explain": "The library sort receives numeric values. The trace shows one possible ordering process. A library is free to compare in a different order. In JavaScript supply a numeric comparator to avoid text ordering.",
+    "time": "O(n log n) typical",
+    "space": "O(n) upper bound",
+    "cost": "General-purpose comparison sorts commonly use n log n comparisons. A sorted copy takes O(n) extra memory. The second example uses a different algorithm with its own costs.",
+    "edge": "A comparator must return false when comparing an item to itself. In C++ using ≤ in place of < breaks that contract.",
+    "contest": "Once sorted, equal values are adjacent. Counting runs can replace a hash table. If original indices matter, sort value and index pairs.",
+    "extension": {
+      "label": "Insertion sort",
+      "prompt": "Sort [5,2,4,1] in place by inserting one item at a time into a sorted prefix.",
+      "code": "vector<int> a{5,2,4,1};\nfor (int i=1; i<4; ++i) {\n    int x=a[i], j=i;\n    while (j>0 && a[j-1]>x) {\n        a[j]=a[j-1];\n        --j;\n    }\n    a[j]=x;\n}\nfor (int x:a) cout << x << \" \";",
+      "run": "O(n²) worst, O(n) sorted",
+      "memory": "O(1)",
+      "reason": "Save x before shifting to avoid losing it. The strict comparison leaves earlier equal values before x. In reverse order the shifts total 1 + 2 + … + n−1.",
+      "output": "1 2 4 5",
+      "steps": [
+        "5 2 4 1|The first cell is a sorted prefix.",
+        "_ 5 4 1|Save 2 and move 5 right.",
+        "2 5 4 1|Fill the gap with 2.",
+        "2 4 5 1|Save 4, shift 5 and insert after 2.",
+        "_ 2 4 5|Save 1 and shift all three larger items.",
+        "1 2 4 5|Fill the first position. The prefix now covers the input."
+      ],
+      "lines": [1, 5, 8, 8, 5, 8]
+    }
+  },
+  {
+    "title": "Following links",
+    "foundation": "A node holds a value and a link to the next node. The head points to the first node. A null link marks the end. Nodes can live far apart in memory, so moving to position i requires following preceding links.",
+    "method": "Keep a separate cursor so the head remains available. While the cursor is not null, read its value, use it once and move to its successor. To insert after a known node, connect the new node to its old successor before changing the old link.",
+    "proof": "At each loop boundary the cursor points at the first unprocessed node. Moving forward extends the processed prefix by one. For an acyclic list each move reduces the remaining length. A cycle would violate the stopping argument.",
+    "name": "Sum a list",
+    "explain": "Head holds 4 and points to the node holding 7. Add the value before moving the cursor. The final null link contains no value to add.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "cost": "The loop follows each link once and keeps just a cursor and total. Existing nodes are part of the input.",
+    "edge": "Save the next pointer before reversing a link. Otherwise the remainder of the original list may become unreachable. Handle an empty head without dereferencing it.",
+    "contest": "To detect a cycle, move one pointer by one link and another by two. Inside a cycle the faster pointer closes the relative distance one step at a time.",
+    "extension": {
+      "label": "Reverse a list",
+      "prompt": "Reverse 4 → 7 → 9 in place, then print the new head value.",
+      "code": "struct Node { int x; Node* next; };\nNode c{9,nullptr}, b{7,&c}, a{4,&b};\nNode *prev=nullptr, *cur=&a;\nwhile (cur) {\n    Node *next=cur->next;\n    cur->next=prev;\n    prev=cur;\n    cur=next;\n}\nif (prev) cout << prev->x;",
+      "run": "O(n)",
+      "memory": "O(1)",
+      "reason": "Save the successor, reverse the current edge, then move both cursors. prev always heads the reversed prefix, and cur heads the untouched suffix. The nodes themselves are reused.",
+      "output": "9",
+      "steps": [
+        "∅ / 4→7→9|The slash separates the reversed and unread lists.",
+        "4 / 7→9|Save 7 before changing 4 to point at null.",
+        "7→4 / 9|Save 9, then point 7 to 4.",
+        "9→7→4 / ∅|Reverse the last edge. cur is null and prev holds the new head."
+      ],
+      "lines": [3, 6, 6, 10]
+    }
+  },
+  {
+    "title": "Keeping the next priority ready",
+    "foundation": "A binary heap is a complete tree packed into an array. In a min-heap each parent is no larger than its children. For a zero-based index i, children are 2i+1 and 2i+2. The parent of a nonroot node is floor((i−1)/2).",
+    "method": "Insert at the end to keep the tree complete. While the new item is smaller than its parent, swap upward. To remove the minimum, put the last element at the root and repeatedly exchange it with the smaller child if needed.",
+    "proof": "Following parent links from any node reaches the root through values that never increase. This proves the root is a minimum. After insertion only ancestors of the new node can violate the ordering, so only one path needs repair.",
+    "name": "Smallest pending item",
+    "explain": "Insert 9, 2 and 5. The smaller 2 rises above 9. The 5 remains under 2. Reading the root gives 2 without scanning all stored values.",
+    "time": "O(n log n) repeated inserts",
+    "space": "O(n)",
+    "cost": "One push or removal costs O(log n) worst case. Peek is O(1). Building bottom-up with heapify takes O(n), which differs from inserting individually.",
+    "edge": "The backing array is not fully sorted. Only the root is guaranteed to be globally minimal. C++ priority_queue defaults to a max-heap.",
+    "contest": "Keep the largest k scores in a min-heap of at most k entries. Evict the smallest whenever the heap grows too large. Its final root is the kth largest.",
+    "extension": {
+      "label": "Second largest in a stream",
+      "prompt": "Read 9, 2, 5, 8. Keep only the two largest values so far, including repeated values.",
+      "code": "priority_queue<int, vector<int>,\n    greater<int>> q;\nfor (int x : {9,2,5,8}) {\n    q.push(x);\n    if (q.size()>2) q.pop();\n}\ncout << q.top();",
+      "run": "O(n log(k + 1))",
+      "memory": "O(k)",
+      "reason": "With k = 2 the smallest retained value is second largest. An evicted item already has k others at least as large, so it can never be needed. Check n ≥ k before reading a result.",
+      "output": "8",
+      "steps": [
+        "9|Until the heap fills, keep every item.",
+        "2 9|The root 2 is the smaller retained score.",
+        "5 9|Insert 5 and evict 2.",
+        "8 9|Insert 8 and evict 5. Return the root 8."
+      ],
+      "lines": [4, 4, 5, 7]
+    }
+  },
+  {
+    "title": "Exploring a decision tree",
+    "foundation": "A recursive call solves a smaller instance and returns to its caller. Each call has its own parameters and local variables. Choose a base case that needs no further calls and a measure that shrinks on every branch.",
+    "method": "For a subset of n distinct positions, decide once per position whether to skip or take it. A call with index i considers the suffix starting at i. At i = n there is one completed choice, including the path that selected nothing.",
+    "proof": "Every subset determines exactly one yes/no sequence. The skip and take branches are disjoint and together cover every possibility. When enumerating with a shared path, undo each push before the next sibling explores its choices.",
+    "name": "Count all subsets",
+    "explain": "The base case returns one completion. The two recursive calls count skip and take independently. For counting alone their values coincide, but they represent different choices.",
+    "time": "O(2ⁿ) calls",
+    "space": "O(n) stack",
+    "cost": "There are 2ⁿ leaves but only n+1 calls on one active path. Copying every subset to an output list can take O(n·2ⁿ) additional time and space.",
+    "edge": "For zero items the empty subset still exists. Failing to undo a shared choice causes values to leak into other branches.",
+    "contest": "Prune a branch only if no possible continuation can succeed. A sum above the target allows pruning with nonnegative additions, but negative choices can reduce it.",
+    "extension": {
+      "label": "Generate binary strings",
+      "prompt": "List the length-two strings of zeroes and ones in dictionary order.",
+      "code": "string path;\nfunction<void()> visit = [&]() {\n    if (path.size()==2) {\n        cout << path << \" \";\n        return;\n    }\n    for (char c : string(\"01\")) {\n        path.push_back(c);\n        visit();\n        path.pop_back();\n    }\n};\nvisit();",
+      "run": "O(n·2ⁿ) including printing",
+      "memory": "O(n)",
+      "reason": "Append one symbol, explore every continuation, then remove that symbol. Printing a length-n string at each of the 2ⁿ leaves costs more than merely counting the leaves. Output is streamed.",
+      "output": "00 01 10 11",
+      "steps": [
+        "∅|Start with an empty path.",
+        "0 → 00|Choose zero twice. Print 00.",
+        "0 → 01|Undo the last zero and try one. Print 01.",
+        "∅ → 1|Undo twice before exploring the other first digit.",
+        "1 → 10|Append zero and print 10.",
+        "1 → 11|Undo and append one. Print 11.",
+        "∅|Both branches are complete and the shared path is empty."
+      ],
+      "lines": [13, 4, 4, 10, 4, 4, 10]
+    }
+  },
+  {
+    "title": "Reusing a contiguous range",
+    "foundation": "A subarray contains consecutive elements. A subsequence may skip positions. Sliding windows are useful when consecutive ranges overlap enough to update an answer by removing the outgoing element and adding the incoming one.",
+    "method": "For fixed length k, build the first sum from k values. Moving one step right preserves the middle k−1 values. Subtract the old left value and add the new right value. For a variable length, state exactly when the left boundary must move.",
+    "proof": "The initial sum covers exactly the first window. Subtracting and adding the two boundary values preserves this fact for the next window. This works even with negatives. Variable-size sum rules often require nonnegative values to make shrinking predictable.",
+    "name": "Two adjacent sums",
+    "explain": "Start with 1 + 3 = 4. The next window drops 1 and gains 2, leaving 5. Print after initialization and after each completed shift.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "cost": "Initialization takes k additions and there are n−k shifts. With a random-access input only the sum and indices are needed. A stream may need a queue of k values.",
+    "edge": "Require 1 ≤ k ≤ n. For maximum sums on negative arrays initialize best from the first window rather than zero.",
+    "contest": "For a string with no repeated characters, maintain a set for the current window. Remove from the left until the new character can enter without a duplicate.",
+    "extension": {
+      "label": "Longest affordable segment",
+      "prompt": "Find the longest contiguous segment with sum at most 5 in [2,1,3,1,1]. The values are nonnegative.",
+      "code": "vector<int> a{2,1,3,1,1};\nint left=0, sum=0, best=0;\nfor (int r=0; r<5; ++r) {\n    sum += a[r];\n    while (sum>5) sum-=a[left++];\n    best=max(best,r-left+1);\n}\ncout << best;",
+      "run": "O(n)",
+      "memory": "O(1)",
+      "reason": "Each endpoint advances at most n times. Nonnegative values mean extending right cannot rescue a discarded start. Once the window fits, it is the longest valid one ending at r.",
+      "output": "3",
+      "steps": [
+        "2|Sum 2. Best length is one.",
+        "2 1|Sum 3. Best length becomes two.",
+        "2 1 3|Sum 6 exceeds the budget. Shrink before scoring.",
+        "1 3|Removing 2 restores validity. Best stays two.",
+        "1 3 1|Sum 5. Keep all three values.",
+        "3 1 1|Append the final 1 and drop the leftmost 1. Best stays three."
+      ],
+      "lines": [4, 6, 4, 5, 6, 5]
+    }
+  },
+  {
+    "title": "Estimating cost before coding",
+    "foundation": "Call the input size n. Time complexity describes how the number of operations grows with n. Auxiliary space measures extra memory live at the busiest moment, excluding input and normally output. Count recursion frames as memory too.",
+    "method": "A scan of n values and then another scan takes 2n visits. Big O ignores the constant factor. Two nested full scans take n² visits. A loop that halves the remaining input takes roughly log₂ n iterations because after k steps at most n/2ᵏ remains.",
+    "proof": "For n = 100,000, n² is ten billion pairs. By comparison log₂ n is about 17. This is a reason to look for sorting or a single pass, not a guarantee about wall-clock speed. Consider the sum of input sizes over all test cases.",
+    "name": "Counting visits",
+    "explain": "Each pass increments steps exactly once. Changing 8 to n makes the dependence visible. The counter does not store the visited items.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "cost": "The literal demonstration has fixed size. These bounds describe the family of inputs when the loop limit varies. A second array of length n would change space to O(n).",
+    "edge": "Nested loops do not always mean n². If an inner pointer never moves backwards and advances at most n times in total, the combined work can be linear.",
+    "contest": "Compare two approaches by writing the size limit, the number of iterations, the cost per iteration and peak live memory. Multiply only when work is repeated independently.",
+    "extension": {
+      "label": "Repeated halving",
+      "prompt": "Count the number of whole-number halvings required to reduce 20 to 1.",
+      "code": "int n=20, steps=0;\nwhile (n>1) {\n    n/=2;\n    ++steps;\n}\ncout << steps;",
+      "run": "O(log n)",
+      "memory": "O(1)",
+      "reason": "For positive n, integer division drops the fractional part. After k updates the value is floor(n / 2ᵏ). The exact count is floor(log₂ n). Only the current size and step count are live.",
+      "output": "4",
+      "steps": [
+        "20|Before the loop, steps is zero.",
+        "10|First division gives 10.",
+        "5|Second division gives 5.",
+        "2|Integer division rounds 2.5 down to 2.",
+        "1|Stop after four divisions."
+      ],
+      "lines": [1, 3, 3, 3, 6]
+    }
+  }
+]

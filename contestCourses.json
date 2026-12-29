@@ -1,0 +1,368 @@
+[
+  {
+    "name": "Luv · Competitive Programming",
+    "playlist": "PLauivoElc3ggagradg8MfOZreCMmXMmJ-",
+    "videos": [
+      {
+        "id": "lHJcLLsre70",
+        "position": 4,
+        "topic": 0,
+        "title": "C++ basics"
+      },
+      {
+        "id": "9S-b52CSCbQ",
+        "position": 5,
+        "topic": 0,
+        "title": "Overflow and precision"
+      },
+      {
+        "id": "AxB78suyqr8",
+        "position": 6,
+        "topic": 0,
+        "title": "Conditions and loops"
+      },
+      {
+        "id": "abZEVCRYZP8",
+        "position": 7,
+        "topic": 1,
+        "title": "Strings and input"
+      },
+      {
+        "id": "EEEa0u0ZQio",
+        "position": 9,
+        "topic": 1,
+        "title": "Array limits"
+      },
+      {
+        "id": "BMc9hB4hvXU",
+        "position": 14,
+        "topic": 0,
+        "title": "Judge verdicts"
+      },
+      {
+        "id": "M0tgJaQAo60",
+        "position": 15,
+        "topic": 15,
+        "title": "Constraints and running time"
+      },
+      {
+        "id": "bvskLsirgrk",
+        "position": 16,
+        "topic": 15,
+        "title": "Memory limits"
+      },
+      {
+        "id": "efET3lxYCkM",
+        "position": 18,
+        "topic": 2,
+        "title": "Frequency tables"
+      },
+      {
+        "id": "nZe7P674xZo",
+        "position": 20,
+        "topic": 1,
+        "title": "Prefix sums"
+      },
+      {
+        "id": "d59iXqly5FY",
+        "position": 25,
+        "topic": 13,
+        "title": "Recursion"
+      },
+      {
+        "id": "cWvruDR-hJA",
+        "position": 27,
+        "topic": 10,
+        "title": "Merge and selection sort"
+      },
+      {
+        "id": "R5BEcvTVZj0",
+        "position": 28,
+        "topic": 0,
+        "title": "STL overview"
+      },
+      {
+        "id": "udExMlaR_nA",
+        "position": 29,
+        "topic": 1,
+        "title": "Pairs and vectors"
+      },
+      {
+        "id": "okLflHtlCuk",
+        "position": 34,
+        "topic": 2,
+        "title": "Unordered maps"
+      },
+      {
+        "id": "7mx2BasNK0w",
+        "position": 35,
+        "topic": 2,
+        "title": "Sets and multisets"
+      },
+      {
+        "id": "JK1oBTQRWRA",
+        "position": 38,
+        "topic": 5,
+        "title": "Stacks and queues"
+      },
+      {
+        "id": "q-JB0hYyouo",
+        "position": 39,
+        "topic": 5,
+        "title": "Bracket matching"
+      },
+      {
+        "id": "T-E3hWEPWWU",
+        "position": 40,
+        "topic": 5,
+        "title": "Next greater element"
+      },
+      {
+        "id": "zI9wlhwMZpk",
+        "position": 41,
+        "topic": 10,
+        "title": "Standard sort"
+      },
+      {
+        "id": "3pvZhwp0U9w",
+        "position": 42,
+        "topic": 10,
+        "title": "Comparators"
+      },
+      {
+        "id": "Cg7SI0WtmXY",
+        "position": 43,
+        "topic": 4,
+        "title": "Bounds in the STL"
+      },
+      {
+        "id": "4KpSXSIPH2s",
+        "position": 47,
+        "topic": 13,
+        "title": "Backtracking"
+      },
+      {
+        "id": "u0e29JIdxZU",
+        "position": 48,
+        "topic": 13,
+        "title": "Generate subsets"
+      },
+      {
+        "id": "egRrgj8JOdY",
+        "position": 50,
+        "topic": 4,
+        "title": "Binary search"
+      },
+      {
+        "id": "gcYvFVZ_LUA",
+        "position": 51,
+        "topic": 4,
+        "title": "Implement bounds"
+      },
+      {
+        "id": "JAfJssvFgDI",
+        "position": 53,
+        "topic": 4,
+        "title": "Searching a predicate"
+      },
+      {
+        "id": "DYwhXwGj1L4",
+        "position": 58,
+        "topic": -1,
+        "title": "Binary numbers"
+      },
+      {
+        "id": "SFOlkUnjtA4",
+        "position": 61,
+        "topic": -1,
+        "title": "XOR"
+      },
+      {
+        "id": "utZcJ0leZ_g",
+        "position": 64,
+        "topic": -1,
+        "title": "GCD and LCM"
+      },
+      {
+        "id": "j8Y1fDgFnsI",
+        "position": 71,
+        "topic": -1,
+        "title": "Prime factors"
+      },
+      {
+        "id": "T8PaMnb0GPo",
+        "position": 72,
+        "topic": -1,
+        "title": "Sieve of Eratosthenes"
+      },
+      {
+        "id": "NVScSdGKlUI",
+        "position": 82,
+        "topic": 6,
+        "title": "Tree and graph vocabulary"
+      },
+      {
+        "id": "ZT2o8iDCk6o",
+        "position": 83,
+        "topic": 7,
+        "title": "Represent a graph"
+      },
+      {
+        "id": "9_ftWKch6vI",
+        "position": 84,
+        "topic": 7,
+        "title": "Depth-first search"
+      },
+      {
+        "id": "zBbRgLpeZus",
+        "position": 85,
+        "topic": 7,
+        "title": "Components and cycles"
+      },
+      {
+        "id": "i_FktdKVXDc",
+        "position": 87,
+        "topic": 6,
+        "title": "Tree DFS"
+      },
+      {
+        "id": "m8qXEz1Xe8w",
+        "position": 89,
+        "topic": 6,
+        "title": "Tree diameter"
+      },
+      {
+        "id": "M8jdDR5kV3k",
+        "position": 92,
+        "topic": 7,
+        "title": "Breadth-first search"
+      },
+      {
+        "id": "WOV3LYhPews",
+        "position": 93,
+        "topic": 7,
+        "title": "Shortest unweighted paths"
+      },
+      {
+        "id": "F3PNsWE6_hM",
+        "position": 96,
+        "topic": 7,
+        "title": "Dijkstra"
+      },
+      {
+        "id": "zEAmQqOpfzM",
+        "position": 99,
+        "topic": 7,
+        "title": "Disjoint sets"
+      }
+    ]
+  },
+  {
+    "name": "Errichto · Algo Lectures",
+    "playlist": "PLl0KD3g-oDOHpWRyyGBUJ9jmul0lUOD80",
+    "videos": [
+      {
+        "id": "xXKL9YBWgCY",
+        "position": 1,
+        "topic": -1,
+        "title": "Bitwise operations"
+      },
+      {
+        "id": "jqJ5s077OKo",
+        "position": 2,
+        "topic": -1,
+        "title": "C++ bitsets"
+      },
+      {
+        "id": "GU7DpgHINWQ",
+        "position": 3,
+        "topic": 4,
+        "title": "Binary search"
+      },
+      {
+        "id": "YBSt1jYwVfU",
+        "position": 4,
+        "topic": 8,
+        "title": "Dynamic programming I"
+      },
+      {
+        "id": "1mtvm2ubHCY",
+        "position": 5,
+        "topic": 8,
+        "title": "Dynamic programming II"
+      },
+      {
+        "id": "pwpOC1dph6U",
+        "position": 6,
+        "topic": 8,
+        "title": "Dynamic programming III"
+      },
+      {
+        "id": "JXTVOyQpSGM",
+        "position": 8,
+        "topic": 0,
+        "title": "Test a solution"
+      },
+      {
+        "id": "0r2D32esF3Y",
+        "position": 9,
+        "topic": -1,
+        "title": "Randomized algorithms I"
+      },
+      {
+        "id": "GS2MxmorEzc",
+        "position": 10,
+        "topic": -1,
+        "title": "Randomized algorithms II"
+      },
+      {
+        "id": "U_h3IjreRek",
+        "position": 11,
+        "topic": -1,
+        "title": "Sums and expectation"
+      },
+      {
+        "id": "HDk6zQw0Rdo",
+        "position": 12,
+        "topic": -1,
+        "title": "Expected value"
+      },
+      {
+        "id": "7hFWrKa6yRM",
+        "position": 13,
+        "topic": 9,
+        "title": "Exchange arguments I"
+      },
+      {
+        "id": "gXxu-Cr4b4c",
+        "position": 14,
+        "topic": 9,
+        "title": "Exchange arguments II"
+      },
+      {
+        "id": "oib-XsjFa-M",
+        "position": 15,
+        "topic": 6,
+        "title": "Binary lifting"
+      },
+      {
+        "id": "dOAxrhAUIhA",
+        "position": 16,
+        "topic": 6,
+        "title": "Lowest common ancestor"
+      },
+      {
+        "id": "0jWeUdxrGm4",
+        "position": 17,
+        "topic": -1,
+        "title": "Sparse tables"
+      },
+      {
+        "id": "PhgtNY_-CiY",
+        "position": 18,
+        "topic": 1,
+        "title": "Prefix sums"
+      }
+    ]
+  }
+]

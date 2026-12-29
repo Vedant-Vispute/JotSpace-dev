@@ -1445,6 +1445,7 @@ function App() {
         go,
         tick,
       }}
+      lecturePart={lecturePart}
       video={<Lecture i={topic} c={c} part={lecturePart} material={material} />}
     />
   );

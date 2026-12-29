@@ -68,8 +68,8 @@ export const topics = [
     "Starting at 0 on 0 → 1 → 0 reaches two distinct vertices.",
     "O(V + E)",
     "tWVWeAqZ0WU",
-    "g=[[1],[0]]; seen=set(); q=[0]\nwhile q:\n v=q.pop()\n if v not in seen: seen.add(v); q.extend(g[v])\nprint(len(seen))",
-    "let g=[[1],[0]],s=new Set(),q=[0]; while(q.length){let v=q.pop(); if(!s.has(v)){s.add(v);q.push(...g[v])}}console.log(s.size)",
+    "g=[[1],[0]]\nseen=[True,False]\nq=[0]\nwhile q:\n    v=q.pop()\n    for w in g[v]:\n        if not seen[w]:\n            seen[w]=True\n            q.append(w)\nprint(sum(seen))",
+    "const g=[[1],[0]],seen=[true,false],q=[0];\nwhile(q.length){\n  const v=q.pop();\n  for(const w of g[v]) if(!seen[w]){\n    seen[w]=true; q.push(w);\n  }\n}\nconsole.log(seen.filter(Boolean).length);",
   ],
   [
     "Dynamic programming",
@@ -113,7 +113,7 @@ export const topics = [
     "Insert 9, 2 and 5. The first item removed is 2.",
     "O(log n) insertion",
     "wptevk0bshY",
-    "import heapq\na=[9,2,5]\nheapq.heapify(a)\nprint(heapq.heappop(a))",
+    "import heapq\na=[]\nfor x in [9,2,5]:\n    heapq.heappush(a,x)\nprint(a[0])",
     "let heap=[];\nfor(let x of [9,2,5]) {\n  let i=heap.push(x)-1;\n  while(i>0){let p=(i-1)>>1;\n    if(heap[p]<=x) break;\n    heap[i]=heap[p];i=p;heap[i]=x;\n  }\n}\nconsole.log(heap[0])",
   ],
   [

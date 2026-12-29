@@ -1,3 +1,4 @@
+import { LanguageTheory, LanguageWalk } from "./LanguageWalk";
 import { challenges } from "./Challenges";
 import { cppMastery } from "./Patterns";
 import React, { useState, useEffect } from "react";
@@ -553,7 +554,8 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
                           setStlRes("");
                         }}
                       >
-                        {d} drill {s.notes["stl-" + stlIdx + "-" + d] ? "✓" : ""}
+                        {d} drill{" "}
+                        {s.notes["stl-" + stlIdx + "-" + d] ? "✓" : ""}
                       </button>
                     ))}
                   </div>
@@ -614,6 +616,7 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
           <>
             <h3>How it works</h3>
             <p>{why}</p>
+            <LanguageTheory i={i} lang={lang} />
             <h3>Think it through</h3>
             <p>{extra}</p>
             <details>
@@ -624,11 +627,7 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
         ) : tab === "Examples" ? (
           <>
             <p>{why}</p>
-            <CodePanel lang={lang}>{code}</CodePanel>
-            <p>
-              Expected result · <b>{out}</b>
-            </p>
-            <p>{solution}</p>
+            <LanguageWalk key={lang + i} lang={lang} i={i} code={code} />
           </>
         ) : (
           <>

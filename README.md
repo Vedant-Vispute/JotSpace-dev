@@ -62,9 +62,11 @@ Desktop pages scroll as one document. The top tools and sidebar stay pinned. Pre
 
 ### Curriculum
 
+Each of the 16 DSA topics has a written lesson, a checkpoint and two animated worked examples. The first program uses your selected language. The second is a C++17 extension. The Languages path covers 11 units per language with paired code variations. Read the [course and competitive programming guide](docs/competitive-learning.md) for playlist choices, training advice and sources.
+
 **Learn → Languages** has C++, Java, Python and JavaScript paths. Choose a stopping level from beginner through expert. Each path has 11 guided lessons, with additional videos available through the source playlist. Easy drills check predicted output. Medium explanations and hard coding tasks use self-review. Save attempts or add a lesson to language revision. The expert tier introduces advanced topics. Completing the lessons alone cannot certify proficiency.
 
-DSA lessons use [Striver’s A2Z](https://www.youtube.com/playlist?list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz) for English and [CodeHelp](https://www.youtube.com/playlist?list=PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA) for Hindi and Hinglish. Lessons follow JotSpace prerequisites and link to the relevant entries within one series. Some entries cover a related application. The English heap lesson uses the STL overview and the Hindi sliding-window lesson uses queue problems. Language courses use Bro Code or CodeWithHarry. See [the video index](playlists.json). Opening Lecture makes a request to YouTube. Press play to start.
+Scheduled DSA lessons use [Striver’s A2Z](https://www.youtube.com/playlist?list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz) for English and [CodeHelp](https://www.youtube.com/playlist?list=PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA) for Hindi and Hinglish. Lessons follow JotSpace prerequisites and link to the relevant entries within one series. Some entries cover a related application. The English heap lesson uses the STL overview and the Hindi sliding-window lesson uses queue problems. Language courses use Bro Code or CodeWithHarry. See [the video index](playlists.json). Opening Lecture makes a request to YouTube. Press play to start.
 
 Built-in lessons need no API key. To request alternate resources with a connected key, use **Learn → JotSpace curriculum → Request AI proposal**. Review before applying. **AI resources → Reset to default** previews a return to the built-in path.
 

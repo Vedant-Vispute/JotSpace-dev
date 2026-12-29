@@ -99,7 +99,7 @@ const models = [
     ["1", "2", "4", "8", "16", "32", "64"],
   ],
 ];
-export function Theory({ topic }) {
+export function Theory({ topic, embedded = false }) {
   const [title, why, cost, frames] = models[topic] as [
     string,
     string,
@@ -120,8 +120,12 @@ export function Theory({ topic }) {
   const n = 2 ** k;
   return (
     <div className="theory">
-      <h3>{title}</h3>
-      <p>{why}</p>
+      {!embedded && (
+        <>
+          <h3>{title}</h3>
+          <p>{why}</p>
+        </>
+      )}
       <div className="diagram">
         <small>
           {topic === 15
@@ -187,9 +191,13 @@ export function Theory({ topic }) {
           </button>
         </div>
       </div>
-      <h3>Cost and trade-offs</h3>
-      <p>{cost}</p>
-      <small>{topics[topic][3]}</small>
+      {!embedded && (
+        <>
+          <h3>Cost and trade-offs</h3>
+          <p>{cost}</p>
+          <small>{topics[topic][3]}</small>
+        </>
+      )}
     </div>
   );
 }

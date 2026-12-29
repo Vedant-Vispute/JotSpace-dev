@@ -1,4 +1,5 @@
-import { Theory } from "./Theory";
+import { Chapter, Worked } from "./CourseReader";
+import { Training, CoursePlayer } from "./ContestCourse";
 import { topicPatterns } from "./Patterns";
 import React, { useEffect, useState } from "react";
 import { topics, prerequisites } from "./topics.ts";
@@ -14,7 +15,7 @@ import {
   ArrowUpRight,
   Timer,
 } from "lucide-react";
-import { sample, lesson, runHelp } from "./languages.ts";
+
 import { CodePanel } from "./CodePanel";
 import { Lab } from "./Lab";
 import { add, problems, plan, sum } from "./engine.ts";
@@ -84,69 +85,6 @@ const checks = [
     "The number of pairs grows from n² to (2n)², four times as much.",
   ],
 ];
-const traces = [
-  ["total = 0", "0 + 1 = 1", "1 + 2 = 3", "3 + 3 = 6"],
-  ["Start with 4", "2 < 4 → keep 4", "7 > 4 → keep 7"],
-  ["{}", "a → 1", "a → 1, b → 1", "a → 2, b → 1"],
-  ["left = 0, right = 2", "1 + 6 < 9 → move left", "3 + 6 = 9 → found"],
-  [
-    "Search [0, 3)",
-    "4 < 5 → search [2, 3)",
-    "7 ≥ 5 → search [2, 2)",
-    "Stop at index 2",
-  ],
-  ["Push 2 → [2]", "Push 5 → [2, 5]", "Pop 5 → [2]"],
-  [
-    "Empty subtree → 0",
-    "Left leaf → 1",
-    "Right leaf → 1",
-    "Root → 1 + max(1, 1) = 2",
-  ],
-  [
-    "Visit 0",
-    "Follow 0 → 1",
-    "Skip 1 → 0, already visited",
-    "2 vertices reached",
-  ],
-  ["ways[0] = 1", "ways[1] = 1", "ways[2] = 1 + 1 = 2", "ways[3] = 2 + 1 = 3"],
-  ["Costs [5, 1, 3]", "Sort → [1, 3, 5]", "Choose 1", "Add 3 → total 4"],
-  ["[4, 1, 3]", "Move 1 to the front → [1, 4, 3]", "Place 3 next → [1, 3, 4]"],
-  ["cursor = 4, sum = 0", "cursor = 7, sum = 4", "cursor = null, sum = 11"],
-  [
-    "Insert 9 → root 9",
-    "Insert 2 → root 2",
-    "Insert 5 → root 2",
-    "Remove 2 → root 5",
-  ],
-  [
-    "Start with ∅",
-    "Add a → ∅, {a}",
-    "Copy each subset and include b",
-    "∅, {a}, {b}, {a,b}",
-  ],
-  ["[1, 3] → 4", "Remove 1 → 3", "Add 2 → 5", "[3, 2] → 5"],
-  ["n = 8", "One loop → 8", "Nested loops → 64", "Halve → 4, 2, 1"],
-];
-function Trace({ topic }) {
-  const [step, S] = useState(0),
-    rows = traces[topic];
-  return (
-    <div className="trace">
-      <small>
-        Step {step + 1} of {rows.length}
-      </small>
-      <h3 aria-live="polite">{rows[step]}</h3>
-      <div className="wrap">
-        <button disabled={!step} onClick={() => S(step - 1)}>
-          Back
-        </button>
-        <button onClick={() => S((step + 1) % rows.length)}>
-          {step + 1 === rows.length ? "Restart" : "Next step"}
-        </button>
-      </div>
-    </div>
-  );
-}
 export function LearnDesk({
   topic,
   c,
@@ -158,6 +96,7 @@ export function LearnDesk({
   link,
   note,
   video,
+  lecturePart,
   go,
   tick,
 }) {
@@ -296,6 +235,7 @@ export function LearnDesk({
             "Theory",
             "Examples",
             "Patterns",
+            "Contest prep",
             ...([4, 10].includes(topic) ? ["Lab"] : []),
           ].map((x) => (
             <button key={x} aria-pressed={tab === x} onClick={() => T(x)}>
@@ -303,7 +243,19 @@ export function LearnDesk({
             </button>
           ))}
         </div>
-        {tab === "Theory" && <Theory topic={topic} key={topic} />}
+        {tab === "Theory" && (
+          <Chapter
+            topic={topic}
+            key={topic}
+            go={go}
+            examples={() => {
+              T("Examples");
+              document
+                .querySelector(".lessonTabs")
+                ?.scrollIntoView({ block: "start" });
+            }}
+          />
+        )}
         {tab === "Patterns" && (
           <div className="patternsList">
             <p>
@@ -326,10 +278,7 @@ export function LearnDesk({
         )}
         {tab === "Examples" && (
           <>
-            {topic === 0 && <p>{runHelp[c.lang]}</p>}
-            <p>{t[2]}</p>
-            <CodePanel lang={c.lang}>{sample(topic, c.lang)}</CodePanel>
-            <Trace key={topic} topic={topic} />
+            <Worked key={topic + "-" + c.lang} topic={topic} lang={c.lang} />
             <h3>Try a variation</h3>
             <p>{checks[topic][0]}</p>
             <button onClick={() => A(!answer)}>
@@ -338,7 +287,19 @@ export function LearnDesk({
             {answer && <p className="callout">{checks[topic][1]}</p>}
           </>
         )}
-        {tab === "Lecture" && video}
+        {tab === "Contest prep" && (
+          <Training topic={topic} go={go} key={topic} />
+        )}
+        {tab === "Lecture" && (
+          <CoursePlayer
+            key={topic + "-" + c.spoken + "-" + lecturePart}
+            video={video}
+            c={c}
+            topic={topic}
+            part={lecturePart}
+            custom={c.resources.some((x) => x.id === topic)}
+          />
+        )}
         {tab === "Lab" && (
           <Lab initial={topic === 4 ? "Binary search" : "Selection sort"} />
         )}

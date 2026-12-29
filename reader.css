@@ -1,0 +1,215 @@
+body .shell .readingText {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 80ch;
+  margin: 0 auto 24px;
+}
+body .shell .readingText p {
+  color: var(--ink);
+  margin: 6px 0 16px;
+  text-wrap: pretty;
+}
+body .shell .readingText h3 {
+  font-size: 18px;
+  margin: 23px 0 6px;
+}
+body .shell .readingText h3:first-child {
+  margin-top: 10px;
+}
+body .shell .dryRun {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 10px;
+}
+.dryRun .wrap {
+  gap: 6px;
+}
+.dryRun select {
+  width: auto;
+  margin: 0;
+}
+.dryRun input[type="range"] {
+  width: 100%;
+  padding: 0 !important;
+  margin: 2px 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+body .shell .dryRun p {
+  font-size: 15px;
+  min-height: 3em;
+  line-height: 1.5;
+  margin: 0;
+}
+.runCells {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-height: 92px;
+  padding: 14px 0;
+}
+.runCells code {
+  font:
+    600 16px/1.5 Consolas,
+    monospace;
+  min-width: 32px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.runCells code[data-change="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--edge);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .runCells code[data-change="true"] {
+    animation: stepIn 0.3s ease-out;
+  }
+  @keyframes stepIn {
+    from {
+      transform: translateY(6px);
+      opacity: 0.4;
+    }
+  }
+}
+.costs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.costs small,
+.costs b {
+  display: block;
+}
+body .shell .costs p {
+  margin: 0;
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.readingText details {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.readingText summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 600;
+}
+body .shell .examplePicker {
+  gap: 6px;
+  margin: 12px 0;
+}
+body .shell .examplePicker button {
+  white-space: normal;
+}
+body .shell .lessonCore .lessonTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+body .shell .lessonCore .lessonTabs button {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 6px 9px;
+}
+body .shell .readingText .snippet pre {
+  font-size: 14px;
+  line-height: 1.65;
+}
+body .shell .readingText .snippet {
+  margin-top: 12px;
+}
+body .shell .readingText .theory h3 {
+  font-size: 17px;
+}
+body .shell .readingText .theory .diagram {
+  margin: 15px 0;
+}
+body .shell .readingText .wrap a {
+  font-size: 14px;
+}
+@media (max-width: 550px) {
+  .dryRun .wrap button {
+    padding: 6px !important;
+  }
+  .runCells code {
+    font-size: 14px;
+    padding: 5px;
+  }
+  .readingText {
+    font-size: 15px;
+  }
+}
+
+body .shell .checkpoint {
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+  padding: 12px 0;
+}
+body .shell .checkpoint label {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 500;
+}
+body .shell .checkpoint input {
+  display: block;
+  max-width: 240px;
+  margin: 10px 0;
+}
+body .shell .checkpoint p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+body .shell .readingText li {
+  margin: 8px 0;
+}
+body .shell .coursePlayer label {
+  margin: 6px 0 12px;
+}
+body .shell .coursePlayer select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.activeLine {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+body .shell .readingText .dryRun .wrap small {
+  font-size: 13px;
+}
+body .shell .coursePlayer label select {
+  width: 100%;
+  min-width: 0;
+}
+body .shell .readingText ul,
+body .shell .readingText ol {
+  padding-left: 22px;
+}
+
+body .shell .costs details {
+  grid-column: 1/-1;
+  margin: 0;
+}
