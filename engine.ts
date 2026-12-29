@@ -9,6 +9,64 @@ export const sum = (a) => a.reduce((s, x) => s + x.min, 0);
 export const score = (a) =>
   a.length ? Math.min(5, (5 * sum(a.filter((x) => x.done))) / sum(a)) : null;
 export const due = (d, n) => add(d, [1, 3, 7, 14, 30][Math.min(n, 4)]);
+export function ratingHoursNeeded(startR: number, targetR: number, platform = "Codeforces") {
+  if (targetR <= startR) return 0;
+  let hours = 0;
+  for (let r = startR; r < targetR; r += 50) {
+    const step = Math.min(50, targetR - r);
+    const ratePer100 =
+      platform === "Codeforces"
+        ? r < 1200
+          ? 22
+          : r < 1500
+            ? 42
+            : r < 1800
+              ? 65
+              : 95
+        : r < 1600
+          ? 18
+          : r < 1900
+            ? 36
+            : 65;
+    hours += (step / 100) * ratePer100;
+  }
+  return Math.round(hours);
+}
+export function feasibility(s, c, projectedMinutes: number) {
+  if (c.kind !== "Rating" || !c.target) return null;
+  const current =
+    stats(s, c.platform).rating ??
+    (c.platform === "Codeforces" ? 800 : 1400);
+  if (c.target <= current)
+    return {
+      status: "reached",
+      needed: 0,
+      planned: Math.round(projectedMinutes / 60),
+      text: "You have already reached or passed this rating target.",
+    };
+  const needed = ratingHoursNeeded(current, c.target, c.platform);
+  const planned = Math.round(projectedMinutes / 60);
+  if (planned >= needed * 0.95)
+    return {
+      status: "good",
+      needed,
+      planned,
+      text: `On track · ~${needed}h typical for ${current} → ${c.target} (${planned}h planned). Pair daily ladder solves with weekly virtuals and upsolving.`,
+    };
+  if (planned >= needed * 0.65)
+    return {
+      status: "tight",
+      needed,
+      planned,
+      text: `Ambitious timeline · ~${needed}h typical for ${current} → ${c.target} vs ${planned}h planned. Protect daily consistency and upsolve every missed round problem.`,
+    };
+  return {
+    status: "low",
+    needed,
+    planned,
+    text: `Time budget warning · ${current} → ${c.target} typically takes ~${needed}h (${planned}h planned). Consider adding daily study hours or extending your deadline.`,
+  };
+}
 export const defaults = {
   platform: "LeetCode",
   kind: "Problems",
@@ -214,17 +272,24 @@ export function phaseInfo(s) {
         100),
     ) * 100,
   );
+  const cfGoal = allGoals(c).find(
+    (g) => g.platform === "Codeforces" && g.kind === "Rating" && g.target >= 800,
+  );
+  const ceiling = cfGoal
+    ? Math.min(2400, Math.max(base + 100, Math.round(cfGoal.target / 100) * 100 + 100))
+    : Math.min(2100, Math.max(1600, base + 400));
   const band = Math.min(
-    1600,
-    Math.max(1000, base + 200) + Math.floor(Math.max(0, solvedCount - 40) / 12) * 100,
+    ceiling,
+    Math.max(base + 100, base + 200) +
+      Math.floor(Math.max(0, solvedCount - 35) / 14) * 100,
   );
   return {
     phase: 3,
-    label: "Phase 3 · Mixed Rating Ladder",
+    label: "Phase 3 · Tag-Blind Rating Ladder",
     detail:
       c.platform === "Codeforces"
-        ? `Target band ~${band} · Tag-blind mixed problems + weekly virtuals`
-        : "Mixed topic rotation + spaced recall & timed rounds",
+        ? `Growth band ~${band} (target ceiling ${ceiling}) · Mixed weakness-weighted problems + weekly virtuals`
+        : "Tag-blind mixed topic rotation + spaced recall & timed rounds",
   };
 }
 export function plan(s, start, n = 14) {
@@ -259,8 +324,33 @@ export function plan(s, start, n = 14) {
         100),
     ) * 100,
   );
+  const cfRatingGoal = goals.find(
+    (g) =>
+      g.platform === "Codeforces" && g.kind === "Rating" && g.target >= 800,
+  );
+  const targetCeiling = cfRatingGoal
+    ? Math.min(
+        2400,
+        Math.max(
+          baseRating + 100,
+          Math.round(cfRatingGoal.target / 100) * 100 + 100,
+        ),
+      )
+    : Math.min(2100, Math.max(1600, baseRating + 400));
+  const firstPlanDay = s.days[0]?.date || start;
+  const totalCalDays = Math.max(
+    1,
+    1 + Math.round((Date.parse(end) - Date.parse(firstPlanDay)) / 86400000),
+  );
+  const totalStudyDays = Math.max(
+    14,
+    Math.round((totalCalDays * Math.max(1, 7 - c.off.length)) / 7),
+  );
+  const horizonScale =
+    totalStudyDays >= 95 ? 1 : Math.max(0.45, totalStudyDays / 115);
   let ladderSolves = 0;
   let phase3Days = 0;
+  let ladderStartDate = "";
   const allowedPlatforms = new Set([
     c.platform,
     ...goals
@@ -295,15 +385,30 @@ export function plan(s, start, n = 14) {
         practiced.add(x.t);
         solves[x.t]++;
       }
-      if (x.feedback === "Hard" || x.feedback === "Assisted")
-        extra[x.t] = Math.min(3, extra[x.t] + 1);
-      const stage =
-        x.feedback === "Hard" ? 0 : (reviews.get(key)?.stage ?? -1) + 1;
+      if (x.feedback === "Synced") {
+        reviews.delete(key);
+        continue;
+      }
+      const struggled = x.feedback === "Hard" || x.feedback === "Assisted";
+      if (struggled) extra[x.t] = Math.min(3, extra[x.t] + 1);
+      const prevStage = reviews.get(key)?.stage ?? -1;
+      const easyWarmup =
+        p.difficulty === "Easy" ||
+        (Number(p.difficulty) > 0 &&
+          Number(p.difficulty) <= Math.max(900, baseRating));
+      const step =
+        x.feedback === "Unaided" ? (easyWarmup ? 2 : prevStage >= 1 ? 2 : 1) : 1;
+      const stage = struggled ? 0 : prevStage + step;
+      if (stage >= (easyWarmup && !struggled ? 3 : 5)) {
+        reviews.delete(key);
+        continue;
+      }
+      const coldRecode = struggled && stage === 0;
       reviews.set(key, {
         id: "review-" + key,
         t: x.t,
-        title: "Recall · " + p.title,
-        min: 10,
+        title: (coldRecode ? "Cold re-code · " : "Recall · ") + p.title,
+        min: coldRecode ? Math.min(25, Math.max(10, c.minutes - 10)) : 10,
         stage,
         date: due(d, stage),
       });
@@ -352,12 +457,41 @@ export function plan(s, start, n = 14) {
   const floor = (t) =>
     Math.max(
       1,
-      Math.ceil(sessionFloor[t] * [1, 1, 0.72, 0.46][c.stars?.[t] || 1]),
+      Math.ceil(
+        sessionFloor[t] *
+          [1, 1, 0.72, 0.46][c.stars?.[t] || 1] *
+          horizonScale,
+      ),
     );
+  const hasInScope = (t: number) =>
+    c.platform !== "Codeforces"
+      ? lists[t].length > 0
+      : lists[t].some((x) => Number(x.difficulty) <= targetCeiling + 100);
   const unfinished = (t) =>
     !done.has(lessonId(t)) ||
-    sessions[t] < floor(t) + extra[t] ||
-    (lists[t].length && solves[t] < Math.min(3, floor(t)));
+    (hasInScope(t) &&
+      (sessions[t] < floor(t) + extra[t] ||
+        solves[t] < Math.min(3, floor(t)))) ||
+    (c.focus === t && sessions[t] < floor(t));
+  const upsolveQueue = Object.keys(s.practice || {}).filter(
+    (id) => problems.has(id) && !done.has(id),
+  );
+  const closestIdx = (pool: any[], desired: number) => {
+    let best = 0,
+      bestScore = Infinity;
+    for (let k = 0; k < pool.length; k++) {
+      const r = Number(pool[k].difficulty) || 0;
+      const dist =
+        Math.abs(r - desired) +
+        (r < desired - 100 ? (desired - r) * 3 : 0) +
+        (r > targetCeiling + 100 ? (r - targetCeiling) * 5 : 0);
+      if (dist < bestScore) {
+        bestScore = dist;
+        best = k;
+      }
+    }
+    return best;
+  };
   let previousReviewOnly = s.days
     .findLast((d) => d.items.length)
     ?.items.every((x) => x.id.startsWith("review-"));
@@ -378,120 +512,299 @@ export function plan(s, start, n = 14) {
       let left = c.minutes;
       let t = order.find(unfinished);
       const inLadder = t === undefined;
+      if (inLadder && !ladderStartDate) ladderStartDate = d;
       if (inLadder) {
         const available = order.filter((k) => lists[k].length);
-        if (available.length) t = available[rotation++ % available.length];
+        if (available.length) t = available[rotation % available.length];
       }
       const fresh = t !== undefined && !done.has(lessonId(t));
       const dueNow = [...reviews.values()]
         .filter((r) => r.date <= d)
         .sort((a, b) => a.date.localeCompare(b.date));
-      const limit = Math.max(1, Math.min(4, Math.floor(c.minutes / 40)));
+      const wantVirtual =
+        inLadder &&
+        c.minutes >= 75 &&
+        goals.some(
+          (g) => ["Contest", "Rating"].includes(g.kind) && g.deadline >= d,
+        ) &&
+        (phase3Days + 1) % 6 === 0;
+      const limit = wantVirtual
+        ? Math.max(0, Math.floor((c.minutes - 75) / 10))
+        : Math.max(1, Math.min(4, Math.floor(c.minutes / 40)));
       for (const r of dueNow) {
-        if (items.length >= limit || left < 10 + (fresh ? 20 : 0)) break;
+        const rMin = r.min || 10;
+        if (items.length >= limit || left < rMin + (fresh ? 20 : 0)) break;
         if (
           t !== undefined &&
           !fresh &&
           lists[t].length &&
-          left < 10 + cost(lists[t][0], c.minutes) &&
+          left < rMin + cost(lists[t][0], c.minutes) &&
           (r.date === d || previousReviewOnly)
         )
           break;
         items.push(r);
-        left -= 10;
+        left -= rMin;
       }
       const nextLang = useLangTrack
         ? Array.from({ length: totalLang }, (_, j) => j).find(
             (j) => !langDone.has(j),
           )
         : undefined;
-      if (
-        inLadder &&
-        left >= 90 &&
-        goals.some(
-          (g) => ["Contest", "Rating"].includes(g.kind) && g.deadline >= d,
-        ) &&
-        ++phase3Days % 7 === 0
-      ) {
+      if (inLadder) phase3Days++;
+      if (wantVirtual && left >= 75) {
+        const vMin = Math.min(90, left);
         items.push({
           id: "virtual-" + d,
           t: order[0] ?? 0,
           title: "Virtual contest + upsolve · " + c.platform,
-          min: 90,
+          min: vMin,
           timed: true,
         });
-        left -= 90;
+        left -= vMin;
+      }
+      while (upsolveQueue.length) {
+        const uid = upsolveQueue[0],
+          up = problems.get(uid)!;
+        if (done.has(uid)) {
+          upsolveQueue.shift();
+          continue;
+        }
+        const uMin = cost(up, c.minutes);
+        if (left < uMin + (fresh ? 20 : 0)) break;
+        upsolveQueue.shift();
+        for (const arr of [lists[up.t], secondaryLists?.[up.t]]) {
+          const ix = arr?.findIndex((x) => x.id === uid) ?? -1;
+          if (ix >= 0) arr!.splice(ix, 1);
+        }
+        items.push({
+          id: up.id,
+          t: up.t,
+          title: "Upsolve · " + up.title,
+          min: uMin,
+        });
+        left -= uMin;
+        break;
       }
       if (t !== undefined) {
         if (fresh) {
           items.push({ id: lessonId(t), t, title: topics[t][0], min: 20 });
           left -= 20;
         }
-        const list = lists[t];
-        if (!list.length && !fresh && left >= 20) {
+        const minProblem = lists[t]?.[0] ? cost(lists[t][0], c.minutes) : 30;
+        if (nextLang !== undefined && left >= 15 + minProblem) {
           items.push({
-            id: "lesson-trace-" + t + "-" + sessions[t],
-            t,
-            title:
-              [
-                "Explain the example",
-                "Trace by hand",
-                "Code from memory",
-                "Test edge cases",
-                "Review complexity",
-              ][Math.min(sessions[t], 4)] +
-              " · " +
-              topics[t][0],
-            min: 20,
+            id: nextLang === 11 ? "lang-stl" : "lang-" + nextLang,
+            t: order[0] ?? 0,
+            title: c.lang + " · " + langTitles[nextLang],
+            min: 15,
           });
-          left -= 20;
+          left -= 15;
         }
-        let count = 0;
-        const cap =
-          t === 0 && !inLadder
-            ? 1
-            : Math.min(
-                4,
-                1 + Math.floor(sessions[t] / 2) + (c.minutes >= 120 ? 1 : 0),
+        if (!inLadder) {
+          let activeT = t;
+          let list = lists[activeT];
+          if (!list.length && !fresh && c.focus === activeT && left >= 20) {
+            items.push({
+              id: "lesson-trace-" + activeT + "-" + sessions[activeT],
+              t: activeT,
+              title:
+                [
+                  "Explain the example",
+                  "Trace by hand",
+                  "Code from memory",
+                  "Test edge cases",
+                  "Review complexity",
+                ][Math.min(sessions[activeT], 4)] +
+                " · " +
+                topics[activeT][0],
+              min: 20,
+            });
+            left -= 20;
+          }
+          if (!hasInScope(activeT)) {
+            const fallbackT = order.find(hasInScope);
+            if (fallbackT !== undefined) {
+              activeT = fallbackT;
+              list = lists[activeT];
+            }
+          }
+          let count = 0;
+          const cap =
+            t === 0
+              ? 1
+              : Math.min(
+                  4,
+                  1 +
+                    Math.floor(sessions[activeT] / 2) +
+                    (c.minutes >= 120 ? 1 : 0),
+                );
+          const secondaryActive =
+            !!otherPlatform &&
+            goals.some((g) => g.platform === otherPlatform && g.deadline >= d);
+          const secondary = secondaryActive ? secondaryLists![activeT] : [];
+          const phase2Cap = Math.max(
+            baseRating,
+            Math.min(
+              targetCeiling - 100,
+              baseRating +
+                Math.round(((targetCeiling - baseRating) * 0.55) / 100) * 100,
+            ),
+          );
+          while ((list.length || secondary.length) && count < cap) {
+            const useSecondary =
+              secondary.length > 0 &&
+              (!list.length ||
+                count === 1 ||
+                (count === 0 && practicedDays % 3 === 2));
+            const pool = useSecondary ? secondary : list;
+            const desired = Math.min(
+              phase2Cap,
+              baseRating + sessions[activeT] * 100,
+            );
+            const pickIdx =
+              c.platform === "Codeforces" && pool !== secondary
+                ? closestIdx(pool, desired)
+                : 0;
+            const x = pool[pickIdx];
+            if (
+              c.platform === "Codeforces" &&
+              pool !== secondary &&
+              Number(x.difficulty) > targetCeiling + 100 &&
+              order.some(hasInScope)
+            )
+              break;
+            const min = cost(x, c.minutes);
+            if (left < min) break;
+            items.push({ id: x.id, t: activeT, title: x.title, min });
+            left -= min;
+            pool.splice(pickIdx, 1);
+            count++;
+          }
+        } else {
+          // Phase 3: True tag-blind, distinct-topic, 60/40 weakness-weighted Rating Ladder
+          const phase3Start = Math.max(
+            baseRating + 100,
+            Math.min(
+              targetCeiling,
+              baseRating +
+                Math.round(((targetCeiling - baseRating) * 0.35) / 100) * 100,
+            ),
+          );
+          const spanMs = Math.max(
+            86400000,
+            (Date.parse(end) - Date.parse(ladderStartDate)) * 0.85,
+          );
+          const prog = Math.max(
+            0,
+            Math.min(1, (Date.parse(d) - Date.parse(ladderStartDate)) / spanMs),
+          );
+          const desired =
+            Math.round(
+              (phase3Start + prog * (targetCeiling - phase3Start)) / 100,
+            ) * 100;
+          const cap = Math.min(4, 2 + (c.minutes >= 120 ? 1 : 0) + (c.minutes >= 180 ? 1 : 0));
+          const usedToday = new Set<number>();
+          const secondaryActive =
+            !!otherPlatform &&
+            goals.some((g) => g.platform === otherPlatform && g.deadline >= d);
+          let count = 0;
+          while (count < cap) {
+            if (
+              secondaryActive &&
+              count === 1 &&
+              secondaryLists!.some((arr) => arr.length > 0)
+            ) {
+              const secT = order.find((k) => secondaryLists![k].length > 0);
+              if (secT !== undefined) {
+                const x = secondaryLists![secT][0];
+                const min = cost(x, c.minutes);
+                if (left >= min) {
+                  items.push({
+                    id: x.id,
+                    t: secT,
+                    title: x.title,
+                    min,
+                    blind: true,
+                  });
+                  left -= min;
+                  secondaryLists![secT].shift();
+                  usedToday.add(secT);
+                  count++;
+                  ladderSolves++;
+                  continue;
+                }
+              }
+            }
+            let candidates = order.filter(
+              (k) => lists[k].length > 0 && !usedToday.has(k),
+            );
+            if (!candidates.length)
+              candidates = order.filter((k) => lists[k].length > 0);
+            if (!candidates.length) break;
+            if (c.platform === "Codeforces") {
+              const inBand = candidates.filter((k) =>
+                lists[k].some(
+                  (x) => Math.abs(Number(x.difficulty) - desired) <= 100,
+                ),
               );
-        const secondaryActive =
-          !!otherPlatform &&
-          goals.some((g) => g.platform === otherPlatform && g.deadline >= d);
-        const secondary = secondaryActive ? secondaryLists![t] : [];
-        const pickProblem = (pool) => {
-          if (c.platform !== "Codeforces" || pool === secondary) return 0;
-          const desired = inLadder
-            ? Math.min(
-                1600,
-                Math.max(1000, baseRating + 200) +
-                  Math.floor(ladderSolves / 12) * 100,
-              )
-            : Math.min(1300, baseRating + sessions[t] * 100);
-          const idx = pool.findIndex((x) => Number(x.difficulty) >= desired);
-          return idx >= 0 ? idx : 0;
-        };
-        while ((list.length || secondary.length) && count < cap) {
-          const useSecondary =
-            secondary.length > 0 &&
-            (!list.length ||
-              count === 1 ||
-              (count === 0 && practicedDays % 3 === 2));
-          const pool = useSecondary ? secondary : list;
-          const pickIdx = pickProblem(pool);
-          const x = pool[pickIdx];
-          const min = cost(x, c.minutes);
-          if (left < min) break;
-          items.push({ id: x.id, t, title: x.title, min });
-          left -= min;
-          pool.splice(pickIdx, 1);
-          count++;
-          if (inLadder) ladderSolves++;
+              if (inBand.length) candidates = inBand;
+              else {
+                const underCap = candidates.filter((k) =>
+                  lists[k].some(
+                    (x) => Number(x.difficulty) <= targetCeiling + 100,
+                  ),
+                );
+                if (underCap.length) candidates = underCap;
+              }
+            }
+            let chosenT: number;
+            if (ladderSolves % 5 < 3) {
+              // 60%: weakness-weighted (highest extra struggles or fewest solves)
+              chosenT = candidates
+                .slice()
+                .sort(
+                  (a, b) =>
+                    extra[b] * 3 - solves[b] - (extra[a] * 3 - solves[a]),
+                )[0];
+            } else {
+              // 40%: broad mixed rotation
+              chosenT = candidates[rotation++ % candidates.length];
+            }
+            const pool = lists[chosenT];
+            const pickIdx =
+              c.platform === "Codeforces" ? closestIdx(pool, desired) : 0;
+            const x = pool[pickIdx];
+            if (
+              c.platform === "Codeforces" &&
+              Number(x.difficulty) > targetCeiling + 100 &&
+              order.some(hasInScope)
+            )
+              break;
+            const min = cost(x, c.minutes);
+            if (left < min) break;
+            items.push({
+              id: x.id,
+              t: chosenT,
+              title: x.title,
+              min,
+              blind: true,
+            });
+            left -= min;
+            pool.splice(pickIdx, 1);
+            usedToday.add(chosenT);
+            count++;
+            ladderSolves++;
+          }
         }
       }
-      if (nextLang !== undefined && left >= 15) {
+      if (
+        nextLang !== undefined &&
+        !items.some((x) => x.id.startsWith("lang-")) &&
+        left >= 15
+      ) {
         items.push({
           id: nextLang === 11 ? "lang-stl" : "lang-" + nextLang,
-          t: 0,
+          t: order[0] ?? 0,
           title: c.lang + " · " + langTitles[nextLang],
           min: 15,
         });

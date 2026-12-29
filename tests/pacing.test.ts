@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { defaults, plan, workload, addMonths, problems } from "../engine.ts";
+import {
+  defaults,
+  plan,
+  workload,
+  addMonths,
+  problems,
+  feasibility,
+} from "../engine.ts";
 import { topicPatterns, offlineHint, cppMastery } from "../Patterns.ts";
 import { topics } from "../topics.ts";
 const today = "2027-01-01";
@@ -33,11 +40,26 @@ test("missing yesterday leaves its lesson open", () => {
     "lesson0",
   );
 });
-test("calendar month boundaries and rating-independent pace", () => {
+test("calendar month boundaries and target-aware rating trajectory", () => {
   assert.equal(addMonths("2027-10-31", 4), "2028-02-29");
-  assert.deepEqual(
-    workload(s, { ...config, target: 1500 }),
-    workload(s, { ...config, target: 1800 }),
+  const maxRating = (target: number) => {
+    const days = plan(
+      { ...s, config: { ...config, target, deadline: "2027-07-01" } },
+      today,
+      180,
+    );
+    return Math.max(
+      ...days
+        .flatMap((d) => d.items)
+        .map((x) => Number(problems.get(x.id)?.difficulty || 0)),
+    );
+  };
+  assert.ok(maxRating(1200) <= 1400);
+  assert.ok(maxRating(1500) >= 1500 && maxRating(1500) <= 1700);
+  assert.ok(maxRating(1900) >= 1900);
+  assert.equal(
+    workload(s, { ...config, target: 1500 }).sessions,
+    workload(s, { ...config, target: 1800 }).sessions,
   );
 });
 test("independent solves respect subsequent recall dates", () => {
@@ -139,4 +161,57 @@ test("6-month beginner Codeforces 1500 plan covers C++ 0-to-STL, all 16 DSA topi
   assert.ok(ratings.some((r) => r >= 1500));
   // 4. Weekly virtual contests scheduled in Phase 3
   assert.ok(items.filter((x) => x.id.startsWith("virtual-")).length >= 4);
+  // 5. Phase 3 mixes distinct topics per day and never collapses back to 800
+  const lastMonthProbs = full
+    .slice(-30)
+    .flatMap((d) => d.items)
+    .filter((x) => problems.has(x.id));
+  assert.ok(
+    lastMonthProbs.every(
+      (x) => Number(problems.get(x.id)!.difficulty) >= 1300 && x.blind,
+    ),
+  );
+});
+test("smart reviews graduate warmups, schedule next-day cold re-code on struggles, and prioritize upsolving", () => {
+  // Hard/Assisted schedules a 25-min Cold re-code tomorrow
+  const hardDay = [
+    {
+      date: today,
+      items: [
+        {
+          id: "cf1324D",
+          t: 4,
+          min: 45,
+          done: true,
+          feedback: "Assisted",
+        },
+      ],
+    },
+  ];
+  const nextDay = plan(
+    {
+      ...s,
+      days: hardDay,
+      practice: { cf1348C: "queued" },
+      config: { ...config, target: 1500 },
+    },
+    "2027-01-02",
+    1,
+  )[0];
+  const recode = nextDay.items.find((x) => x.id === "review-cf1324D");
+  assert.ok(recode && recode.title.startsWith("Cold re-code") && recode.min === 25);
+  assert.ok(
+    nextDay.items.some(
+      (x) => x.id === "cf1348C" && x.title.startsWith("Upsolve · "),
+    ),
+  );
+  // Feasibility distinguishes realistic vs under-budgeted rating jumps
+  assert.equal(
+    feasibility(s, { ...config, target: 1500 }, 260 * 60)?.status,
+    "good",
+  );
+  assert.equal(
+    feasibility(s, { ...config, target: 1900 }, 40 * 60)?.status,
+    "low",
+  );
 });

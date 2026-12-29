@@ -6,7 +6,7 @@ export type SubPattern = {
 };
 
 export const topicPatterns: SubPattern[][] = [
-  // 0: First programs
+  // 0: First programs & Number Theory foundations
   [
     {
       name: "Fast I/O & 64-bit safety",
@@ -16,14 +16,21 @@ export const topicPatterns: SubPattern[][] = [
       cpp: "ios::sync_with_stdio(false);\ncin.tie(nullptr);\nlong long total = 0;",
     },
     {
-      name: "Simulation & edge cases",
-      cue: "Direct step-by-step rules on small inputs or multi-test-case problems.",
+      name: "Number theory: GCD, LCM & O(sqrt(n)) divisors",
+      cue: "Divisibility, common periods, pairing factors, or prime factorization up to 1e12.",
       invariant:
-        "Reset every variable inside the test-case loop and test n = 1, 0, and negative values.",
-      cpp: "int T; cin >> T;\nwhile (T--) {\n    int n; cin >> n;\n    // solve fresh\n}",
+        "lcm(a, b) = (a / std::gcd(a, b)) * b (divide BEFORE multiplying to avoid overflow!); factors come in pairs (d, n / d).",
+      cpp: "long long g = std::gcd(a, b), l = (a / g) * b;\nfor (long long d = 1; d * d <= n; ++d)\n    if (n % d == 0) { /* d and n/d */ }",
+    },
+    {
+      name: "Sieve of Eratosthenes & modular inverse",
+      cue: "Many primality/factor queries up to 1e6, or division modulo prime 1e9+7.",
+      invariant:
+        "Start crossing multiples at p * p (O(n log log n)). Under prime MOD, a / b % MOD = a * modPow(b, MOD - 2) % MOD.",
+      cpp: "vector<bool> prime(N + 1, true); prime[0] = prime[1] = false;\nfor (int p = 2; 1LL * p * p <= N; ++p)\n    if (prime[p]) for (int x = p * p; x <= N; x += p) prime[x] = false;",
     },
   ],
-  // 1: Arrays & strings
+  // 1: Arrays, strings & constructive invariants
   [
     {
       name: "Prefix sums & range queries",
@@ -40,11 +47,11 @@ export const topicPatterns: SubPattern[][] = [
       cpp: "diff[l] += val;\ndiff[r + 1] -= val;",
     },
     {
-      name: "Frequency & character counts",
-      cue: "Anagrams, palindromes, or string rearrangement constraints.",
+      name: "Constructive parity & invariants",
+      cue: "Build an array/grid meeting constraints, or determine if operations can reach a target state.",
       invariant:
-        "Use array<int, 26> for lowercase letters instead of hash maps for speed and simplicity.",
-      cpp: "array<int, 26> cnt{};\nfor (char ch : s) ++cnt[ch - 'a'];",
+        "Check parity (sum % 2, XOR, count of inversions/negatives) and extreme cases (n = 1, 2, even vs odd) before coding.",
+      cpp: "// Operation adds +1 to two elements -> sum parity never changes!\nif (totalSum % 2 != 0 || maxElem * 2 > totalSum) cout << \"NO\\n\";",
     },
   ],
   // 2: Hash tables
@@ -241,7 +248,7 @@ export const topicPatterns: SubPattern[][] = [
       cpp: "while (!pq.empty() && del[pq.top()] > 0) {\n    --del[pq.top()]; pq.pop();\n}",
     },
   ],
-  // 13: Recursion & backtracking
+  // 13: Recursion, backtracking & bitmasks
   [
     {
       name: "Choose / skip & bitmask enumeration",
@@ -249,6 +256,13 @@ export const topicPatterns: SubPattern[][] = [
       invariant:
         "For n <= 20, iterating mask from 0 to (1 << n) - 1 is often cleaner and faster than recursion.",
       cpp: "for (int mask = 0; mask < (1 << n); ++mask) {\n    for (int i = 0; i < n; ++i)\n        if (mask & (1 << i)) { /* include i */ }\n}",
+    },
+    {
+      name: "Bitwise XOR & independent bit contribution",
+      cue: "Subarray XOR, pairwise XOR sums, or toggling bits across ranges.",
+      invariant:
+        "x ^ x = 0 and x ^ 0 = x (prefix XOR answers range XOR in O(1)!). For sum of AND/OR/XOR, solve each bit 0..29 independently.",
+      cpp: "for (int b = 0; b < 30; ++b) {\n    long long ones = 0;\n    for (int x : a) if ((x >> b) & 1) ++ones;\n    ans += ones * (n - ones) * (1LL << b); // pairwise XOR sum\n}",
     },
     {
       name: "Pruning invalid branches early",
@@ -331,75 +345,96 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
-    while (t--) {
-        long long n;
-        cin >> n;
-        cout << n * (n + 1) / 2 << '\\n';
-    }
+    long long n = 100000;
+    cout << n * (n + 1) / 2 << '\\n';
 }`,
     pitfall:
       "Even if the destination is long long, `int * int` overflows before assignment. Cast with `1LL * a * b`.",
+    easyQ: "What does `n * (n + 1) / 2` print for `long long n = 100000`?",
+    out: "5000050000",
+    medQ: "Why does `int n = 100000; long long s = n * (n + 1) / 2;` produce Wrong Answer?",
+    medA: "`n * (n + 1)` multiplies two 32-bit ints first (10^10 > 2.14e9), overflowing before converting to `long long`. Write `1LL * n * (n + 1) / 2`.",
+    hardQ: "Write a multi-test-case C++17 main loop with fast I/O that reads `n` up to 10^9 and prints the sum of multiples of `k` <= `n` in O(1) without overflow.",
+    hardA: "Let `long long m = n / k;` and print `k * m * (m + 1) / 2` (or use `__int128` if `k * m * m` can exceed 9e18). Use `'\\n'`, never `endl`.",
   },
   {
-    title: "Vectors, Pairs & Structured Bindings (C++17)",
+    title: "Vectors, Pairs & 2D Adjacency Lists",
     summary:
-      "Prefer std::vector over raw arrays. Use structured bindings for clean, bug-free loops over pairs and maps.",
+      "Prefer std::vector over raw arrays. Use structured bindings and `vector<vector<int>>` for dynamic graphs.",
     code: `vector<pair<int, int>> pts = {{3, 10}, {1, 5}, {2, 8}};
 sort(pts.begin(), pts.end());
-for (auto [x, y] : pts) {
-    cout << x << " -> " << y << '\\n';
-}`,
+cout << pts[0].second;`,
     pitfall:
       "Avoid `v.size() - 1` when `v` might be empty — `size()` is unsigned, so `0 - 1` wraps to ~1.8e19. Cast `(int)v.size()`.",
+    easyQ: "What value is printed by `cout << pts[0].second;` after sorting?",
+    out: "5",
+    medQ: "Why should a multi-test-case graph problem use `vector<vector<int>> g(n + 1)` inside the loop instead of a global `vector<int> g[200005]`?",
+    medA: "A local `vector<vector<int>> g(n + 1)` allocates only `O(n)` per test case (safe when sum of n <= 2e5) and can never forget to clear an old test case's edges.",
+    hardQ: "Read `m` undirected weighted edges `(u, v, w)` into an adjacency list `g` and iterate over neighbors of `u` using C++17 structured bindings.",
+    hardA: "`vector<vector<pair<int,long long>>> g(n + 1);` push `{v, w}` and `{u, w}`, then `for (auto [to, w] : g[u]) { ... }`.",
   },
   {
     title: "Sorting, Lambdas & Binary Search",
     summary:
       "Custom lambdas + lower_bound/upper_bound cover 80% of Codeforces 1000–1400 problems.",
     code: `vector<int> a = {5, 2, 5, 1, 9};
-sort(a.begin(), a.end(), [](int x, int y) { return x < y; });
-int ge5 = a.end() - lower_bound(a.begin(), a.end(), 5); // count >= 5`,
+sort(a.begin(), a.end());
+cout << (a.end() - lower_bound(a.begin(), a.end(), 5));`,
     pitfall:
       "A comparator must return `false` for equal elements (`x < y`, never `x <= y`), or std::sort invokes undefined behavior.",
+    easyQ: "How many elements >= 5 does the snippet print?",
+    out: "3",
+    medQ: "How do you count elements strictly inside `[L, R]` in a sorted vector `a` in O(log n)?",
+    medA: "`upper_bound(a.begin(), a.end(), R) - lower_bound(a.begin(), a.end(), L)`.",
+    hardQ: "Sort a `vector<pair<int,int>>` by `.first` ascending, breaking ties by `.second` descending, without UB.",
+    hardA: "`sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first != b.first ? a.first < b.first : a.second > b.second; });`",
   },
   {
     title: "Ordered set, multiset & map",
     summary:
       "Balanced BST containers keep keys sorted with O(log n) insert, erase, and lower_bound.",
     code: `multiset<int> ms = {4, 4, 7};
-auto it = ms.find(4);
-if (it != ms.end()) ms.erase(it); // removes ONE copy of 4
-// ms.erase(4) would remove ALL copies!`,
+ms.erase(ms.find(4));
+cout << ms.size();`,
     pitfall:
       "Never call `std::lower_bound(s.begin(), s.end(), x)` on a set/map — that's O(n). Always use `s.lower_bound(x)` for O(log n).",
+    easyQ: "What does `cout << ms.size();` print after erasing `ms.find(4)`?",
+    out: "2",
+    medQ: "What happens if you call `ms.erase(4)` vs `ms.erase(ms.find(4))` when `4` is NOT in the multiset?",
+    medA: "`ms.erase(4)` deletes ALL copies (or 0 if absent). `ms.erase(ms.end())` is undefined behavior/crash — always check `auto it = ms.find(4); if (it != ms.end()) ms.erase(it);`.",
+    hardQ: "Given ticket prices in a `multiset<int>` and a customer max budget `x`, find and remove the largest ticket `<= x` in O(log n).",
+    hardA: "`auto it = ms.upper_bound(x); if (it == ms.begin()) cout << -1; else { --it; cout << *it; ms.erase(it); }` (CSES Concert Tickets pattern).",
   },
   {
     title: "Priority Queue (Min-Heap & Max-Heap)",
     summary:
-      "Essential for Dijkstra, greedy scheduling, and top-K problems.",
-    code: `priority_queue<int> maxHeap;
-priority_queue<int, vector<int>, greater<int>> minHeap;
-minHeap.push(9); minHeap.push(2); minHeap.push(5);
-cout << minHeap.top(); // 2`,
+      "Essential for Dijkstra, regret-greedy scheduling, and top-K problems.",
+    code: `priority_queue<int, vector<int>, greater<int>> pq;
+for (int x : {9, 2, 5}) pq.push(x);
+pq.pop();
+cout << pq.top();`,
     pitfall:
       "Always check `!pq.empty()` before `pq.top()` or `pq.pop()`.",
+    easyQ: "What value is printed by `cout << pq.top();` after one `pop()`?",
+    out: "5",
+    medQ: "In Dijkstra with `priority_queue<pair<long long,int>, ..., greater<>>`, why do we write `if (d != dist[u]) continue;` after popping `(d, u)`?",
+    medA: "Because `std::priority_queue` has no decrease-key; pushing better distances leaves stale pairs in the heap. Skipping `d != dist[u]` guarantees O((V + E) log V).",
+    hardQ: "Maintain the `k` largest numbers seen in a stream of `n` integers in O(n log k) time and O(k) memory.",
+    hardA: "Use a min-heap `pq`; push each `x`, and `if ((int)pq.size() > k) pq.pop();`. The heap keeps the `k` largest values with the k-th largest at `pq.top()`.",
   },
   {
     title: "Bitmasks & Modular Arithmetic",
     summary:
       "Clean bit tricks for subsets (n <= 20) and safe modulo math for DP/combinatorics.",
-    code: `const long long MOD = 1'000'000'007;
-auto modPow = [&](long long a, long long e) {
-    long long r = 1;
-    for (a %= MOD; e > 0; e >>= 1) {
-        if (e & 1) r = r * a % MOD;
-        a = a * a % MOD;
-    }
-    return r;
-};`,
+    code: `int mask = (1 << 3) | (1 << 1);
+cout << __builtin_popcount(mask);`,
     pitfall:
       "Use `1LL << k` (not `1 << k`) when `k >= 31`, and normalize negative remainders with `(x % MOD + MOD) % MOD`.",
+    easyQ: "What does `__builtin_popcount(mask)` print?",
+    out: "2",
+    medQ: "Why does `(a - b) % MOD` fail in C++ when `a < b`, and how do you fix it?",
+    medA: "C++ `%` preserves negative sign (e.g. `-3 % 7 == -3`). Always write `((a - b) % MOD + MOD) % MOD`.",
+    hardQ: "Iterate over all non-empty submasks of a bitmask `m` in O(3^n) total across all masks.",
+    hardA: "`for (int sub = m; sub > 0; sub = (sub - 1) & m) { /* process sub */ }`.",
   },
 ];

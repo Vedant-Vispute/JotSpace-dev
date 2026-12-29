@@ -359,7 +359,11 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
     [tab, T] = useState(initial?.tab || (initial ? "Practice" : "Lecture")),
     [diff, D] = useState(initial?.diff || "Easy"),
     [answer, A] = useState(""),
-    [result, R] = useState("");
+    [result, R] = useState(""),
+    [stlIdx, setStlIdx] = useState(0),
+    [stlDiff, setStlDiff] = useState("Easy"),
+    [stlAns, setStlAns] = useState(""),
+    [stlRes, setStlRes] = useState("");
   useEffect(() => {
     if (!initial) return;
     L(initial.lang);
@@ -490,19 +494,113 @@ export function Foundations({ c, s, api, initial = null, tick = null }) {
         {tab === "CP & STL" ? (
           <div className="patternsList">
             <p>
-              Essential C++17 STL idioms and competitive programming pitfalls
-              for Codeforces and timed contests.
+              Master C++17 STL idioms and competitive programming pitfalls, then
+              complete the Easy, Medium, and Hard drills for each module.
             </p>
-            {cppMastery.map((m) => (
-              <div key={m.title} className="callout">
-                <h3>{m.title}</h3>
-                <p>{m.summary}</p>
-                <CodePanel lang="C++">{m.code}</CodePanel>
-                <p>
-                  <b>Watch out:</b> {m.pitfall}
-                </p>
-              </div>
-            ))}
+            <div className="wrap">
+              {cppMastery.map((m, idx) => (
+                <button
+                  key={m.title}
+                  aria-pressed={stlIdx === idx}
+                  onClick={() => {
+                    setStlIdx(idx);
+                    setStlAns("");
+                    setStlRes("");
+                  }}
+                >
+                  {idx + 1}. {m.title.split(" (")[0]}
+                  {s.notes["stl-" + idx + "-Hard"] ? " ✓" : ""}
+                </button>
+              ))}
+            </div>
+            {(() => {
+              const m = cppMastery[stlIdx];
+              const q =
+                stlDiff === "Easy"
+                  ? m.easyQ
+                  : stlDiff === "Medium"
+                    ? m.medQ
+                    : m.hardQ;
+              const sol =
+                stlDiff === "Easy"
+                  ? m.out
+                  : stlDiff === "Medium"
+                    ? m.medA
+                    : m.hardA;
+              const noteKey = "stl-" + stlIdx + "-" + stlDiff;
+              return (
+                <div className="callout">
+                  <h3>{m.title}</h3>
+                  <p>{m.summary}</p>
+                  <CodePanel lang="C++">{m.code}</CodePanel>
+                  <p>
+                    <b>Watch out:</b> {m.pitfall}
+                  </p>
+                  <div className="wrap">
+                    {["Easy", "Medium", "Hard"].map((d) => (
+                      <button
+                        key={d}
+                        aria-pressed={stlDiff === d}
+                        onClick={() => {
+                          setStlDiff(d);
+                          setStlAns("");
+                          setStlRes("");
+                        }}
+                      >
+                        {d} drill {s.notes["stl-" + stlIdx + "-" + d] ? "✓" : ""}
+                      </button>
+                    ))}
+                  </div>
+                  <h4>{q}</h4>
+                  <label>
+                    Your STL answer
+                    <textarea
+                      maxLength={8000}
+                      rows={stlDiff === "Hard" ? 5 : 3}
+                      value={stlAns}
+                      onChange={(e) => {
+                        setStlAns(e.target.value);
+                        setStlRes("");
+                      }}
+                    />
+                  </label>
+                  <div className="wrap">
+                    <button
+                      disabled={!stlAns.trim()}
+                      onClick={() =>
+                        setStlRes(
+                          stlDiff === "Easy"
+                            ? stlAns.trim() === m.out
+                              ? "Correct"
+                              : "Try again"
+                            : "Compare with reference",
+                        )
+                      }
+                    >
+                      {stlDiff === "Easy" ? "Check output" : "Show reference"}
+                    </button>
+                    {stlRes && stlRes !== "Try again" && (
+                      <button
+                        onClick={() =>
+                          api("note", {
+                            id: noteKey,
+                            value: stlAns.slice(0, 8000),
+                          })
+                        }
+                      >
+                        Save STL drill
+                      </button>
+                    )}
+                  </div>
+                  {stlRes && (
+                    <p>
+                      <b>{stlRes}</b>
+                      {stlDiff !== "Easy" ? " · " + sol : ""}
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         ) : tab === "Lecture" ? (
           <Lecture i={i} c={c} subject={lang} />

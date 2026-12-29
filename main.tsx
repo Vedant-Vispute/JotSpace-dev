@@ -150,6 +150,7 @@ function App() {
     location.hash === "#languages" ? "Languages" : "DSA",
   );
   const [langDrill, setLangDrill] = use<any>(null);
+  const [revealProblem, setRevealProblem] = use("");
   const [hint, H] = use<any>({}),
     [request, R] = use(""),
     [draft, F] = use<any>(null);
@@ -1587,36 +1588,65 @@ function App() {
     ),
     Settings: settings,
     "Review changes": compare,
-    Problem: problem && (
-      <div className="desk halves">
-        <section>
-          {screens.Problem}
-          <p>
-            {problem.difficulty} · {topics[problem.t][0]}
-          </p>
-          {item?.timed && (
-            <p className="callout">
-              Timed round · Try for {item.min} minutes before checking a hint.
-              Log the outcome, then revisit any missed approach.
-            </p>
-          )}
-          <LogPractice
-            key={problem.id}
-            x={problem}
-            s={s}
-            api={api}
-            notify={notify}
-          />
-          <button onClick={() => go(returnTo)}>Return to {returnTo}</button>
-        </section>
-        <section>
-          <h3>Hint ladder</h3>
-          {hints(problem)}
-          {note("note", problem.id, "Notes")}
-          {note("mistake", problem.id, "Mistake log")}
-        </section>
-      </div>
-    ),
+    Problem:
+      problem &&
+      (() => {
+        const alreadySolved =
+          s.independent?.[problem.id] ||
+          s.profiles[problem.p]?.solves?.[problem.id] ||
+          s.days.some((d) =>
+            d.items.some((i) => i.id === problem.id && i.done),
+          );
+        const tagBlind =
+          !alreadySolved &&
+          revealProblem !== problem.id &&
+          (item?.blind || item?.timed || phaseInfo(s).phase === 3);
+        return (
+          <div className="desk halves">
+            <section>
+              {screens.Problem}
+              <p>
+                {problem.difficulty} ·{" "}
+                {tagBlind ? "Topic hidden (contest mode)" : topics[problem.t][0]}
+              </p>
+              {item?.timed && (
+                <p className="callout">
+                  Timed round · Try for {item.min} minutes before checking a
+                  hint. Log the outcome, then revisit any missed approach.
+                </p>
+              )}
+              <LogPractice
+                key={problem.id}
+                x={problem}
+                s={s}
+                api={api}
+                notify={notify}
+              />
+              <button onClick={() => go(returnTo)}>Return to {returnTo}</button>
+            </section>
+            <section>
+              <h3>Hint ladder</h3>
+              {tagBlind ? (
+                <div className="callout">
+                  <p>
+                    <b>Tag-blind practice (45-minute struggle rule):</b> In real
+                    contests no one tells you the algorithm tag. Spend serious
+                    unaided thought writing observations on paper before
+                    revealing the topic or hints.
+                  </p>
+                  <button onClick={() => setRevealProblem(problem.id)}>
+                    Reveal topic &amp; hints
+                  </button>
+                </div>
+              ) : (
+                hints(problem)
+              )}
+              {note("note", problem.id, "Notes")}
+              {note("mistake", problem.id, "Mistake log")}
+            </section>
+          </div>
+        );
+      })(),
     Roadmap: (
       <div className="desk mapDesk">
         <StudyCalendar s={s} c={current} open={open} propose={propose} />

@@ -85,6 +85,7 @@ const backup = z.object({
           t: topic,
           min: z.int().positive(),
           timed: z.boolean().optional(),
+          blind: z.boolean().optional(),
           done: z.boolean().optional(),
           feedback: text.optional(),
           spent: z.int().optional(),

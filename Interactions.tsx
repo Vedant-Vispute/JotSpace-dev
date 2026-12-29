@@ -19,7 +19,14 @@ import {
   ArrowRight,
   Target,
 } from "lucide-react";
-import { goalLabel, workload, stats, sum, problems } from "./engine.ts";
+import {
+  goalLabel,
+  workload,
+  stats,
+  sum,
+  problems,
+  feasibility,
+} from "./engine.ts";
 import { topics } from "./topics.ts";
 export const spring = {
   type: "spring" as const,
@@ -205,7 +212,8 @@ export function Workload({ s, c }) {
       </small>
       <p>
         {c.kind === "Rating"
-          ? "Your rating depends on contest performance. This is a practice budget, not a required solve count."
+          ? feasibility(s, c, a.minutes)?.text ||
+            "Your rating depends on contest performance. This is a practice budget, not a required solve count."
           : c.kind === "Problems"
             ? gap > a.mainCount
               ? "About " +
